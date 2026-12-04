@@ -4,7 +4,7 @@
 import type { GlanceBadge, ProgressGlance } from './glance'
 import type { BadgeState } from './badges/types'
 
-function weekText(g: ProgressGlance): string {
+export function weekText(g: ProgressGlance): string {
   return `${g.week.activeMinutes} de ${g.week.targetMinutes} min esta semana`
 }
 

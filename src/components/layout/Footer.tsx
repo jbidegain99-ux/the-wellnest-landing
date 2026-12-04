@@ -43,23 +43,19 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-beige">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <Link href="/" className="inline-block">
-              <span className="font-logo text-3xl font-normal tracking-[0.1em] text-[#453C34]">
-                wellnest.
-              </span>
+    <footer className="bg-ink-800 text-linen pb-[34px] pt-[76px]">
+      <div className="sol-wrap">
+        <div className="flex flex-wrap justify-between gap-x-16 gap-y-11">
+          {/* Marca */}
+          <div className="max-w-[400px] flex-[1_1_300px]">
+            <Link href="/" className="inline-block text-[31px] leading-none tracking-[0.12em]">
+              wellnest.
             </Link>
-            <p className="mt-2 text-sm font-medium tracking-[0.25em] text-[#453C34]/60 uppercase">
-              The Soul Hub
-            </p>
-            <p className="mt-4 text-gray-600 max-w-sm">
+            <p className="mt-2.5 text-[12.5px] font-semibold tracking-[0.3em] text-sand">THE SOUL HUB</p>
+            <p className="mt-[18px] text-[15.5px] text-mist-dark">
               Donde cuerpo, mente y energía se reencuentran. Tu santuario de bienestar integral en El Salvador.
             </p>
-            <div className="mt-6 flex space-x-4">
+            <div className="mt-5 flex gap-3">
               {socialLinks.map((social) => {
                 const Icon = social.icon
                 return (
@@ -68,96 +64,58 @@ export function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-full bg-white text-gray-600 hover:text-primary hover:bg-primary/10 transition-colors"
+                    aria-label={`${social.name} de Wellnest`}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-linen/35 transition-colors hover:bg-linen/10"
                   >
-                    <Icon className="h-5 w-5" />
-                    <span className="sr-only">{social.name}</span>
+                    <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
                   </a>
                 )
               })}
             </div>
           </div>
 
-          {/* Disciplinas */}
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground mb-4">
-              Disciplinas
-            </h3>
-            <ul className="space-y-3">
+          <div className="flex flex-wrap gap-x-[clamp(40px,6vw,96px)] gap-y-10">
+            <div className="flex flex-col gap-3 text-[15.5px]">
+              <h3 className="mb-1 font-semibold">Disciplinas</h3>
               {navigation.disciplinas.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="text-gray-600 hover:text-primary transition-colors"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Estudio */}
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground mb-4">
-              Estudio
-            </h3>
-            <ul className="space-y-3">
-              {navigation.estudio.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="text-gray-600 hover:text-primary transition-colors"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground mb-4">
-              Contacto
-            </h3>
-            <ul className="space-y-3 text-gray-600">
-              <li className="flex items-start gap-2">
-                <MapPin className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                <span>San Salvador, El Salvador</span>
-              </li>
-            </ul>
-
-          </div>
-        </div>
-
-        {/* Disclaimer - Términos y Condiciones */}
-        <div className="mt-12 pt-8 border-t border-beige-dark">
-          <div className="bg-beige-dark/30 rounded-lg p-4 mb-6">
-            <p className="text-xs text-gray-600 leading-relaxed text-center">
-              <strong>Aviso Legal:</strong> Wellnest no se hace responsable por lesiones o condiciones médicas derivadas de la práctica de actividades físicas. Cada participante es responsable de conocer su estado de salud y practicar bajo su propia responsabilidad.{' '}
-              <Link href="/terminos" className="text-primary hover:underline">
-                Ver Términos y Condiciones completos
-              </Link>
-            </p>
-          </div>
-
-          {/* Bottom */}
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-gray-600">
-              © {new Date().getFullYear()} wellnest. Todos los derechos reservados.
-            </p>
-            <div className="flex flex-wrap gap-4 text-sm">
-              {navigation.legal.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-gray-600 hover:text-primary transition-colors"
-                >
+                <Link key={item.name} href={item.href} className="sol-lnk text-mist-dark hover:text-linen">
                   {item.name}
                 </Link>
               ))}
             </div>
+            <div className="flex flex-col gap-3 text-[15.5px]">
+              <h3 className="mb-1 font-semibold">Estudio</h3>
+              {navigation.estudio.map((item) => (
+                <Link key={item.name} href={item.href} className="sol-lnk text-mist-dark hover:text-linen">
+                  {item.name}
+                </Link>
+              ))}
+            </div>
+            <div className="flex max-w-[220px] flex-col gap-3 text-[15.5px]">
+              <h3 className="mb-1 font-semibold">Contacto</h3>
+              <div className="flex gap-2.5 text-mist-dark">
+                <MapPin className="mt-1 h-[18px] w-[18px] flex-none" strokeWidth={1.6} aria-hidden="true" />
+                <span>San Salvador, El Salvador</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-14 border-t border-linen/15" />
+        <p className="mt-[26px] max-w-[78em] text-[13.5px] text-mist-muted">
+          Aviso legal: Wellnest no se hace responsable por lesiones o condiciones médicas derivadas de la práctica de actividades físicas. Cada participante es responsable de conocer su estado de salud y practicar bajo su propia responsabilidad.{' '}
+          <Link href="/terminos" className="font-semibold text-sand underline underline-offset-4">
+            Ver Términos y Condiciones completos
+          </Link>
+        </p>
+        <div className="mt-6 flex flex-wrap justify-between gap-x-7 gap-y-3 text-[13.5px] text-mist-muted">
+          <span>© {new Date().getFullYear()} wellnest. Todos los derechos reservados.</span>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            {navigation.legal.map((item) => (
+              <Link key={item.name} href={item.href} className="sol-lnk hover:text-linen">
+                {item.name}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
