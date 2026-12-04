@@ -402,9 +402,9 @@ export default function ReservasPage() {
                 <div className="w-16 h-16 rounded-full bg-sage-wash flex items-center justify-center mx-auto mb-4">
                   <Check className="h-8 w-8 text-sage-deep" />
                 </div>
-                <h3 className="text-[26px] font-normal tracking-[-0.015em] text-foreground mb-2">
+                <ModalTitle className="text-[26px] font-normal tracking-[-0.015em] text-foreground mb-2">
                   Reserva Cancelada
-                </h3>
+                </ModalTitle>
                 <p className="text-earthTone">
                   Tu reserva ha sido cancelada y las clases se devolvieron a tu paquete.
                 </p>
@@ -457,7 +457,7 @@ export default function ReservasPage() {
                 <Button
                   onClick={handleCancelReservation}
                   isLoading={isCancelling}
-                  className="bg-red-600 hover:bg-red-700 text-white"
+                  variant="destructive"
                 >
                   Sí, Cancelar Reserva
                 </Button>
