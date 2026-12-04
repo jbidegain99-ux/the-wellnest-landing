@@ -14,7 +14,7 @@ const sizeClasses = {
 export function Spinner({ size = 'md', className }: SpinnerProps) {
   return (
     <svg
-      className={cn('animate-spin text-primary', sizeClasses[size], className)}
+      className={cn('animate-spin motion-reduce:animate-[spin_2.4s_linear_infinite] text-sage-deep', sizeClasses[size], className)}
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"

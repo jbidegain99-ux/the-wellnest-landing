@@ -3,11 +3,28 @@
 import * as React from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { Eye, EyeOff, Lock, CheckCircle, AlertCircle, ArrowLeft } from 'lucide-react'
+import { Lock, CheckCircle, AlertCircle, ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { cn } from '@/lib/utils'
+import {
+  AuthShell,
+  AuthBrand,
+  AuthIntro,
+  AuthSkeleton,
+  AuthStatusIcon,
+  PasswordToggle,
+  authCardClass,
+  authErrorClass,
+  authFieldClass,
+  authLabelClass,
+  authLinkClass,
+  authSubmitClass,
+} from '../_components/AuthShell'
 
 type PageStatus = 'form' | 'success' | 'error' | 'expired'
+
+const statusTitleClass = 'mb-4 text-[clamp(28px,3vw,36px)] font-light leading-[1.1] tracking-[-0.02em]'
 
 function ResetPasswordForm() {
   const searchParams = useSearchParams()
@@ -60,30 +77,22 @@ function ResetPasswordForm() {
   if (status === 'success') {
     return (
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block">
-            <span className="font-serif text-3xl font-semibold text-foreground">
-              Wellnest
-            </span>
-          </Link>
+        <div className="mb-8 text-center">
+          <AuthBrand />
         </div>
 
-        <div className="bg-white rounded-2xl p-8 shadow-sm text-center">
-          <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="h-8 w-8 text-primary" />
-          </div>
-          <h1 className="font-serif text-2xl font-semibold text-foreground mb-4">
-            Contraseña actualizada
-          </h1>
-          <p className="text-gray-600 mb-8">
+        <div className={cn(authCardClass, 'text-center')} role="status">
+          <AuthStatusIcon tone="ok">
+            <CheckCircle className="h-8 w-8" strokeWidth={1.5} />
+          </AuthStatusIcon>
+          <h1 className={statusTitleClass}>Contraseña actualizada</h1>
+          <p className="mb-8 text-earthTone">
             Tu contraseña ha sido restablecida exitosamente.
             Ya puedes iniciar sesión con tu nueva contraseña.
           </p>
-          <Link href="/login">
-            <Button className="w-full">
-              Iniciar sesión
-            </Button>
-          </Link>
+          <Button asChild className={authSubmitClass}>
+            <Link href="/login">Iniciar sesión</Link>
+          </Button>
         </div>
       </div>
     )
@@ -93,131 +102,106 @@ function ResetPasswordForm() {
   if (status === 'expired' || status === 'error') {
     return (
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block">
-            <span className="font-serif text-3xl font-semibold text-foreground">
-              Wellnest
-            </span>
-          </Link>
+        <div className="mb-8 text-center">
+          <AuthBrand />
         </div>
 
-        <div className="bg-white rounded-2xl p-8 shadow-sm text-center">
-          <div className="w-16 h-16 bg-[var(--color-error)]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-            <AlertCircle className="h-8 w-8 text-[var(--color-error)]" />
-          </div>
-          <h1 className="font-serif text-2xl font-semibold text-foreground mb-4">
+        <div className={cn(authCardClass, 'text-center')}>
+          <AuthStatusIcon tone="error">
+            <AlertCircle className="h-8 w-8" strokeWidth={1.5} />
+          </AuthStatusIcon>
+          <h1 className={statusTitleClass}>
             {status === 'expired' ? 'Enlace expirado' : 'Enlace inválido'}
           </h1>
-          <p className="text-gray-600 mb-8">
+          <p className="mb-8 text-earthTone">
             {status === 'expired'
               ? 'Este enlace de recuperación ha expirado. Solicita uno nuevo para restablecer tu contraseña.'
               : 'El enlace de recuperación no es válido. Asegúrate de usar el enlace completo del email.'}
           </p>
           <div className="space-y-3">
-            <Link href="/recuperar-contrasena">
-              <Button className="w-full">
-                Solicitar nuevo enlace
-              </Button>
-            </Link>
-            <Link href="/login">
-              <Button variant="outline" className="w-full">
-                <ArrowLeft className="h-4 w-4 mr-2" />
+            <Button asChild className={authSubmitClass}>
+              <Link href="/recuperar-contrasena">Solicitar nuevo enlace</Link>
+            </Button>
+            <Button asChild variant="outline" className={authSubmitClass}>
+              <Link href="/login">
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Volver al inicio de sesión
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </div>
     )
   }
 
+  const passwordError = password && password.length < 8 ? 'Mínimo 8 caracteres' : undefined
+  const confirmError = confirmPassword && password !== confirmPassword ? 'Las contraseñas no coinciden' : undefined
+
   // Form state
   return (
     <div className="w-full max-w-md">
-      <div className="text-center mb-8">
-        <Link href="/" className="inline-block">
-          <span className="font-serif text-3xl font-semibold text-foreground">
-            Wellnest
-          </span>
-        </Link>
-        <h1 className="font-serif text-2xl font-semibold text-foreground mt-6">
-          Nueva contraseña
-        </h1>
-        <p className="text-gray-600 mt-2">
-          Ingresa tu nueva contraseña para acceder a tu cuenta
-        </p>
-      </div>
+      <AuthIntro title="Nueva contraseña" subtitle="Ingresa tu nueva contraseña para acceder a tu cuenta" />
 
-      <div className="bg-white rounded-2xl p-8 shadow-sm">
+      <div className={authCardClass}>
         {errorMessage && (
-          <div className="mb-6 p-4 bg-[var(--color-error)]/10 text-[var(--color-error)] rounded-lg text-sm">
+          <div role="alert" className={authErrorClass}>
             {errorMessage}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="relative">
-            <Input
-              label="Nueva contraseña"
-              name="password"
-              type={showPassword ? 'text' : 'password'}
-              placeholder="Mínimo 8 caracteres"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              icon={<Lock className="h-5 w-5" />}
-              error={password && password.length < 8 ? 'Mínimo 8 caracteres' : undefined}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-[38px] text-gray-400 hover:text-gray-600"
-            >
-              {showPassword ? (
-                <EyeOff className="h-5 w-5" />
-              ) : (
-                <Eye className="h-5 w-5" />
-              )}
-            </button>
+          <div>
+            <label htmlFor="reset-password" className={authLabelClass}>Nueva contraseña</label>
+            <div className="relative">
+              <Input
+                id="reset-password"
+                name="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="new-password"
+                placeholder="Mínimo 8 caracteres"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                icon={<Lock className="h-5 w-5" aria-hidden="true" />}
+                error={passwordError}
+                className={cn(authFieldClass(Boolean(passwordError)), 'pr-12')}
+              />
+              <PasswordToggle shown={showPassword} onToggle={() => setShowPassword(!showPassword)} />
+            </div>
           </div>
 
-          <div className="relative">
-            <Input
-              label="Confirmar contraseña"
-              name="confirmPassword"
-              type={showConfirm ? 'text' : 'password'}
-              placeholder="Repite tu contraseña"
-              required
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              icon={<Lock className="h-5 w-5" />}
-              error={confirmPassword && password !== confirmPassword ? 'Las contraseñas no coinciden' : undefined}
-            />
-            <button
-              type="button"
-              onClick={() => setShowConfirm(!showConfirm)}
-              className="absolute right-3 top-[38px] text-gray-400 hover:text-gray-600"
-            >
-              {showConfirm ? (
-                <EyeOff className="h-5 w-5" />
-              ) : (
-                <Eye className="h-5 w-5" />
-              )}
-            </button>
+          <div>
+            <label htmlFor="reset-confirm" className={authLabelClass}>Confirmar contraseña</label>
+            <div className="relative">
+              <Input
+                id="reset-confirm"
+                name="confirmPassword"
+                type={showConfirm ? 'text' : 'password'}
+                autoComplete="new-password"
+                placeholder="Repite tu contraseña"
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                icon={<Lock className="h-5 w-5" aria-hidden="true" />}
+                error={confirmError}
+                className={cn(authFieldClass(Boolean(confirmError)), 'pr-12')}
+              />
+              <PasswordToggle shown={showConfirm} onToggle={() => setShowConfirm(!showConfirm)} />
+            </div>
           </div>
 
           {password && (
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs">
-                <div className={`w-2 h-2 rounded-full ${password.length >= 8 ? 'bg-primary' : 'bg-gray-300'}`} />
-                <span className={password.length >= 8 ? 'text-primary' : 'text-gray-400'}>
+            <div className="space-y-2" aria-live="polite">
+              <div className="flex items-center gap-2 text-[13.5px]">
+                <div className={`h-2 w-2 rounded-full ${password.length >= 8 ? 'bg-sage-deep' : 'bg-line-dark'}`} />
+                <span className={password.length >= 8 ? 'text-sage-deep' : 'text-[#8B7E72]'}>
                   8 caracteres mínimo
                 </span>
               </div>
               {confirmPassword && (
-                <div className="flex items-center gap-2 text-xs">
-                  <div className={`w-2 h-2 rounded-full ${password === confirmPassword ? 'bg-primary' : 'bg-gray-300'}`} />
-                  <span className={password === confirmPassword ? 'text-primary' : 'text-gray-400'}>
+                <div className="flex items-center gap-2 text-[13.5px]">
+                  <div className={`h-2 w-2 rounded-full ${password === confirmPassword ? 'bg-sage-deep' : 'bg-line-dark'}`} />
+                  <span className={password === confirmPassword ? 'text-sage-deep' : 'text-[#8B7E72]'}>
                     Las contraseñas coinciden
                   </span>
                 </div>
@@ -227,7 +211,7 @@ function ResetPasswordForm() {
 
           <Button
             type="submit"
-            className="w-full"
+            className={authSubmitClass}
             isLoading={isLoading}
             disabled={!isValid}
           >
@@ -236,11 +220,8 @@ function ResetPasswordForm() {
         </form>
 
         <div className="mt-6 text-center">
-          <Link
-            href="/login"
-            className="text-sm text-primary hover:underline inline-flex items-center gap-1"
-          >
-            <ArrowLeft className="h-4 w-4" />
+          <Link href="/login" className={cn(authLinkClass, 'inline-flex items-center gap-1.5 text-[15px]')}>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Volver al inicio de sesión
           </Link>
         </div>
@@ -251,25 +232,10 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cream py-12 px-4">
-      <React.Suspense
-        fallback={
-          <div className="w-full max-w-md text-center">
-            <span className="font-serif text-3xl font-semibold text-foreground">
-              Wellnest
-            </span>
-            <div className="mt-8 bg-white rounded-2xl p-8 shadow-sm">
-              <div className="animate-pulse space-y-4">
-                <div className="h-6 bg-gray-200 rounded w-3/4 mx-auto" />
-                <div className="h-4 bg-gray-200 rounded w-full" />
-                <div className="h-10 bg-gray-200 rounded w-full" />
-              </div>
-            </div>
-          </div>
-        }
-      >
+    <AuthShell>
+      <React.Suspense fallback={<AuthSkeleton />}>
         <ResetPasswordForm />
       </React.Suspense>
-    </div>
+    </AuthShell>
   )
 }

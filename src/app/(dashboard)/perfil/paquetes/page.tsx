@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { formatDate, getDaysRemaining } from '@/lib/utils'
+import { AccountBody, AccountHeader } from '@/components/dashboard/AccountHeader'
 
 interface SharedWith {
   userName: string | null
@@ -100,9 +101,13 @@ interface PurchasesData {
 export default function PaquetesPage() {
   return (
     <React.Suspense fallback={
-      <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+      <>
+        <AccountHeader title="Mis paquetes" />
+        <div className="flex items-center justify-center py-20" role="status">
+          <Loader2 className="h-8 w-8 animate-spin text-sage-deep" aria-hidden="true" />
+          <span className="sr-only">Cargando…</span>
+        </div>
+      </>
     }>
       <PaquetesContent />
     </React.Suspense>
@@ -166,21 +171,28 @@ function PaquetesContent() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+      <>
+        <AccountHeader title="Mis paquetes" />
+        <div className="flex items-center justify-center py-20" role="status">
+          <Loader2 className="h-8 w-8 animate-spin text-sage-deep" aria-hidden="true" />
+          <span className="sr-only">Cargando…</span>
+        </div>
+      </>
     )
   }
 
   if (error) {
     return (
-      <div className="text-center py-20">
-        <AlertCircle className="h-12 w-12 mx-auto text-red-500 mb-4" />
-        <p className="text-gray-600">{error}</p>
-        <Button onClick={() => window.location.reload()} className="mt-4">
-          Reintentar
-        </Button>
-      </div>
+      <>
+        <AccountHeader title="Mis paquetes" />
+        <div className="text-center px-4 py-20">
+          <AlertCircle className="h-12 w-12 mx-auto text-red-500 mb-4" aria-hidden="true" />
+          <p className="text-earthTone">{error}</p>
+          <Button onClick={() => window.location.reload()} className="mt-4">
+            Reintentar
+          </Button>
+        </div>
+      </>
     )
   }
 
@@ -188,45 +200,35 @@ function PaquetesContent() {
   const historyPurchases = data?.historyPurchases || []
 
   return (
-    <div className="space-y-8">
+    <>
+      <AccountHeader title="Mis paquetes" subtitle="Administra tus paquetes de clases.">
+        <Link href="/paquetes" className="sol-btn sol-btn-md sol-btn-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-ink mt-7 max-sm:w-full">
+          <Package className="h-[18px] w-[18px]" aria-hidden="true" />
+          Comprar paquete
+        </Link>
+      </AccountHeader>
+      <AccountBody className="space-y-8">
       {/* Success Toast */}
       {showSuccessToast && (
         <div className="fixed top-4 right-4 z-50 animate-in slide-in-from-top-2 fade-in duration-300">
           <div className="bg-white border border-primary/20 shadow-lg rounded-xl p-4 flex items-center gap-3 min-w-[320px]">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-              <CheckCircle2 className="h-6 w-6 text-primary" />
+            <div className="w-10 h-10 rounded-full bg-sage-wash flex items-center justify-center flex-shrink-0">
+              <CheckCircle2 className="h-6 w-6 text-sage-deep" />
             </div>
             <div className="flex-1">
               <p className="font-semibold text-foreground">Pago exitoso</p>
-              <p className="text-sm text-gray-600">Tu paquete ha sido activado</p>
+              <p className="text-sm text-earthTone">Tu paquete ha sido activado</p>
             </div>
             <button
               onClick={() => setShowSuccessToast(false)}
               className="p-1 hover:bg-beige rounded-full transition-colors"
             >
-              <X className="h-4 w-4 text-gray-400" />
+              <X className="h-4 w-4 text-[#A89C8A]" />
             </button>
           </div>
         </div>
       )}
 
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">
-            Mis Paquetes
-          </h1>
-          <p className="text-gray-600 mt-1">
-            Administra tus paquetes de clases
-          </p>
-        </div>
-        <Link href="/paquetes">
-          <Button>
-            <Package className="h-4 w-4 mr-2" />
-            Comprar Paquete
-          </Button>
-        </Link>
-      </div>
 
       {/* Private Flow CTA — shown when user has at least one active private package.
           Banner content reflects whether a request is already in flight. */}
@@ -258,19 +260,19 @@ function PaquetesContent() {
         return (
           <Link
             href="/perfil/sesion-privada"
-            className="block rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/5 to-beige p-5 hover:shadow-md transition-all"
+            className="block rounded-[22px] border border-primary/30 bg-gradient-to-r from-primary/5 to-beige p-5 hover:shadow-md transition-all"
           >
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <Icon className="h-5 w-5 text-primary" />
+                <div className="w-10 h-10 rounded-full bg-sage-wash flex items-center justify-center flex-shrink-0">
+                  <Icon className="h-5 w-5 text-sage-deep" />
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">{title}</p>
-                  <p className="text-sm text-gray-600 mt-0.5">{subtitle}</p>
+                  <p className="text-sm text-earthTone mt-0.5">{subtitle}</p>
                 </div>
               </div>
-              <ArrowRight className="h-5 w-5 text-primary flex-shrink-0" />
+              <ArrowRight className="h-5 w-5 text-sage-deep flex-shrink-0" />
             </div>
           </Link>
         )
@@ -278,18 +280,18 @@ function PaquetesContent() {
 
       {/* Active Packages */}
       <section>
-        <h2 className="font-serif text-xl font-semibold text-foreground mb-4">
+        <h2 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground mb-4">
           Paquetes Activos
         </h2>
 
         {activePurchases.length === 0 ? (
           <Card>
             <CardContent className="py-12 text-center">
-              <Package className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+              <Package className="h-12 w-12 mx-auto text-[#A89C8A] mb-4" />
               <h3 className="font-medium text-foreground mb-2">
                 No tienes paquetes activos
               </h3>
-              <p className="text-gray-600 mb-6">
+              <p className="text-earthTone mb-6">
                 Compra un paquete para empezar a reservar clases
               </p>
               <Link href="/paquetes">
@@ -320,14 +322,14 @@ function PaquetesContent() {
                         {item.children.map((c) => (
                           <div key={c.purchaseId}>
                             <div className="flex justify-between text-sm mb-1">
-                              <span className="text-gray-700">{c.disciplineName}</span>
+                              <span className="text-foreground">{c.disciplineName}</span>
                               <span className="font-medium">
                                 {c.remaining} / {c.total}
                               </span>
                             </div>
                             <div className="h-1.5 bg-beige rounded-full overflow-hidden">
                               <div
-                                className="h-full bg-primary rounded-full transition-all"
+                                className="h-full bg-sage-deep rounded-full transition-all"
                                 style={{ width: `${(c.remaining / c.total) * 100}%` }}
                               />
                             </div>
@@ -335,16 +337,16 @@ function PaquetesContent() {
                         ))}
                       </div>
 
-                      <div className="flex justify-between text-sm pt-2 border-t border-beige">
-                        <span className="text-gray-600">Total clases restantes</span>
+                      <div className="flex justify-between text-sm pt-2 border-t border-line">
+                        <span className="text-earthTone">Total clases restantes</span>
                         <span className="font-medium">
                           {totalRemaining} de {item.parentClassCount}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2 text-sm">
-                        <Calendar className="h-4 w-4 text-gray-500" />
-                        <span className="text-gray-600">
+                        <Calendar className="h-4 w-4 text-earthTone" />
+                        <span className="text-earthTone">
                           Vence el {formatDate(expiresDate)}
                         </span>
                         {isExpiringSoon && (
@@ -355,7 +357,7 @@ function PaquetesContent() {
                       {(isLowClasses || isExpiringSoon) && (
                         <div className="flex items-start gap-2 p-3 bg-[var(--color-warning)]/10 rounded-lg text-sm">
                           <AlertCircle className="h-4 w-4 text-[var(--color-warning)] mt-0.5" />
-                          <span className="text-gray-700">
+                          <span className="text-foreground">
                             {isLowClasses && isExpiringSoon
                               ? 'Pocas clases y poco tiempo restante'
                               : isLowClasses
@@ -399,12 +401,12 @@ function PaquetesContent() {
                       </div>
                     </div>
                     {purchase.isChild && purchase.sharedByName && (
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-earthTone mt-1">
                         Compartido por {purchase.sharedByName}
                       </p>
                     )}
                     {!purchase.isChild && purchase.sharedWith && purchase.sharedWith.length > 0 && (
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-earthTone mt-1">
                         Compartido con {purchase.sharedWith.map((s) => s.userName || 'Sin nombre').join(', ')}
                       </p>
                     )}
@@ -412,14 +414,14 @@ function PaquetesContent() {
                   <CardContent className="space-y-4">
                     <div>
                       <div className="flex justify-between text-sm mb-2">
-                        <span className="text-gray-600">Clases restantes</span>
+                        <span className="text-earthTone">Clases restantes</span>
                         <span className="font-medium">
                           {purchase.classesRemaining} de {purchase.classesTotal}
                         </span>
                       </div>
                       <div className="h-2 bg-beige rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-primary rounded-full transition-all"
+                          className="h-full bg-sage-deep rounded-full transition-all"
                           style={{
                             width: `${(purchase.classesRemaining / purchase.classesTotal) * 100}%`,
                           }}
@@ -428,8 +430,8 @@ function PaquetesContent() {
                     </div>
 
                     <div className="flex items-center gap-2 text-sm">
-                      <Calendar className="h-4 w-4 text-gray-500" />
-                      <span className="text-gray-600">
+                      <Calendar className="h-4 w-4 text-earthTone" />
+                      <span className="text-earthTone">
                         Vence el {formatDate(expiresDate)}
                       </span>
                       {isExpiringSoon && (
@@ -440,7 +442,7 @@ function PaquetesContent() {
                     {(isLowClasses || isExpiringSoon) && (
                       <div className="flex items-start gap-2 p-3 bg-[var(--color-warning)]/10 rounded-lg text-sm">
                         <AlertCircle className="h-4 w-4 text-[var(--color-warning)] mt-0.5" />
-                        <span className="text-gray-700">
+                        <span className="text-foreground">
                           {isLowClasses && isExpiringSoon
                             ? 'Pocas clases y poco tiempo restante'
                             : isLowClasses
@@ -467,7 +469,7 @@ function PaquetesContent() {
       {/* Purchase History */}
       {historyPurchases.length > 0 && (
         <section>
-          <h2 className="font-serif text-xl font-semibold text-foreground mb-4">
+          <h2 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground mb-4">
             Historial de Compras
           </h2>
 
@@ -476,16 +478,16 @@ function PaquetesContent() {
               <table className="w-full">
                 <thead className="bg-beige">
                   <tr>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3 px-4 text-sm font-medium text-earthTone">
                       Paquete
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3 px-4 text-sm font-medium text-earthTone">
                       Fecha de Compra
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3 px-4 text-sm font-medium text-earthTone">
                       Clases Usadas
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3 px-4 text-sm font-medium text-earthTone">
                       Estado
                     </th>
                   </tr>
@@ -496,10 +498,10 @@ function PaquetesContent() {
                       <td className="py-3 px-4 font-medium text-foreground">
                         {purchase.packageName}
                       </td>
-                      <td className="py-3 px-4 text-gray-600">
+                      <td className="py-3 px-4 text-earthTone">
                         {formatDate(new Date(purchase.purchasedAt))}
                       </td>
-                      <td className="py-3 px-4 text-gray-600">
+                      <td className="py-3 px-4 text-earthTone">
                         {purchase.classesUsed} de {purchase.classesTotal}
                       </td>
                       <td className="py-3 px-4">
@@ -519,6 +521,7 @@ function PaquetesContent() {
           </Card>
         </section>
       )}
-    </div>
+      </AccountBody>
+    </>
   )
 }

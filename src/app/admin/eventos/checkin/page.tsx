@@ -110,7 +110,7 @@ function CheckinScreen() {
   const canUndo = undoUntil > Date.now()
 
   return (
-    <div className="-m-6 min-h-screen lg:-m-8" style={{ background: C.ink, color: C.cream, fontFamily: 'Georgia, serif' }}>
+    <div className="-mx-5 -my-7 min-h-screen sm:-mx-6 lg:-mx-10 lg:-my-10" style={{ background: C.ink, color: C.cream, fontFamily: 'Georgia, serif' }}>
       <div className="mx-auto flex max-w-[440px] flex-col">
         <header className="flex items-center justify-between border-b border-[#3A2C24] px-5 py-4">
           <div className="flex flex-col">

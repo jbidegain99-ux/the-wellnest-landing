@@ -90,7 +90,7 @@ export default function AdminConfiguracionPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-sage-deep" />
       </div>
     )
   }
@@ -100,22 +100,22 @@ export default function AdminConfiguracionPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">
+          <h1 className="text-[34px] sm:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">
             Configuración
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-earthTone mt-1">
             Administra la configuración del sitio
           </p>
         </div>
         <div className="flex items-center gap-3">
           {saveSuccess && (
-            <span className="flex items-center gap-1 text-green-600 text-sm">
+            <span className="flex items-center gap-1 text-sage-deep text-sm">
               <CheckCircle className="h-4 w-4" />
               Guardado
             </span>
           )}
           {saveError && (
-            <span className="text-red-600 text-sm">{saveError}</span>
+            <span className="text-[#8E3F3A] text-sm">{saveError}</span>
           )}
           <Button onClick={handleSave} isLoading={isSaving}>
             <Save className="h-4 w-4 mr-2" />
@@ -128,7 +128,7 @@ export default function AdminConfiguracionPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Globe className="h-5 w-5" />
+            <Globe className="h-5 w-5 text-sage-deep" />
             Información General
           </CardTitle>
         </CardHeader>
@@ -173,7 +173,7 @@ export default function AdminConfiguracionPage() {
           <CardTitle>Política de Cancelación</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Horas mínimas de anticipación"
               type="number"

@@ -260,30 +260,30 @@ export default async function AdminDashboard() {
   const { stats, popularClasses, recentSales, upcomingClasses } = await getDashboardData()
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 lg:space-y-10">
       {/* Header */}
       <div>
-        <h1 className="font-serif text-3xl font-semibold text-foreground">
+        <h1 className="text-[34px] lg:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">
           Dashboard
         </h1>
-        <p className="text-gray-600 mt-1">
+        <p className="text-earthTone mt-2">
           Bienvenida al panel de administración
         </p>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
         <Card>
           <CardContent className="p-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-gray-600">Ventas del mes</p>
-                <p className="text-2xl font-serif font-semibold text-foreground mt-1">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">Ventas del mes</p>
+                <p className="text-[34px] font-light leading-none tracking-[-0.02em] text-foreground mt-3 tabular-nums">
                   {formatPrice(stats.monthlyRevenue)}
                 </p>
               </div>
-              <div className="p-3 bg-primary/10 rounded-full">
-                <DollarSign className="h-6 w-6 text-primary" />
+              <div className="h-11 w-11 flex-none flex items-center justify-center rounded-full bg-sage-wash">
+                <DollarSign className="h-5 w-5 text-sage-deep" strokeWidth={1.6} />
               </div>
             </div>
           </CardContent>
@@ -291,20 +291,20 @@ export default async function AdminDashboard() {
 
         <Card>
           <CardContent className="p-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-gray-600">Usuarios totales</p>
-                <p className="text-2xl font-serif font-semibold text-foreground mt-1">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">Usuarios totales</p>
+                <p className="text-[34px] font-light leading-none tracking-[-0.02em] text-foreground mt-3 tabular-nums">
                   {stats.totalUsers}
                 </p>
                 {stats.newUsersThisMonth > 0 && (
-                  <p className="text-sm text-primary mt-1">
+                  <p className="text-sm font-medium text-sage-deep mt-2">
                     +{stats.newUsersThisMonth} este mes
                   </p>
                 )}
               </div>
-              <div className="p-3 bg-accent/10 rounded-full">
-                <Users className="h-6 w-6 text-accent" />
+              <div className="h-11 w-11 flex-none flex items-center justify-center rounded-full bg-sand/20">
+                <Users className="h-5 w-5 text-earthTone" strokeWidth={1.6} />
               </div>
             </div>
           </CardContent>
@@ -312,18 +312,18 @@ export default async function AdminDashboard() {
 
         <Card>
           <CardContent className="p-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-gray-600">Reservas hoy</p>
-                <p className="text-2xl font-serif font-semibold text-foreground mt-1">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">Reservas hoy</p>
+                <p className="text-[34px] font-light leading-none tracking-[-0.02em] text-foreground mt-3 tabular-nums">
                   {stats.todayReservations}
                 </p>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-earthTone/80 mt-2">
                   {stats.weekReservations} esta semana
                 </p>
               </div>
-              <div className="p-3 bg-[var(--color-success)]/10 rounded-full">
-                <Calendar className="h-6 w-6 text-[var(--color-success)]" />
+              <div className="h-11 w-11 flex-none flex items-center justify-center rounded-full bg-sage-wash">
+                <Calendar className="h-5 w-5 text-sage-deep" strokeWidth={1.6} />
               </div>
             </div>
           </CardContent>
@@ -331,16 +331,16 @@ export default async function AdminDashboard() {
 
         <Card>
           <CardContent className="p-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-gray-600">Paquetes activos</p>
-                <p className="text-2xl font-serif font-semibold text-foreground mt-1">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">Paquetes activos</p>
+                <p className="text-[34px] font-light leading-none tracking-[-0.02em] text-foreground mt-3 tabular-nums">
                   {stats.activePackages}
                 </p>
-                <p className="text-sm text-gray-500 mt-1">Con clases restantes</p>
+                <p className="text-sm text-earthTone/80 mt-2">Con clases restantes</p>
               </div>
-              <div className="p-3 bg-earthTone/10 rounded-full">
-                <Package className="h-6 w-6 text-earthTone" />
+              <div className="h-11 w-11 flex-none flex items-center justify-center rounded-full bg-linen">
+                <Package className="h-5 w-5 text-earthTone" strokeWidth={1.6} />
               </div>
             </div>
           </CardContent>
@@ -348,16 +348,16 @@ export default async function AdminDashboard() {
 
         <Card>
           <CardContent className="p-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-gray-600">Usuarios con paquete activo</p>
-                <p className="text-2xl font-serif font-semibold text-foreground mt-1">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">Usuarios con paquete activo</p>
+                <p className="text-[34px] font-light leading-none tracking-[-0.02em] text-foreground mt-3 tabular-nums">
                   {stats.activePackageUsers}
                 </p>
-                <p className="text-sm text-gray-500 mt-1">Con paquete vigente</p>
+                <p className="text-sm text-earthTone/80 mt-2">Con paquete vigente</p>
               </div>
-              <div className="p-3 bg-primary/10 rounded-full">
-                <UserCheck className="h-6 w-6 text-primary" />
+              <div className="h-11 w-11 flex-none flex items-center justify-center rounded-full bg-sage-wash">
+                <UserCheck className="h-5 w-5 text-sage-deep" strokeWidth={1.6} />
               </div>
             </div>
           </CardContent>
@@ -365,23 +365,23 @@ export default async function AdminDashboard() {
 
         <Card>
           <CardContent className="p-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm text-gray-600">Vencen esta semana</p>
-                <p className="text-2xl font-serif font-semibold text-foreground mt-1">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">Vencen esta semana</p>
+                <p className="text-[34px] font-light leading-none tracking-[-0.02em] text-foreground mt-3 tabular-nums">
                   {stats.expiringThisWeek}
                 </p>
-                <p className="text-sm text-gray-500 mt-1">Próximos 7 días</p>
+                <p className="text-sm text-earthTone/80 mt-2">Próximos 7 días</p>
               </div>
-              <div className="p-3 bg-[var(--color-warning)]/10 rounded-full">
-                <AlertTriangle className="h-6 w-6 text-[var(--color-warning)]" />
+              <div className="h-11 w-11 flex-none flex items-center justify-center rounded-full bg-sand/20">
+                <AlertTriangle className="h-5 w-5 text-[#7A5A2E]" strokeWidth={1.6} />
               </div>
             </div>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5">
         {/* Popular Classes */}
         <Card>
           <CardHeader>
@@ -389,15 +389,15 @@ export default async function AdminDashboard() {
           </CardHeader>
           <CardContent>
             {popularClasses.length === 0 ? (
-              <p className="text-gray-500 text-sm py-4 text-center">
+              <p className="text-earthTone/80 text-sm py-4 text-center">
                 No hay datos de reservas este mes
               </p>
             ) : (
-              <div className="space-y-4 max-h-64 overflow-y-auto">
+              <div className="divide-y divide-line max-h-64 overflow-y-auto">
                 {popularClasses.map((cls) => (
-                  <div key={cls.name} className="flex items-center justify-between">
+                  <div key={cls.name} className="flex items-center justify-between py-3 first:pt-0">
                     <span className="font-medium text-foreground">{cls.name}</span>
-                    <span className="text-gray-600">{cls.count} reservas</span>
+                    <span className="text-sm text-earthTone tabular-nums">{cls.count} reservas</span>
                   </div>
                 ))}
               </div>
@@ -412,22 +412,22 @@ export default async function AdminDashboard() {
           </CardHeader>
           <CardContent>
             {recentSales.length === 0 ? (
-              <p className="text-gray-500 text-sm py-4 text-center">
+              <p className="text-earthTone/80 text-sm py-4 text-center">
                 No hay ventas registradas
               </p>
             ) : (
-              <div className="space-y-4">
+              <div className="divide-y divide-line">
                 {recentSales.map((sale) => (
-                  <div key={sale.id} className="flex items-center justify-between">
+                  <div key={sale.id} className="flex items-center justify-between gap-4 py-3 first:pt-0">
                     <div>
                       <p className="font-medium text-foreground">{sale.userName}</p>
-                      <p className="text-sm text-gray-500">{sale.packageName}</p>
+                      <p className="text-sm text-earthTone/80">{sale.packageName}</p>
                     </div>
                     <div className="text-right">
                       <p className="font-medium text-foreground">
                         {formatPrice(sale.amount)}
                       </p>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-earthTone/80">
                         {formatDate(sale.date)}
                       </p>
                     </div>
@@ -443,46 +443,46 @@ export default async function AdminDashboard() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Clock className="h-5 w-5" />
+            <Clock className="h-5 w-5 text-sage-deep" strokeWidth={1.6} />
             Clases de hoy
           </CardTitle>
         </CardHeader>
         <CardContent>
           {upcomingClasses.length === 0 ? (
-            <p className="text-gray-500 text-sm py-4 text-center">
+            <p className="text-earthTone/80 text-sm py-4 text-center">
               No hay clases programadas para hoy
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-beige">
+                <thead className="border-b border-line">
                   <tr>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                       Clase
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                       Hora
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                       Instructor
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                       Inscritos
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                       Estado
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-beige">
+                <tbody className="divide-y divide-line">
                   {upcomingClasses.map((cls) => (
                     <tr key={cls.id}>
                       <td className="py-3 px-4 font-medium text-foreground">
                         {cls.disciplineName}
                       </td>
-                      <td className="py-3 px-4 text-gray-600">{cls.time}</td>
-                      <td className="py-3 px-4 text-gray-600">{cls.instructorName}</td>
-                      <td className="py-3 px-4 text-gray-600">
+                      <td className="py-3 px-4 text-earthTone">{cls.time}</td>
+                      <td className="py-3 px-4 text-earthTone">{cls.instructorName}</td>
+                      <td className="py-3 px-4 text-earthTone">
                         {cls.enrolled}/{cls.capacity}
                       </td>
                       <td className="py-3 px-4">

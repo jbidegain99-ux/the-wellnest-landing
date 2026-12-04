@@ -18,8 +18,8 @@ export const EMPTY_EVENT: EventFormInput = {
 function Check({ label, hint, checked, onChange }: { label: string; hint: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <label className="flex cursor-pointer items-start gap-3">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--color-primary)]" />
-      <span><span className="font-medium text-foreground">{label}</span><br /><span className="text-sm text-gray-600">{hint}</span></span>
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-5 w-5 accent-[#5A6E4E]" />
+      <span><span className="font-medium text-foreground">{label}</span><br /><span className="text-sm text-earthTone">{hint}</span></span>
     </label>
   )
 }
@@ -87,13 +87,13 @@ export function EventForm({ initial, eventId }: { initial: EventFormInput; event
         <Input label="Imagen de portada (URL https:// o ruta /…)" value={v.imageUrl} placeholder="https://res.cloudinary.com/…" onChange={(e) => set('imageUrl', e.target.value)} />
         {v.imageUrl && (v.imageUrl.startsWith('/') || v.imageUrl.startsWith('https://')) && (
           /* eslint-disable-next-line @next/next/no-img-element */
-          <img src={v.imageUrl} alt="Vista previa de la portada" className="h-40 w-full rounded-lg object-cover" />
+          <img src={v.imageUrl} alt="Vista previa de la portada" className="h-40 w-full rounded-2xl object-cover" />
         )}
         <Textarea label="Mensaje de agradecimiento (carta después del evento; vacío = genérico)" rows={3} value={v.thanksMessage} onChange={(e) => set('thanksMessage', e.target.value)} />
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1 text-sm font-medium text-foreground">Estilo de las páginas del evento</legend>
-          <label className="flex items-center gap-2"><input type="radio" name="theme" checked={v.theme === 'wellnest'} onChange={() => set('theme', 'wellnest')} /> Wellnest (claro, colores del sitio)</label>
-          <label className="flex items-center gap-2"><input type="radio" name="theme" checked={v.theme === 'villains'} onChange={() => set('theme', 'villains')} /> Noir (como The Villains Ball)</label>
+          <legend className="mb-1 text-sm font-semibold text-earthTone">Estilo de las páginas del evento</legend>
+          <label className="flex items-center gap-2 text-foreground"><input type="radio" name="theme" className="accent-[#5A6E4E]" checked={v.theme === 'wellnest'} onChange={() => set('theme', 'wellnest')} /> Wellnest (claro, colores del sitio)</label>
+          <label className="flex items-center gap-2 text-foreground"><input type="radio" name="theme" className="accent-[#5A6E4E]" checked={v.theme === 'villains'} onChange={() => set('theme', 'villains')} /> Noir (como The Villains Ball)</label>
         </fieldset>
       </CardContent></Card>
 
@@ -104,7 +104,7 @@ export function EventForm({ initial, eventId }: { initial: EventFormInput; event
         <Input label="Landing propia (avanzado, ej. /halloween; vacío = /eventos/identificador)" value={v.pagePath} onChange={(e) => set('pagePath', e.target.value)} />
       </CardContent></Card>
 
-      {error && <p role="alert" className="rounded-lg bg-[var(--color-error)]/10 p-3 text-sm text-[var(--color-error)]">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl bg-[#F6E3E1] p-3 text-sm text-[#8E3F3A]">{error}</p>}
       <div className="flex gap-3">
         <Button type="submit" isLoading={saving}>{eventId ? 'Guardar cambios' : 'Crear evento'}</Button>
         <Button asChild variant="ghost"><Link href="/admin/eventos">Cancelar</Link></Button>

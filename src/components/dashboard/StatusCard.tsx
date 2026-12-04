@@ -56,17 +56,17 @@ export function StatusCard() {
 
   if (isLoading) {
     return (
-      <div className="rounded-2xl border border-beige-dark bg-gradient-to-r from-[#FFF8EF] to-[#F5F0E8] p-6 animate-pulse">
+      <div className="rounded-[26px] bg-linen p-6 motion-safe:animate-pulse">
         <div className="grid grid-cols-2 gap-6">
           <div className="flex flex-col items-center gap-3">
-            <div className="h-[50px] w-[50px] md:h-[60px] md:w-[60px] rounded-full bg-beige-dark" />
-            <div className="h-4 w-24 rounded bg-beige-dark" />
-            <div className="h-3 w-20 rounded bg-beige-dark" />
+            <div className="h-[50px] w-[50px] md:h-[60px] md:w-[60px] rounded-full bg-line" />
+            <div className="h-4 w-24 rounded bg-line" />
+            <div className="h-3 w-20 rounded bg-line" />
           </div>
           <div className="flex flex-col items-center gap-3">
-            <div className="h-[50px] w-[50px] md:h-[60px] md:w-[60px] rounded-full bg-beige-dark" />
-            <div className="h-4 w-24 rounded bg-beige-dark" />
-            <div className="h-3 w-20 rounded bg-beige-dark" />
+            <div className="h-[50px] w-[50px] md:h-[60px] md:w-[60px] rounded-full bg-line" />
+            <div className="h-4 w-24 rounded bg-line" />
+            <div className="h-3 w-20 rounded bg-line" />
           </div>
         </div>
       </div>
@@ -75,14 +75,14 @@ export function StatusCard() {
 
   if (hasError) {
     return (
-      <div className="rounded-2xl border border-beige-dark bg-gradient-to-r from-[#FFF8EF] to-[#F5F0E8] p-6">
+      <div className="rounded-[26px] bg-linen p-6">
         <div className="flex flex-col items-center text-center gap-3">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-earthTone">
             No pudimos cargar tu estado. Revisa tu conexión e intenta de nuevo.
           </p>
           <button
             onClick={fetchStatus}
-            className="text-sm font-medium text-primary underline underline-offset-2 hover:opacity-80"
+            className="text-sm font-semibold text-sage-deep underline underline-offset-[5px] hover:opacity-80"
           >
             Reintentar
           </button>
@@ -95,13 +95,13 @@ export function StatusCard() {
   const nextClass = data?.nextClass ?? null
 
   return (
-    <div className="rounded-2xl border border-beige-dark bg-gradient-to-r from-[#FFF8EF] to-[#F5F0E8] p-6">
+    <div className="rounded-[26px] bg-linen p-6">
       <div className="grid grid-cols-2 gap-6">
         {/* Left: Classes remaining */}
         <div className="flex flex-col items-center text-center gap-2">
-          <div className="flex h-[50px] w-[50px] md:h-[60px] md:w-[60px] items-center justify-center rounded-full border-2 border-primary bg-white">
+          <div className="flex h-[50px] w-[50px] md:h-[60px] md:w-[60px] items-center justify-center rounded-full border-2 border-sage-deep bg-cream">
             {pkg ? (
-              <span className="text-xl md:text-2xl font-semibold text-primary">
+              <span className="text-xl md:text-2xl font-semibold text-sage-deep">
                 {pkg.classesRemaining}
               </span>
             ) : (
@@ -114,10 +114,10 @@ export function StatusCard() {
               <p className="text-sm md:text-base font-medium text-foreground leading-tight">
                 {pkg.classesRemaining === 1 ? 'Clase restante' : 'Clases restantes'}
               </p>
-              <p className="text-xs text-muted-foreground">{pkg.packageName}</p>
+              <p className="text-xs text-earthTone">{pkg.packageName}</p>
               <p
                 className={`text-xs font-medium ${
-                  pkg.isWarning ? 'text-[#D4A574]' : 'text-muted-foreground'
+                  pkg.isWarning ? 'text-[#8A5A2B]' : 'text-earthTone'
                 }`}
               >
                 Vence {pkg.expiryDate}
@@ -127,7 +127,7 @@ export function StatusCard() {
           ) : (
             <>
               <p className="text-sm font-medium text-foreground">Sin paquete activo</p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-earthTone">
                 Adquiere un paquete para reservar
               </p>
             </>
@@ -136,9 +136,9 @@ export function StatusCard() {
 
         {/* Right: Next class */}
         <div className="flex flex-col items-center text-center gap-2">
-          <div className="flex h-[50px] w-[50px] md:h-[60px] md:w-[60px] items-center justify-center rounded-full border-2 border-primary bg-white">
+          <div className="flex h-[50px] w-[50px] md:h-[60px] md:w-[60px] items-center justify-center rounded-full border-2 border-sage-deep bg-cream">
             {nextClass ? (
-              <span className="text-xs md:text-sm font-semibold text-primary leading-tight">
+              <span className="text-xs md:text-sm font-semibold text-sage-deep leading-tight">
                 {nextClass.classTime}
               </span>
             ) : (
@@ -151,15 +151,15 @@ export function StatusCard() {
               <p className="text-sm md:text-base font-medium text-foreground leading-tight">
                 {nextClass.className}
               </p>
-              <p className="text-xs text-muted-foreground">{nextClass.classDate}</p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-earthTone">{nextClass.classDate}</p>
+              <p className="text-xs text-earthTone">
                 con {nextClass.instructor}
               </p>
             </>
           ) : (
             <>
               <p className="text-sm font-medium text-foreground">No hay clases reservadas</p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-earthTone">
                 Reserva tu siguiente clase
               </p>
             </>

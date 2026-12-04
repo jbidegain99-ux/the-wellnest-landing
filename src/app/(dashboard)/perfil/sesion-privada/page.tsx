@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { AccountBody, AccountHeader } from '@/components/dashboard/AccountHeader'
 
 interface Discipline {
   id: string
@@ -196,39 +197,38 @@ export default function SesionPrivadaPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-[50vh] flex items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+      <>
+        <AccountHeader title="Sesión privada" />
+        <div className="flex items-center justify-center py-20" role="status">
+          <Loader2 className="h-8 w-8 animate-spin text-sage-deep" aria-hidden="true" />
+          <span className="sr-only">Cargando…</span>
+        </div>
+      </>
     )
   }
 
   return (
-    <div className="max-w-3xl mx-auto py-8 px-4 space-y-6">
-      <div>
+    <>
+      <AccountHeader
+        title="Sesión privada"
+        subtitle="Coordina tu sesión 1:1 personalizada. Elige la disciplina, tu instructor preferido (opcional) y la fecha y hora en la que querés tomarla. La admin la revisa y confirma por correo."
+      >
         <Link
           href="/perfil/paquetes"
-          className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-primary mb-4"
+          className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-linen underline decoration-linen/45 underline-offset-[5px] hover:decoration-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Volver a mis paquetes
         </Link>
-        <h1 className="font-serif text-3xl lg:text-4xl font-semibold text-foreground flex items-center gap-3">
-          <Sparkles className="h-7 w-7 text-primary" />
-          Sesión Privada
-        </h1>
-        <p className="text-gray-600 mt-2">
-          Coordina tu sesión 1:1 personalizada. Elige la disciplina, tu
-          instructor preferido (opcional) y la fecha y hora en la que querés
-          tomarla. La admin la revisa y confirma por correo.
-        </p>
-      </div>
+      </AccountHeader>
+      <AccountBody className="max-w-3xl space-y-6">
 
       {/* No private flow purchase */}
       {privatePurchases.length === 0 && (
         <Card>
           <CardContent className="py-10 text-center">
-            <AlertCircle className="h-10 w-10 text-gray-400 mx-auto mb-3" />
-            <p className="text-gray-600 mb-4">
+            <AlertCircle className="h-10 w-10 text-[#A89C8A] mx-auto mb-3" />
+            <p className="text-earthTone mb-4">
               No tienes ningún paquete Private Flow activo.
             </p>
             <Link href="/paquetes">
@@ -246,12 +246,12 @@ export default function SesionPrivadaPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             {requests.map((r) => (
-              <div key={r.id} className="border border-beige rounded-lg p-4">
+              <div key={r.id} className="border border-line rounded-lg p-4">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <StatusBadge status={r.status} />
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-earthTone">
                         {new Date(r.createdAt).toLocaleDateString('es-SV')}
                       </span>
                     </div>
@@ -259,7 +259,7 @@ export default function SesionPrivadaPage() {
                       {r.preferredDiscipline.name}
                       {r.preferredInstructor && ` · ${r.preferredInstructor.name}`}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">
+                    <p className="text-xs text-earthTone mt-1">
                       {r.purchase.package.name}
                     </p>
                   </div>
@@ -340,9 +340,9 @@ export default function SesionPrivadaPage() {
           active request on every private package they own */}
       {!showForm && !successMessage && privatePurchases.length > 0 && activeRequest && (
         <Card>
-          <CardContent className="py-6 text-sm text-gray-700 space-y-2">
+          <CardContent className="py-6 text-sm text-foreground space-y-2">
             <p className="font-medium text-foreground flex items-center gap-2">
-              <Clock className="h-4 w-4 text-primary" />
+              <Clock className="h-4 w-4 text-sage-deep" />
               {activeRequest.status === 'PENDING'
                 ? 'Ya tienes una solicitud pendiente'
                 : activeRequest.confirmedClasses.length > 1
@@ -377,7 +377,7 @@ export default function SesionPrivadaPage() {
                   <select
                     value={selectedPurchaseId}
                     onChange={(e) => setSelectedPurchaseId(e.target.value)}
-                    className="w-full px-3 py-2 border border-beige rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                    className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                     required
                   >
                     {availablePurchases.map((p) => (
@@ -397,7 +397,7 @@ export default function SesionPrivadaPage() {
                 <select
                   value={selectedDisciplineId}
                   onChange={(e) => setSelectedDisciplineId(e.target.value)}
-                  className="w-full px-3 py-2 border border-beige rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                   required
                 >
                   <option value="">Selecciona una disciplina</option>
@@ -411,12 +411,12 @@ export default function SesionPrivadaPage() {
 
               <div>
                 <label className="block text-sm font-medium text-foreground mb-1">
-                  Instructor preferido <span className="text-gray-400">(opcional)</span>
+                  Instructor preferido <span className="text-[#A89C8A]">(opcional)</span>
                 </label>
                 <select
                   value={selectedInstructorId}
                   onChange={(e) => setSelectedInstructorId(e.target.value)}
-                  className="w-full px-3 py-2 border border-beige rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="">Sin preferencia</option>
                   {instructors.map((i) => (
@@ -436,14 +436,14 @@ export default function SesionPrivadaPage() {
                   value={slot1}
                   onChange={(e) => setSlot1(e.target.value)}
                   min={minDateTime}
-                  className="w-full px-3 py-2 border border-beige rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+                  className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
                   required
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-foreground mb-1">
-                  Notas <span className="text-gray-400">(opcional)</span>
+                  Notas <span className="text-[#A89C8A]">(opcional)</span>
                 </label>
                 <textarea
                   value={notes}
@@ -451,7 +451,7 @@ export default function SesionPrivadaPage() {
                   rows={3}
                   maxLength={2000}
                   placeholder="Cuéntanos qué te gustaría trabajar en esta sesión, objetivos, limitaciones, etc."
-                  className="w-full px-3 py-2 border border-beige rounded-lg focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                  className="w-full px-3 py-2 border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                 />
               </div>
 
@@ -478,7 +478,8 @@ export default function SesionPrivadaPage() {
           </CardContent>
         </Card>
       )}
-    </div>
+      </AccountBody>
+    </>
   )
 }
 
@@ -487,7 +488,7 @@ function StatusBadge({ status }: { status: string }) {
     PENDING: { label: 'Pendiente', className: 'bg-amber-100 text-amber-800' },
     CONFIRMED: { label: 'Confirmada', className: 'bg-emerald-100 text-emerald-800' },
     REJECTED: { label: 'No confirmada', className: 'bg-red-100 text-red-800' },
-    CANCELLED: { label: 'Cancelada', className: 'bg-gray-100 text-gray-700' },
+    CANCELLED: { label: 'Cancelada', className: 'bg-gray-100 text-foreground' },
   }
   const c = config[status] || config.PENDING
   return (

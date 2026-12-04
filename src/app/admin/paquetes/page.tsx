@@ -337,7 +337,7 @@ export default function AdminPaquetesPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-sage-deep" />
       </div>
     )
   }
@@ -347,10 +347,10 @@ export default function AdminPaquetesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">
+          <h1 className="text-[34px] lg:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">
             Paquetes
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-earthTone mt-2">
             Administra los paquetes de clases
           </p>
         </div>
@@ -368,14 +368,14 @@ export default function AdminPaquetesPage() {
 
       {/* Success/Error Messages */}
       {successMessage && (
-        <div className="p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-2 text-green-700">
+        <div className="p-4 bg-sage-wash border border-sage-light rounded-2xl flex items-center gap-2 text-sage-deep">
           <Check className="h-5 w-5" />
           {successMessage}
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-red-700">
+        <div className="p-4 bg-[#FBF0ED] border border-[#EBC9C1] rounded-2xl flex items-center gap-2 text-[#93402F]">
           <AlertCircle className="h-5 w-5" />
           {errorMessage}
         </div>
@@ -386,46 +386,46 @@ export default function AdminPaquetesPage() {
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-beige">
+              <thead className="border-b border-line">
                 <tr>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Nombre
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Clases
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Precio
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Vigencia
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Estado
                   </th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-right py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Acciones
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-beige">
+              <tbody className="divide-y divide-line">
                 {packages.map((pkg) => (
                   <tr key={pkg.id}>
                     <td className="py-3 px-4">
                       <div>
                         <p className="font-medium text-foreground">{pkg.name}</p>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-earthTone/80">
                           {pkg.shortDescription}
                         </p>
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-gray-600">
+                    <td className="py-3 px-4 text-earthTone">
                       {pkg.classCount === 999 ? 'Ilimitadas' : pkg.classCount}
                     </td>
                     <td className="py-3 px-4 font-medium text-foreground">
                       {formatPrice(pkg.price)}
                     </td>
-                    <td className="py-3 px-4 text-gray-600">
+                    <td className="py-3 px-4 text-earthTone">
                       {pkg.validityDays} días
                     </td>
                     <td className="py-3 px-4">
@@ -473,7 +473,7 @@ export default function AdminPaquetesPage() {
       </Card>
 
       {packages.length === 0 && !isLoading && (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-earthTone/80">
           No hay paquetes creados
         </div>
       )}
@@ -534,7 +534,7 @@ export default function AdminPaquetesPage() {
                     type="checkbox"
                     name="isActive"
                     defaultChecked={editingPackage?.isActive ?? true}
-                    className="rounded border-beige-dark text-primary focus:ring-primary"
+                    className="rounded border-line-strong text-sage-deep focus:ring-primary"
                   />
                   <span className="text-sm">Activo</span>
                 </label>
@@ -543,7 +543,7 @@ export default function AdminPaquetesPage() {
                     type="checkbox"
                     name="isFeatured"
                     defaultChecked={editingPackage?.isFeatured}
-                    className="rounded border-beige-dark text-primary focus:ring-primary"
+                    className="rounded border-line-strong text-sage-deep focus:ring-primary"
                   />
                   <span className="text-sm">Destacado</span>
                 </label>
@@ -552,7 +552,7 @@ export default function AdminPaquetesPage() {
                     type="checkbox"
                     name="isShareable"
                     defaultChecked={editingPackage?.isShareable}
-                    className="rounded border-beige-dark text-primary focus:ring-primary"
+                    className="rounded border-line-strong text-sage-deep focus:ring-primary"
                   />
                   <span className="text-sm">Compartible</span>
                 </label>
@@ -604,9 +604,9 @@ export default function AdminPaquetesPage() {
                 autoComplete="off"
               />
               {(orderUserResults.length > 0 || isSearchingOrderUsers) && !orderSelectedUser && (
-                <div className="absolute z-10 mt-1 w-full bg-white border border-beige rounded-lg shadow-md max-h-60 overflow-y-auto">
+                <div className="absolute z-10 mt-1 w-full bg-white border border-line rounded-xl shadow-[0_18px_40px_-18px_rgba(13,15,13,0.25)] max-h-60 overflow-y-auto">
                   {isSearchingOrderUsers ? (
-                    <div className="px-3 py-2 text-sm text-gray-500 flex items-center gap-2">
+                    <div className="px-3 py-2 text-sm text-earthTone/80 flex items-center gap-2">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       Buscando...
                     </div>
@@ -621,19 +621,19 @@ export default function AdminPaquetesPage() {
                         <p className="font-medium text-sm text-foreground">
                           {u.name || 'Sin nombre'}
                         </p>
-                        <p className="text-xs text-gray-500">{u.email}</p>
+                        <p className="text-xs text-earthTone/80">{u.email}</p>
                       </button>
                     ))
                   )}
                 </div>
               )}
               {orderSelectedUser && (
-                <div className="mt-2 p-3 bg-beige rounded-lg flex items-center justify-between">
+                <div className="mt-2 p-3 bg-beige rounded-2xl flex items-center justify-between">
                   <div>
                     <p className="font-medium text-sm text-foreground">
                       {orderSelectedUser.name || 'Sin nombre'}
                     </p>
-                    <p className="text-xs text-gray-500">{orderSelectedUser.email}</p>
+                    <p className="text-xs text-earthTone/80">{orderSelectedUser.email}</p>
                   </div>
                   <Button
                     type="button"
@@ -682,7 +682,7 @@ export default function AdminPaquetesPage() {
                   value={orderExpiresAt}
                   onChange={(e) => setOrderExpiresAt(e.target.value)}
                 />
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-earthTone/80 mt-1">
                   Por defecto: {packages.find((p) => p.id === orderPackageId)?.validityDays} días desde hoy. Puedes ajustarla.
                 </p>
               </div>
@@ -719,10 +719,10 @@ export default function AdminPaquetesPage() {
 
                   <div
                     className={
-                      'p-4 rounded-lg text-sm ' +
+                      'p-4 rounded-2xl text-sm ' +
                       (isGift
-                        ? 'bg-amber-50 border border-amber-200 text-amber-800'
-                        : 'bg-emerald-50 border border-emerald-200 text-emerald-800')
+                        ? 'bg-sand/10 border border-sand/40 text-[#7A5A2E]'
+                        : 'bg-sage-wash border border-sage-light text-sage-deep')
                     }
                   >
                     {isGift ? (
@@ -738,19 +738,19 @@ export default function AdminPaquetesPage() {
                   </div>
 
                   {!isGift && hasPrice && (
-                    <label className="flex items-start gap-3 p-4 bg-blue-50 border border-blue-200 rounded-lg cursor-pointer">
+                    <label className="flex items-start gap-3 p-4 bg-[#EEF2F5] border border-[#D3DDE6] rounded-2xl cursor-pointer">
                       <input
                         type="checkbox"
                         checked={orderSendInvoice}
                         onChange={(e) => setOrderSendInvoice(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                        className="mt-0.5 h-4 w-4 rounded border-line-strong text-sage-deep focus:ring-primary"
                       />
                       <div className="text-sm">
-                        <p className="font-medium text-blue-800 flex items-center gap-1.5">
+                        <p className="font-medium text-[#3F5468] flex items-center gap-1.5">
                           <FileText className="h-4 w-4" />
                           Generar factura electrónica
                         </p>
-                        <p className="text-blue-600 mt-0.5">
+                        <p className="text-[#3F5468] mt-0.5">
                           Envía la venta al Facturador SV para crear el DTE por ${selectedPkg.price.toFixed(2)}.
                         </p>
                       </div>
@@ -791,7 +791,7 @@ export default function AdminPaquetesPage() {
             <ModalTitle>Confirmar eliminación</ModalTitle>
           </ModalHeader>
           <div className="py-4">
-            <p className="text-gray-600">
+            <p className="text-earthTone">
               ¿Estás seguro de que deseas eliminar este paquete? Si tiene compras asociadas, será desactivado en lugar de eliminado.
             </p>
             <div className="flex gap-3 mt-6">
@@ -805,7 +805,7 @@ export default function AdminPaquetesPage() {
               </Button>
               <Button
                 onClick={() => deleteConfirmId && handleDelete(deleteConfirmId)}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white"
+                className="flex-1 bg-[#A04A3A] hover:bg-[#873D2F] text-white"
                 isLoading={isDeleting}
               >
                 Eliminar

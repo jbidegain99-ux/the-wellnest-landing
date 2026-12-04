@@ -236,7 +236,7 @@ export default function ClassAttendancePage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-sage-deep" />
       </div>
     )
   }
@@ -244,8 +244,8 @@ export default function ClassAttendancePage() {
   if (!classData) {
     return (
       <div className="text-center py-12">
-        <AlertCircle className="h-12 w-12 mx-auto text-gray-400 mb-4" />
-        <p className="text-gray-600">Clase no encontrada</p>
+        <AlertCircle className="h-12 w-12 mx-auto text-earthTone/60 mb-4" />
+        <p className="text-earthTone">Clase no encontrada</p>
       </div>
     )
   }
@@ -259,9 +259,9 @@ export default function ClassAttendancePage() {
       {/* Back button */}
       <button
         onClick={() => router.push('/admin/asistencias')}
-        className="flex items-center gap-2 text-gray-600 hover:text-foreground transition-colors"
+        className="flex items-center gap-2 text-sm font-medium text-earthTone hover:text-foreground transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
         Volver a Asistencias
       </button>
 
@@ -269,14 +269,14 @@ export default function ClassAttendancePage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="font-serif text-2xl font-semibold text-foreground">
+            <h1 className="text-[30px] lg:text-[34px] font-light leading-[1.15] tracking-[-0.02em] text-foreground">
               {classData.discipline.name}
             </h1>
             {classData.classType && (
-              <span className="text-sm text-gray-500">({formatClassType(classData.classType)})</span>
+              <span className="text-sm text-earthTone/80">({formatClassType(classData.classType)})</span>
             )}
           </div>
-          <div className="flex items-center gap-4 text-sm text-gray-600 mt-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-earthTone mt-2">
             <span className="flex items-center gap-1">
               <Clock className="h-4 w-4" />
               {classDate.toLocaleTimeString('es-SV', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone: 'America/El_Salvador' })}
@@ -301,9 +301,9 @@ export default function ClassAttendancePage() {
 
       {/* Check-in confirmation banner */}
       {lastCheckedIn && (
-        <div className="bg-green-50 border border-green-200 rounded-lg p-3 flex items-center gap-2">
-          <Check className="h-4 w-4 text-green-600 flex-shrink-0" />
-          <span className="text-green-800 text-sm font-medium">
+        <div className="bg-sage-wash border border-sage-light rounded-2xl px-4 py-3 flex items-center gap-2">
+          <Check className="h-4 w-4 text-sage-deep flex-shrink-0" />
+          <span className="text-sage-deep text-sm font-medium">
             {lastCheckedIn.name} registrado — {lastCheckedIn.discipline}
           </span>
         </div>
@@ -312,24 +312,24 @@ export default function ClassAttendancePage() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4">
         <Card>
-          <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center">
-              <UserCheck className="h-5 w-5 text-green-600" />
+          <CardContent className="p-5 flex items-center gap-4">
+            <div className="w-11 h-11 flex-none rounded-full bg-sage-wash flex items-center justify-center">
+              <UserCheck className="h-5 w-5 text-sage-deep" />
             </div>
             <div>
-              <p className="text-2xl font-serif font-semibold text-green-600">{checkedInCount}</p>
-              <p className="text-sm text-gray-500">Presentes</p>
+              <p className="text-[28px] font-light leading-none tracking-[-0.02em] tabular-nums text-sage-deep">{checkedInCount}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone mt-1.5">Presentes</p>
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-yellow-50 flex items-center justify-center">
-              <Clock className="h-5 w-5 text-yellow-600" />
+          <CardContent className="p-5 flex items-center gap-4">
+            <div className="w-11 h-11 flex-none rounded-full bg-sand/10 flex items-center justify-center">
+              <Clock className="h-5 w-5 text-[#7A5A2E]" />
             </div>
             <div>
-              <p className="text-2xl font-serif font-semibold text-yellow-600">{pendingCount}</p>
-              <p className="text-sm text-gray-500">Pendientes</p>
+              <p className="text-[28px] font-light leading-none tracking-[-0.02em] tabular-nums text-[#7A5A2E]">{pendingCount}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone mt-1.5">Pendientes</p>
             </div>
           </CardContent>
         </Card>
@@ -340,23 +340,23 @@ export default function ClassAttendancePage() {
         <CardContent className="p-0">
           {classData.reservations.length === 0 ? (
             <div className="py-12 text-center">
-              <Users className="h-12 w-12 mx-auto text-gray-400 mb-4" />
-              <p className="text-gray-600">Sin reservaciones para esta clase</p>
+              <Users className="h-12 w-12 mx-auto text-earthTone/60 mb-4" />
+              <p className="text-earthTone">Sin reservaciones para esta clase</p>
             </div>
           ) : (
-            <div className="divide-y divide-gray-100">
+            <div className="divide-y divide-line">
               {classData.reservations.map((reservation) => (
                 <div
                   key={reservation.id}
-                  className="flex items-center justify-between p-4 hover:bg-gray-50 transition-colors"
+                  className="flex items-center justify-between p-4 hover:bg-linen transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     {/* Avatar initials */}
                     <div className={cn(
                       'w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium',
                       reservation.checkedIn
-                        ? 'bg-green-100 text-green-700'
-                        : 'bg-gray-100 text-gray-600'
+                        ? 'bg-sage-wash text-sage-deep'
+                        : 'bg-linen text-earthTone'
                     )}>
                       {reservation.user.name
                         .split(' ')
@@ -367,16 +367,16 @@ export default function ClassAttendancePage() {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">{reservation.user.name}</p>
-                      <p className="text-xs text-gray-500">{reservation.user.email}</p>
+                      <p className="text-xs text-earthTone/80">{reservation.user.email}</p>
                       {reservation.guestEmail && (
-                        <p className="text-xs text-primary mt-0.5">
+                        <p className="text-xs text-sage-deep mt-0.5">
                           + Invitado: {reservation.guestName || reservation.guestEmail}
                           {reservation.guestStatus && (
                             <span className={cn(
                               'ml-1',
-                              reservation.guestStatus === 'ACCEPTED' ? 'text-green-600' :
-                              reservation.guestStatus === 'DECLINED' ? 'text-red-500' :
-                              'text-yellow-600'
+                              reservation.guestStatus === 'ACCEPTED' ? 'text-sage-deep' :
+                              reservation.guestStatus === 'DECLINED' ? 'text-[#93402F]' :
+                              'text-[#7A5A2E]'
                             )}>
                               ({reservation.guestStatus === 'ACCEPTED' ? 'Aceptada' :
                                 reservation.guestStatus === 'DECLINED' ? 'Declinada' : 'Pendiente'})
@@ -393,7 +393,7 @@ export default function ClassAttendancePage() {
                         <div className="text-right">
                           <Badge variant="success">Presente</Badge>
                           {reservation.checkedInAt && (
-                            <p className="text-xs text-gray-500 mt-1">
+                            <p className="text-xs text-earthTone/80 mt-1">
                               {new Date(reservation.checkedInAt).toLocaleTimeString('es-SV', {
                                 hour: '2-digit', minute: '2-digit', hour12: true,
                                 timeZone: 'America/El_Salvador',
@@ -404,7 +404,7 @@ export default function ClassAttendancePage() {
                         <button
                           onClick={() => handleManualCheckIn(reservation.id)}
                           disabled={checkingInId !== null}
-                          className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors disabled:opacity-50"
+                          className="p-1.5 rounded-lg text-earthTone/60 hover:text-[#93402F] hover:bg-[#FBF0ED] transition-colors disabled:opacity-50"
                           title="Deshacer check-in"
                         >
                           <X className="h-4 w-4" />
@@ -414,7 +414,7 @@ export default function ClassAttendancePage() {
                       <button
                         onClick={() => handleManualCheckIn(reservation.id)}
                         disabled={checkingInId !== null}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-primary bg-primary/5 hover:bg-primary/10 transition-colors disabled:opacity-50"
+                        className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold text-sage-deep bg-sage-wash hover:bg-sage-light/60 transition-colors disabled:opacity-50"
                       >
                         <Check className="h-4 w-4" />
                         Check-in
@@ -422,7 +422,7 @@ export default function ClassAttendancePage() {
                     )}
                     <button
                       onClick={() => setCancelTarget(reservation)}
-                      className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                      className="p-1.5 rounded-lg text-earthTone/60 hover:text-[#93402F] hover:bg-[#FBF0ED] transition-colors"
                       title="Cancelar reserva y devolver clase"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -439,33 +439,33 @@ export default function ClassAttendancePage() {
       {classData.waitlist.length > 0 && (
         <Card>
           <CardContent className="p-0">
-            <div className="flex items-center justify-between p-4 border-b border-gray-100">
+            <div className="flex items-center justify-between p-4 border-b border-line">
               <div className="flex items-center gap-2">
-                <Hourglass className="h-4 w-4 text-amber-600" />
-                <h2 className="font-serif text-lg font-semibold text-foreground">Lista de espera</h2>
+                <Hourglass className="h-4 w-4 text-[#7A5A2E]" />
+                <h2 className="text-lg font-semibold text-foreground">Lista de espera</h2>
               </div>
               <Badge variant="warning">{classData.waitlist.length} en espera</Badge>
             </div>
-            <p className="px-4 pt-3 text-xs text-gray-500">
+            <p className="px-4 pt-3 text-xs text-earthTone/80">
               Si se libera un cupo, se asigna automáticamente a la primera de la lista que tenga un paquete válido. Usa las flechas para cambiar el orden.
             </p>
-            <div className="divide-y divide-gray-100">
+            <div className="divide-y divide-line">
               {classData.waitlist.map((entry) => (
                 <div key={entry.id} className="flex items-center justify-between gap-3 p-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-sm font-semibold">
+                    <div className="w-10 h-10 rounded-full bg-sand/25 text-[#7A5A2E] flex items-center justify-center text-sm font-semibold">
                       #{entry.position}
                     </div>
                     <div>
                       <p className="font-medium text-foreground">{entry.user.name}</p>
-                      <p className="text-xs text-gray-500">{entry.user.email}</p>
+                      <p className="text-xs text-earthTone/80">{entry.user.email}</p>
                       {entry.user.phone && (
-                        <p className="text-xs text-gray-500">{entry.user.phone}</p>
+                        <p className="text-xs text-earthTone/80">{entry.user.phone}</p>
                       )}
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <p className="text-xs text-gray-500 text-right">
+                    <p className="text-xs text-earthTone/80 text-right">
                       Se anotó el{' '}
                       {new Date(entry.createdAt).toLocaleString('es-SV', {
                         day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true,
@@ -477,7 +477,7 @@ export default function ClassAttendancePage() {
                         <button
                           onClick={() => handleMoveWaitlist(entry.id, 1)}
                           disabled={movingId !== null}
-                          className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-primary bg-primary/5 hover:bg-primary/10 transition-colors disabled:opacity-50"
+                          className="px-3 py-1.5 rounded-full text-xs font-semibold text-sage-deep bg-sage-wash hover:bg-sage-light/60 transition-colors disabled:opacity-50"
                           title="Poner de primera en la lista"
                         >
                           Poner #1
@@ -486,7 +486,7 @@ export default function ClassAttendancePage() {
                       <button
                         onClick={() => handleMoveWaitlist(entry.id, entry.position - 1)}
                         disabled={movingId !== null || entry.position === 1}
-                        className="p-1.5 rounded-lg text-gray-400 hover:text-foreground hover:bg-gray-100 transition-colors disabled:opacity-30 disabled:hover:bg-transparent"
+                        className="p-1.5 rounded-lg text-earthTone/60 hover:text-foreground hover:bg-linen transition-colors disabled:opacity-30 disabled:hover:bg-transparent"
                         title="Subir un lugar"
                         aria-label={`Subir a ${entry.user.name} un lugar`}
                       >
@@ -495,7 +495,7 @@ export default function ClassAttendancePage() {
                       <button
                         onClick={() => handleMoveWaitlist(entry.id, entry.position + 1)}
                         disabled={movingId !== null || entry.position === classData.waitlist.length}
-                        className="p-1.5 rounded-lg text-gray-400 hover:text-foreground hover:bg-gray-100 transition-colors disabled:opacity-30 disabled:hover:bg-transparent"
+                        className="p-1.5 rounded-lg text-earthTone/60 hover:text-foreground hover:bg-linen transition-colors disabled:opacity-30 disabled:hover:bg-transparent"
                         title="Bajar un lugar"
                         aria-label={`Bajar a ${entry.user.name} un lugar`}
                       >
@@ -515,8 +515,8 @@ export default function ClassAttendancePage() {
         <div className={cn(
           'p-4 rounded-xl flex items-center gap-3',
           cancelMessage.type === 'success'
-            ? 'bg-green-50 border border-green-200 text-green-700'
-            : 'bg-red-50 border border-red-200 text-red-700'
+            ? 'bg-sage-wash border border-sage-light text-sage-deep'
+            : 'bg-[#FBF0ED] border border-[#EBC9C1] text-[#93402F]'
         )}>
           {cancelMessage.type === 'success' ? (
             <Check className="h-5 w-5 flex-shrink-0" />
@@ -534,10 +534,10 @@ export default function ClassAttendancePage() {
             <ModalTitle>Cancelar reserva</ModalTitle>
           </ModalHeader>
           <div className="px-6 pb-2 space-y-3">
-            <p className="text-gray-600">
+            <p className="text-earthTone">
               Estas a punto de cancelar la reserva de <strong>{cancelTarget?.user.name}</strong> ({cancelTarget?.user.email}) en esta clase.
             </p>
-            <div className="p-3 bg-green-50 border border-green-200 rounded-lg text-sm text-green-700">
+            <div className="p-3 bg-sage-wash border border-sage-light rounded-2xl text-sm text-sage-deep">
               Se le devolvera 1 clase a su paquete automaticamente.
             </div>
           </div>
@@ -576,17 +576,14 @@ export default function ClassAttendancePage() {
               <div className={cn(
                 'p-4 rounded-xl flex items-center gap-3',
                 scanResult.type === 'success'
-                  ? 'bg-green-50 border border-green-200'
-                  : 'bg-red-50 border border-red-200'
+                  ? 'bg-sage-wash border border-sage-light'
+                  : 'bg-[#FBF0ED] border border-[#EBC9C1]'
               )}>
-                <div className={cn(
-                  'w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0',
-                  scanResult.type === 'success' ? 'bg-green-100' : 'bg-red-100'
-                )}>
+                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center flex-shrink-0">
                   {scanResult.type === 'success' ? (
-                    <Check className="h-5 w-5 text-green-600" />
+                    <Check className="h-5 w-5 text-sage-deep" />
                   ) : (
-                    <X className="h-5 w-5 text-red-600" />
+                    <X className="h-5 w-5 text-[#93402F]" />
                   )}
                 </div>
                 <div>
@@ -595,7 +592,7 @@ export default function ClassAttendancePage() {
                   )}
                   <p className={cn(
                     'text-sm',
-                    scanResult.type === 'success' ? 'text-green-700' : 'text-red-700'
+                    scanResult.type === 'success' ? 'text-sage-deep' : 'text-[#93402F]'
                   )}>
                     {scanResult.message}
                   </p>
@@ -605,7 +602,7 @@ export default function ClassAttendancePage() {
 
             {isProcessing && (
               <div className="flex items-center justify-center py-2">
-                <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                <Loader2 className="h-5 w-5 animate-spin text-sage-deep" />
               </div>
             )}
           </div>

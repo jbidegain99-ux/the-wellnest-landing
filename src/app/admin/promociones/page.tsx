@@ -225,7 +225,7 @@ export default function AdminPromocionesPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-sage-deep" />
       </div>
     )
   }
@@ -235,10 +235,10 @@ export default function AdminPromocionesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">
+          <h1 className="text-[34px] sm:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">
             Promociones
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-earthTone mt-1">
             Administra códigos de descuento
           </p>
         </div>
@@ -250,14 +250,14 @@ export default function AdminPromocionesPage() {
 
       {/* Success/Error Messages */}
       {successMessage && (
-        <div className="p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-2 text-green-700">
+        <div role="status" className="p-4 bg-sage-wash border border-sage/40 rounded-2xl flex items-center gap-2 text-sage-deep">
           <Check className="h-5 w-5" />
           {successMessage}
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-red-700">
+        <div className="p-4 bg-[#F6E3E1] border border-[#E9C9C5] rounded-2xl flex items-center gap-2 text-[#8E3F3A]">
           <AlertCircle className="h-5 w-5" />
           {errorMessage}
         </div>
@@ -268,41 +268,41 @@ export default function AdminPromocionesPage() {
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-beige">
+              <thead className="border-b border-line">
                 <tr>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                     Código
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                     Descuento
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                     Usos
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                     Vigencia
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                     Estado
                   </th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-right py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                     Acciones
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-beige">
+              <tbody className="divide-y divide-line">
                 {discountCodes.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-gray-500">
+                    <td colSpan={6} className="py-8 text-center text-earthTone/80">
                       No hay códigos de descuento. Crea uno nuevo.
                     </td>
                   </tr>
                 ) : (
                   discountCodes.map((promo) => (
-                    <tr key={promo.id}>
+                    <tr key={promo.id} className="transition-colors hover:bg-beige">
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2">
-                          <code className="font-mono font-medium text-foreground bg-beige px-2 py-1 rounded">
+                          <code className="font-mono font-semibold text-foreground bg-beige px-2.5 py-1 rounded-lg">
                             {promo.code}
                           </code>
                           <Button
@@ -314,14 +314,14 @@ export default function AdminPromocionesPage() {
                           </Button>
                         </div>
                       </td>
-                      <td className="py-3 px-4 font-medium text-primary">
+                      <td className="py-3 px-4 text-lg font-light text-sage-deep tabular-nums">
                         {promo.percentage}%
                       </td>
-                      <td className="py-3 px-4 text-gray-600">
+                      <td className="py-3 px-4 text-earthTone">
                         {promo.currentUses}
                         {promo.maxUses !== null && ` / ${promo.maxUses}`}
                       </td>
-                      <td className="py-3 px-4 text-sm text-gray-600">
+                      <td className="py-3 px-4 text-sm text-earthTone">
                         <div>
                           {formatDate(new Date(promo.validFrom))} -
                         </div>
@@ -358,7 +358,7 @@ export default function AdminPromocionesPage() {
                             variant="ghost"
                             size="sm"
                             onClick={() => setDeleteConfirmId(promo.id)}
-                            className="text-[var(--color-error)]"
+                            className="text-[#8E3F3A]"
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -454,7 +454,7 @@ export default function AdminPromocionesPage() {
                   type="checkbox"
                   name="isActive"
                   defaultChecked={editingPromo?.isActive ?? true}
-                  className="rounded border-beige-dark text-primary focus:ring-primary"
+                  className="rounded border-line-strong accent-[#5A6E4E] focus:ring-sage-deep"
                 />
                 <span className="text-sm">Activo</span>
               </label>
@@ -484,7 +484,7 @@ export default function AdminPromocionesPage() {
             <ModalTitle>Confirmar eliminación</ModalTitle>
           </ModalHeader>
           <div className="py-4">
-            <p className="text-gray-600">
+            <p className="text-earthTone">
               ¿Estás segura de que deseas eliminar este código de descuento? Esta acción no se puede deshacer.
             </p>
             <div className="flex gap-3 mt-6">
@@ -498,7 +498,7 @@ export default function AdminPromocionesPage() {
               </Button>
               <Button
                 onClick={() => deleteConfirmId && handleDelete(deleteConfirmId)}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white"
+                className="flex-1 bg-[#8E3F3A] hover:bg-[#7A3531] text-white"
                 isLoading={isDeleting}
               >
                 Eliminar

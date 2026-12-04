@@ -39,31 +39,31 @@ export function MixRadar({ mix }: MixRadarProps) {
       viewBox={`0 0 ${W} ${H}`}
       role="img"
       aria-label={`Mezcla de los últimos 30 días, relativa al eje más trabajado: ${description}`}
-      className="w-full max-w-[340px] h-auto mx-auto"
+      className="mx-auto block h-auto w-full max-w-[436px]"
     >
       {RINGS.map((ring) => (
         <polygon
           key={ring}
           points={polygon(AXES.map(() => R * ring))}
           fill="none"
-          className="stroke-beige-dark"
+          stroke="#E2D8C8"
           strokeWidth={1}
         />
       ))}
       {AXES.map((a, i) => {
         const [x, y] = point(i, R)
-        return <line key={a} x1={CX} y1={CY} x2={x} y2={y} className="stroke-beige-dark" strokeWidth={1} />
+        return <line key={a} x1={CX} y1={CY} x2={x} y2={y} stroke="#E2D8C8" strokeWidth={1} />
       })}
       <polygon
         points={polygon(AXES.map((a) => R * Math.min(Math.max(mix[a], 0), 1)))}
-        className="fill-primary stroke-primary-600"
-        fillOpacity={0.35}
+        fill="rgba(156,175,136,.4)"
+        stroke="#5A6E4E"
         strokeWidth={2}
         strokeLinejoin="round"
       />
       {AXES.map((a, i) => {
         const [x, y] = point(i, R * Math.min(Math.max(mix[a], 0), 1))
-        return <circle key={a} cx={x} cy={y} r={3} className="fill-primary-600" />
+        return <circle key={a} cx={x} cy={y} r={3} fill="#5A6E4E" />
       })}
       {AXES.map((a, i) => {
         const [x, y] = point(i, LABEL_R)
@@ -79,7 +79,7 @@ export function MixRadar({ mix }: MixRadarProps) {
             y={y + dy}
             textAnchor={anchor}
             className="fill-foreground"
-            style={{ fontSize: 13 }}
+            style={{ fontSize: 13.5, fontWeight: 500 }}
           >
             {AXIS_LABELS[a]}
           </text>

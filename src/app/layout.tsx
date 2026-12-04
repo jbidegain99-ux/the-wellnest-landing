@@ -14,7 +14,7 @@ import { isQa } from '@/lib/appEnv'
 const quicksand = Quicksand({
   subsets: ['latin'],
   variable: '--font-quicksand',
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700'],
 })
 
 export const metadata: Metadata = {
@@ -46,7 +46,7 @@ export default function RootLayout({
     <html lang="es" className={quicksand.variable}>
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#9CAF88" />
+        <meta name="theme-color" content="#0D0F0D" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Wellnest" />

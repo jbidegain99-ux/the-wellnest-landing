@@ -1,40 +1,36 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, Clock, Users, Sparkles } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { getBrandAssets } from '@/lib/assets'
-
-// Force dynamic rendering - never cache this page
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+import { ArrowRight, ChevronDown, Info } from 'lucide-react'
+import { PageHeader } from '@/components/sol/PageHeader'
+import { LeafIcon } from '@/components/home/DisciplinesList'
+import { cn } from '@/lib/utils'
 
 // Duración estándar para todas las disciplinas (centralizado)
 const DEFAULT_CLASS_DURATION = '45 min'
 
-// Default images as fallback
-const DEFAULT_IMAGES = {
-  yoga: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1200&q=80',
-  pilates: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&q=80',
-  pole: 'https://images.unsplash.com/photo-1600618528240-fb9fc964b853?w=1200&q=80',
-  'aro-telas': 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&q=80',
-  'terapia-de-sonido': 'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?w=1200&q=80',
-  nutricion: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&q=80',
-}
-
-// Asset keys mapping
-const ASSET_KEYS = {
-  yoga: 'discipline_yoga_image_url',
-  pilates: 'discipline_pilates_image_url',
-  pole: 'discipline_pole_image_url',
-  'aro-telas': 'discipline_aerials_image_url',
-  'terapia-de-sonido': 'discipline_sound_image_url',
-  nutricion: 'discipline_nutrition_image_url',
+interface Discipline {
+  /** Ancla de la página: /clases#<id> (lo usan el inicio y el Footer) */
+  id: string
+  name: string
+  tagline: string
+  description: string
+  note?: string
+  benefits: string[]
+  duration: string
+  level: string
+  /** Foto del rediseño "Sol"; sin foto se dibuja la hoja (Nutrición) */
+  image?: string
+  imageAlt?: string
+  imagePosition?: string
 }
 
 // Base discipline data - Copy exacto del documento Wellnest
-const baseDisciplines = [
+const disciplines: Discipline[] = [
   {
     id: 'yoga',
+    image: '/images/sol/yoga-mudra-luna.jpg',
+    imageAlt: 'Mano en mudra frente a la lámpara de luna',
+    imagePosition: '60% 30%',
     name: 'Yoga',
     tagline: 'Encuentra tu balance interior',
     description:
@@ -48,15 +44,17 @@ const baseDisciplines = [
     ],
     duration: DEFAULT_CLASS_DURATION,
     level: 'Todos los niveles',
-    color: 'from-[#959D93]/50 to-[#7A9A6D]/50',
   },
   {
     id: 'pilates',
+    image: '/images/sol/pilates-aro.jpg',
+    imageAlt: 'Manos sosteniendo un aro de pilates',
+    imagePosition: '56% 40%',
     name: 'Pilates Mat',
     tagline: 'Fortalece tu centro, estiliza tu postura',
     description:
       'Pilates Mat es una práctica en Mat que fortalece el core profundo, mejora la alineación y cultiva un movimiento controlado y elegante. Te guiamos con precisión para que sientas un cuerpo más estable, ligero y armonioso.',
-    note: 'Nota: Nuestras clases son Pilates Mat, no utilizamos maquinas reformer.',
+    note: 'Nuestras clases son Pilates Mat, no utilizamos máquinas reformer.',
     benefits: [
       'Core profundo más fuerte y estable',
       'Mejor postura y alineación corporal',
@@ -66,10 +64,12 @@ const baseDisciplines = [
     ],
     duration: DEFAULT_CLASS_DURATION,
     level: 'Todos los niveles',
-    color: 'from-[#111316]/50 to-[#2A2A2A]/50',
   },
   {
     id: 'pole',
+    image: '/images/sol/pole-barra.jpg',
+    imageAlt: 'Mano sujetando la barra de pole',
+    imagePosition: '46% 62%',
     name: 'Pole Fitness',
     tagline: 'Desafía tus límites, empodera tu energía',
     description:
@@ -82,10 +82,12 @@ const baseDisciplines = [
     ],
     duration: DEFAULT_CLASS_DURATION,
     level: 'Todos los niveles',
-    color: 'from-[#B0B0B0]/50 to-[#8A8A8A]/50',
   },
   {
     id: 'aro-telas',
+    image: '/images/sol/aro-persona.jpg',
+    imageAlt: 'Alumna en el aro aéreo bajo las telas del techo del estudio',
+    imagePosition: '48% 64%',
     name: 'Aro y Telas',
     tagline: 'Fluye con confianza',
     description:
@@ -99,10 +101,12 @@ const baseDisciplines = [
     ],
     duration: DEFAULT_CLASS_DURATION,
     level: 'Todos los niveles',
-    color: 'from-[#9B7BB8]/50 to-[#7A5A9E]/50',
   },
   {
     id: 'terapia-de-sonido',
+    image: '/images/sol/sonido-campanas.jpg',
+    imageAlt: 'Una mano junto a campanas de bronce',
+    imagePosition: '46% 40%',
     name: 'Terapia de Sonido',
     tagline: 'Conecta con tu ser interior',
     description:
@@ -116,12 +120,14 @@ const baseDisciplines = [
     ],
     duration: DEFAULT_CLASS_DURATION,
     level: 'Todos los niveles',
-    color: 'from-[#482F21]/50 to-[#5D4E42]/50',
   },
   {
     id: 'nutricion',
     name: 'Nutrición',
     tagline: 'Cuidamos tu salud',
+    image: '/images/sol/nutricion-mesa.jpg',
+    imageAlt: 'Verduras frescas, hierbas y calabazas sobre una mesa de madera',
+    imagePosition: '50% 60%',
     description:
       'En Wellnest integramos nutrición con nutricionistas especializadas para acompañarte con un enfoque completo: movimiento, hábitos y bienestar en un mismo lugar. Honramos tu estilo de vida, tus necesidades y tu ritmo, para que construyas hábitos reales, sostenibles y con consciencia.',
     benefits: [
@@ -133,7 +139,6 @@ const baseDisciplines = [
     ],
     duration: DEFAULT_CLASS_DURATION,
     level: 'Consulta individual',
-    color: 'from-[#B8D4A8]/50 to-[#9AC088]/50',
   },
 ]
 
@@ -143,150 +148,222 @@ export const metadata = {
     'Descubre nuestras disciplinas: Yoga, Pilates Mat, Pole Fitness, Terapia de Sonido y Nutrición. Bienestar integral en El Salvador.',
 }
 
-export default async function ClasesPage() {
-  // Load brand assets from database
-  const assets = await getBrandAssets()
+function Arrow() {
+  return <ArrowRight className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+}
 
-  // Build disciplines with dynamic images from assets
-  const disciplines = baseDisciplines.map((discipline) => {
-    const assetKey = ASSET_KEYS[discipline.id as keyof typeof ASSET_KEYS]
-    const defaultImage = DEFAULT_IMAGES[discipline.id as keyof typeof DEFAULT_IMAGES]
-    return {
-      ...discipline,
-      image: assets[assetKey]?.url || defaultImage,
-    }
-  })
+function BenefitList({ benefits, dark }: { benefits: string[]; dark: boolean }) {
+  return (
+    <ul
+      className={cn(
+        'mt-3.5 grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-x-7 gap-y-2.5 text-base',
+        dark ? 'text-[#E9E2D5]' : 'text-foreground'
+      )}
+    >
+      {benefits.map((benefit) => (
+        <li
+          key={benefit}
+          className="flex items-start gap-2.5 before:mt-2.5 before:h-[7px] before:w-[7px] before:flex-none before:rounded-full before:bg-sage before:content-['']"
+        >
+          {benefit}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+interface DisciplineArticleProps {
+  discipline: Discipline
+  /** Foto a la derecha en escritorio */
+  alt?: boolean
+  /** Sin línea superior (primera de su sección) */
+  first?: boolean
+  /** Sección oscura (Terapia de Sonido) */
+  dark?: boolean
+}
+
+function DisciplineArticle({ discipline, alt = false, first = false, dark = false }: DisciplineArticleProps) {
+  return (
+    <article
+      id={discipline.id}
+      className={cn(
+        'flex scroll-mt-20 flex-wrap items-center gap-6 py-10 md:gap-[clamp(28px,5vw,80px)] md:py-[clamp(52px,6vw,88px)]',
+        alt && 'flex-row-reverse',
+        !first && !dark && 'border-t border-line'
+      )}
+    >
+      <div
+        className={cn(
+          'relative aspect-[4/3.1] min-w-0 flex-[1_1_360px] overflow-hidden rounded-[32px] md:aspect-[5/5.5]',
+          dark ? 'bg-[#0B1110]' : 'bg-line'
+        )}
+      >
+        {discipline.image ? (
+          <Image
+            src={discipline.image}
+            alt={discipline.imageAlt ?? ''}
+            fill
+            sizes="(max-width: 900px) 89vw, 45vw"
+            className="object-cover"
+            style={{ objectPosition: discipline.imagePosition }}
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-[#DDE6D5] text-[#4C5E41]">
+            <LeafIcon className="h-16 w-16" strokeWidth={1} />
+          </div>
+        )}
+      </div>
+
+      <div className="min-w-0 flex-[1.15_1_440px]">
+        <h2 className="sol-h2">{discipline.name}</h2>
+        <p
+          className={cn(
+            'mt-2.5 text-[clamp(18px,1.5vw,21px)] font-medium',
+            dark ? 'text-sand' : 'text-[#6B5A3C]'
+          )}
+        >
+          {discipline.tagline}
+        </p>
+        <p
+          className={cn(
+            'mt-5 max-w-[34em] text-base [text-wrap:pretty] md:text-[17px]',
+            dark ? 'text-mist-dark' : 'text-earthTone'
+          )}
+        >
+          {discipline.description}
+        </p>
+
+        {discipline.note && (
+          <p className="mt-[18px] flex max-w-[34em] items-start gap-2.5 rounded-2xl bg-linen px-4 py-3 text-[15px] text-foreground">
+            <Info className="mt-[3px] h-[18px] w-[18px] flex-none" strokeWidth={1.75} aria-hidden="true" />
+            <span>{discipline.note}</span>
+          </p>
+        )}
+
+        <div className="mt-6 flex flex-wrap gap-2.5">
+          {[discipline.duration, discipline.level].map((meta) => (
+            <span
+              key={meta}
+              className={cn(
+                'inline-flex h-9 items-center rounded-full px-3.5 text-[14.5px] font-semibold',
+                dark ? 'bg-linen/10 text-linen' : 'bg-[#F0E8DA] text-foreground'
+              )}
+            >
+              {meta}
+            </span>
+          ))}
+        </div>
+
+        {/* Beneficios: siempre a la vista en escritorio; plegables en móvil */}
+        <div className="mt-7 hidden md:block">
+          <h3
+            className={cn(
+              'text-[13.5px] font-bold uppercase tracking-[0.14em]',
+              dark ? 'text-mist-dark' : 'text-earthTone'
+            )}
+          >
+            Beneficios
+          </h3>
+          <BenefitList benefits={discipline.benefits} dark={dark} />
+        </div>
+        <details className="group mt-7 md:hidden">
+          <summary
+            className={cn(
+              'flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-full border px-[18px] text-[13.5px] font-bold uppercase tracking-[0.1em] [&::-webkit-details-marker]:hidden',
+              dark ? 'border-linen/30 text-mist-dark' : 'border-line-dark text-earthTone'
+            )}
+          >
+            Beneficios
+            <ChevronDown
+              className="h-[18px] w-[18px] transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </summary>
+          <BenefitList benefits={discipline.benefits} dark={dark} />
+        </details>
+
+        <div className="mt-[30px] flex">
+          <Link
+            href="/horarios"
+            className={cn('sol-btn sol-btn-md', dark ? 'sol-btn-ghost' : 'sol-btn-line')}
+          >
+            Ver horarios
+            <Arrow />
+          </Link>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+export default function ClasesPage() {
+  const sonidoIndex = disciplines.findIndex((d) => d.id === 'terapia-de-sonido')
+  const before = disciplines.slice(0, sonidoIndex)
+  const sonido = disciplines[sonidoIndex]
+  const after = disciplines.slice(sonidoIndex + 1)
 
   return (
-    <>
-      {/* Hero */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-beige to-cream">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="font-serif text-5xl md:text-6xl font-semibold text-foreground mb-6">
-            Nuestras Disciplinas
-          </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Explora las diferentes prácticas que ofrecemos y encuentra la que
-            resuene contigo. Con nuestros paquetes flexibles, puedes disfrutar
-            de todas.
-          </p>
-        </div>
-      </section>
+    <div className="bg-cream text-[17px] leading-[1.6] text-foreground">
+      <PageHeader
+        title="Nuestras disciplinas"
+        subtitle="Explora las diferentes prácticas que ofrecemos y encuentra la que resuene contigo. Con nuestros paquetes flexibles, puedes disfrutar de todas."
+        image="/images/sol/mano-luna.jpg"
+        imagePosition="100% 40%"
+      />
 
-      {/* Disciplines */}
-      <section className="py-16 bg-cream">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-          {disciplines.map((discipline, index) => (
-            <div
-              key={discipline.id}
-              id={discipline.id}
-              className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center scroll-mt-24 ${
-                index % 2 === 1 ? 'lg:flex-row-reverse' : ''
-              }`}
-            >
-              {/* Image */}
-              <div
-                className={`relative h-80 lg:h-[500px] rounded-3xl overflow-hidden ${
-                  index % 2 === 1 ? 'lg:order-2' : ''
-                }`}
-              >
-                <Image
-                  src={discipline.image}
-                  alt={`Clase de ${discipline.name} en Wellnest`}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-                {/* Gradient overlay for legibility */}
-                <div
-                  className={`absolute inset-0 bg-gradient-to-br ${discipline.color} opacity-60`}
-                />
-              </div>
-
-              {/* Content */}
-              <div className={index % 2 === 1 ? 'lg:order-1' : ''}>
-                <h2 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mb-2">
-                  {discipline.name}
-                </h2>
-                <p className="text-primary text-lg font-medium mb-6">
-                  {discipline.tagline}
-                </p>
-                <p className="text-gray-600 text-lg mb-4 leading-relaxed">
-                  {discipline.description}
-                </p>
-
-                {/* Note for Pilates */}
-                {'note' in discipline && discipline.note && (
-                  <p className="text-sm text-primary font-medium mb-4 p-3 bg-primary/5 rounded-lg">
-                    {discipline.note}
-                  </p>
-                )}
-
-                {/* Meta info */}
-                <div className="flex flex-wrap gap-4 mb-6">
-                  <div className="flex items-center gap-2 text-gray-600">
-                    <Clock className="h-5 w-5 text-primary" />
-                    <span>{discipline.duration}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-gray-600">
-                    <Users className="h-5 w-5 text-primary" />
-                    <span>{discipline.level}</span>
-                  </div>
-                </div>
-
-                {/* Benefits */}
-                <div className="mb-8">
-                  <h3 className="font-medium text-foreground mb-3 flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-primary" />
-                    Beneficios
-                  </h3>
-                  <ul className="space-y-2">
-                    {discipline.benefits.map((benefit) => (
-                      <li key={benefit} className="flex items-start gap-2 text-gray-600">
-                        <span className="text-primary mt-1">•</span>
-                        {benefit}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link href="/horarios">
-                  <Button>
-                    Ver Horarios
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
-              </div>
-            </div>
+      <section>
+        <div className="sol-wrap">
+          {before.map((discipline, i) => (
+            <DisciplineArticle key={discipline.id} discipline={discipline} alt={i % 2 === 1} first={i === 0} />
           ))}
         </div>
       </section>
 
+      {sonido && (
+        <section className="bg-ink-800 text-linen">
+          <div className="sol-wrap">
+            <DisciplineArticle discipline={sonido} dark />
+          </div>
+        </section>
+      )}
+
+      {after.length > 0 && (
+        <section>
+          <div className="sol-wrap">
+            {after.map((discipline, i) => (
+              <DisciplineArticle
+                key={discipline.id}
+                discipline={discipline}
+                alt={i % 2 === 0}
+                first={i === 0}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* CTA */}
-      <section className="py-24 bg-beige">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="font-serif text-4xl font-semibold text-foreground mb-6">
-            ¿Lista para comenzar?
-          </h2>
-          <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
-            Con un solo paquete de clases, puedes asistir a cualquiera de nuestras
-            disciplinas. Elige según tu estado de ánimo.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/paquetes">
-              <Button size="lg">
-                Ver Paquetes
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+      <section className="bg-linen py-[clamp(60px,7vw,100px)]">
+        <div className="sol-wrap flex flex-wrap items-center justify-between gap-x-16 gap-y-7">
+          <div className="min-w-0 flex-[1_1_420px]">
+            <h2 className="sol-h2">¿Lista para comenzar?</h2>
+            <p className="mt-[18px] max-w-[32em] text-earthTone [text-wrap:pretty]">
+              Con un solo paquete de clases, puedes asistir a cualquiera de nuestras disciplinas. Elige
+              según tu estado de ánimo.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3.5">
+            <Link href="/paquetes" className="sol-btn sol-btn-sage">
+              Ver paquetes
+              <Arrow />
             </Link>
-            <Link href="/registro">
-              <Button size="lg" variant="outline">
-                Crear Cuenta
-              </Button>
+            <Link href="/registro" className="sol-btn sol-btn-line">
+              Crear cuenta
             </Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

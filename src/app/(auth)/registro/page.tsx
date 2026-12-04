@@ -3,9 +3,22 @@
 import * as React from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Eye, EyeOff, Mail, Lock, User, Phone } from 'lucide-react'
+import { Mail, Lock, User, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { cn } from '@/lib/utils'
+import {
+  AuthShell,
+  AuthIntro,
+  PasswordToggle,
+  authCardClass,
+  authErrorClass,
+  authFieldClass,
+  authLabelClass,
+  authLinkClass,
+  authNoticeClass,
+  authSubmitClass,
+} from '../_components/AuthShell'
 
 export default function RegistroPage() {
   const router = useRouter()
@@ -53,119 +66,117 @@ export default function RegistroPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cream py-12 px-4">
+    <AuthShell>
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block">
-            <span className="font-serif text-3xl font-semibold text-foreground">
-              Wellnest
-            </span>
-          </Link>
-          <h1 className="font-serif text-2xl font-semibold text-foreground mt-6">
-            Crea tu cuenta
-          </h1>
-          <p className="text-gray-600 mt-2">
-            Únete a nuestra comunidad de bienestar
-          </p>
-        </div>
+        <AuthIntro title="Crea tu cuenta" subtitle="Únete a nuestra comunidad de bienestar" />
 
-        <div className="bg-white rounded-2xl p-8 shadow-sm">
+        <div className={authCardClass}>
           {error && (
-            <div className="mb-6 p-4 bg-[var(--color-error)]/10 text-[var(--color-error)] rounded-lg text-sm">
+            <div role="alert" className={authErrorClass}>
               {error}
             </div>
           )}
 
           {notice && (
-            <div role="status" className="mb-6 p-4 bg-primary/10 text-foreground rounded-lg text-sm">
+            <div role="status" className={authNoticeClass}>
               {notice}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            <Input
-              label="Nombre completo"
-              name="name"
-              type="text"
-              placeholder="Tu nombre"
-              required
-              icon={<User className="h-5 w-5" />}
-            />
-
-            <Input
-              label="Email"
-              name="email"
-              type="email"
-              placeholder="tu@email.com"
-              required
-              icon={<Mail className="h-5 w-5" />}
-            />
-
-            <Input
-              label="Teléfono"
-              name="phone"
-              type="tel"
-              placeholder="+503 1234 5678"
-              icon={<Phone className="h-5 w-5" />}
-            />
-
-            <div className="relative">
+            <div>
+              <label htmlFor="registro-nombre" className={authLabelClass}>Nombre completo</label>
               <Input
-                label="Contraseña"
-                name="password"
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Mínimo 8 caracteres"
+                id="registro-nombre"
+                name="name"
+                type="text"
+                autoComplete="name"
+                placeholder="Tu nombre"
                 required
-                minLength={8}
-                icon={<Lock className="h-5 w-5" />}
+                icon={<User className="h-5 w-5" aria-hidden="true" />}
+                className={authFieldClass()}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-[38px] text-gray-400 hover:text-gray-600"
-              >
-                {showPassword ? (
-                  <EyeOff className="h-5 w-5" />
-                ) : (
-                  <Eye className="h-5 w-5" />
-                )}
-              </button>
             </div>
 
-            <div className="text-sm">
-              <label className="flex items-start gap-2 cursor-pointer">
+            <div>
+              <label htmlFor="registro-email" className={authLabelClass}>Email</label>
+              <Input
+                id="registro-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="tu@email.com"
+                required
+                icon={<Mail className="h-5 w-5" aria-hidden="true" />}
+                className={authFieldClass()}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="registro-telefono" className={authLabelClass}>Teléfono</label>
+              <Input
+                id="registro-telefono"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                placeholder="+503 1234 5678"
+                icon={<Phone className="h-5 w-5" aria-hidden="true" />}
+                className={authFieldClass()}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="registro-password" className={authLabelClass}>Contraseña</label>
+              <div className="relative">
+                <Input
+                  id="registro-password"
+                  name="password"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  placeholder="Mínimo 8 caracteres"
+                  required
+                  minLength={8}
+                  icon={<Lock className="h-5 w-5" aria-hidden="true" />}
+                  className={cn(authFieldClass(), 'pr-12')}
+                />
+                <PasswordToggle shown={showPassword} onToggle={() => setShowPassword(!showPassword)} />
+              </div>
+            </div>
+
+            <div className="text-[15px]">
+              <label className="flex cursor-pointer items-start gap-2.5">
                 <input
                   type="checkbox"
                   name="terms"
                   required
-                  className="mt-1 rounded border-beige-dark text-primary focus:ring-primary"
+                  className="mt-1 h-4 w-4 flex-none rounded accent-[#5A6E4E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand"
                 />
-                <span className="text-gray-600">
+                <span className="text-earthTone">
                   Acepto los{' '}
-                  <Link href="/terminos" className="text-primary hover:underline">
+                  <Link href="/terminos" className={authLinkClass}>
                     términos y condiciones
                   </Link>{' '}
                   y la{' '}
-                  <Link href="/privacidad" className="text-primary hover:underline">
+                  <Link href="/terminos" className={authLinkClass}>
                     política de privacidad
                   </Link>
                 </span>
               </label>
             </div>
 
-            <Button type="submit" className="w-full" isLoading={isLoading}>
-              Crear Cuenta
+            <Button type="submit" className={authSubmitClass} isLoading={isLoading}>
+              Crear cuenta
             </Button>
           </form>
         </div>
 
-        <p className="text-center mt-6 text-gray-600">
+        <p className="mt-7 text-center text-earthTone">
           ¿Ya tienes cuenta?{' '}
-          <Link href="/login" className="text-primary hover:underline font-medium">
+          <Link href="/login" className={authLinkClass}>
             Inicia sesión
           </Link>
         </p>
       </div>
-    </div>
+    </AuthShell>
   )
 }

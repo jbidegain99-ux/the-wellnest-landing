@@ -7,11 +7,11 @@ import { useProgressGlance } from '@/components/progress/ProgressGlanceProvider'
 import { glanceStripParts } from '@/lib/progress/glanceText'
 
 /**
- * Franja de progreso en la home, dentro del hero bajo el Navbar (vidrio oscuro
- * sobre el video). Sin sesión, mientras carga o si falla: no aparece.
- * En móvil va en el flujo del hero (que es flex-col) y empuja el contenido, para
- * no tapar el logo en pantallas bajas; el hero ya trae pt-12, así que pt-8 la deja
- * justo bajo el Navbar (h-20). Desde md flota en posición absoluta y no mueve nada.
+ * Franja de progreso en la home (rediseño "Sol"): píldora oscura dentro del hero,
+ * justo bajo el Navbar fijo. Sin sesión, mientras carga o si falla: no aparece.
+ * Va en el flujo del hero (que es flex-col). La clase marcadora `home-strip` la usa
+ * el hero (`[.home-strip~&]`) para quitar en móvil el espacio que ella ya ocupa.
+ * En móvil es un bloque a lo ancho con dos líneas y chevron; desde md, una píldora.
  */
 export function HomeProgressStrip() {
   const { glance } = useProgressGlance()
@@ -21,64 +21,59 @@ export function HomeProgressStrip() {
   const parts = glanceStripParts(glance)
 
   return (
-    <div className="pointer-events-none relative z-20 pb-4 pt-8 md:absolute md:inset-x-0 md:top-20 md:p-0">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div
-          className="glance-fade-in pointer-events-auto flex items-center gap-3 rounded-2xl bg-black/35 py-2 pl-2.5 pr-3 text-white ring-1 ring-white/15 backdrop-blur-md sm:inline-flex sm:rounded-full sm:py-1.5 sm:pl-2 sm:pr-2"
-        >
-          {firstClass ? (
-            <>
-              <p className="min-w-0 flex-1 pl-1.5 text-sm leading-snug sm:flex-none">
-                Reserva tu primera clase y empieza a sumar logros
-              </p>
-              <Link
-                href="/reservar"
-                className="shrink-0 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              >
-                Reservar
-              </Link>
-            </>
-          ) : (
+    <div className="home-strip sol-wrap relative z-[4] flex md:-mt-0.5">
+      <div className="glance-fade-in flex w-full min-w-0 items-center gap-3 rounded-[22px] border border-linen/[.22] bg-ink/[.74] py-[9px] pl-[11px] pr-3 text-[14.5px] leading-[1.35] text-linen backdrop-blur-sm transition-colors hover:border-linen/[.55] md:inline-flex md:min-h-12 md:w-auto md:max-w-full md:rounded-full md:py-2 md:pl-[9px] md:pr-2">
+        {firstClass ? (
+          <>
+            <p className="min-w-0 flex-1 pl-1.5 md:flex-none">Reserva tu primera clase y empieza a sumar logros</p>
             <Link
-              href="/perfil/progreso"
-              className="group flex min-w-0 flex-1 items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:flex-none"
+              href="/reservar"
+              className="shrink-0 rounded-full bg-sand px-4 py-1.5 text-sm font-semibold text-sage-ink transition-colors hover:bg-sand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
-              <MiniProgressRing
-                ratio={glance.week.activeMinutes / glance.week.targetMinutes}
-                size={30}
-                stroke={3}
-                trackColor="rgba(255,255,255,0.28)"
-                arcColor="#B9CCA6"
-                className="shrink-0"
-              />
-              <span className="min-w-0 flex-1 text-[13px] leading-snug sm:flex-none sm:text-sm">
-                {/* Móvil: la semana en una línea y la racha (o el próximo logro) en otra; el resto, desde sm */}
-                <span className="block font-semibold sm:inline">{parts[0]}</span>
-                {parts.length > 1 && (
-                  <span className="block truncate text-white/85 sm:inline">
-                    <span aria-hidden="true" className="hidden px-1.5 text-white/50 sm:inline">
-                      ·
-                    </span>
-                    {parts[1]}
-                    {parts.slice(2).map((part) => (
-                      <span key={part} className="hidden sm:inline">
-                        <span aria-hidden="true" className="px-1.5 text-white/50">
-                          ·
-                        </span>
-                        {part}
-                      </span>
-                    ))}
-                  </span>
-                )}
-              </span>
-              <span className="hidden shrink-0 whitespace-nowrap pl-1 pr-2 text-sm font-semibold underline decoration-white/50 underline-offset-4 transition-colors group-hover:decoration-white sm:inline">
-                Ver mi progreso
-              </span>
-              <span className="sr-only sm:hidden">Ver mi progreso</span>
-              <ChevronRight className="h-5 w-5 shrink-0 text-white/80 sm:hidden" aria-hidden="true" />
+              Reservar
             </Link>
-          )}
-        </div>
+          </>
+        ) : (
+          <Link
+            href="/perfil/progreso"
+            className="group flex min-w-0 flex-1 items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand md:flex-none"
+          >
+            <MiniProgressRing
+              ratio={glance.week.activeMinutes / glance.week.targetMinutes}
+              size={30}
+              stroke={3}
+              trackColor="rgba(245,240,232,0.26)"
+              arcColor="#B9CCA6"
+              className="shrink-0"
+            />
+            <span className="min-w-0 flex-1 md:flex-none">
+              {/* Móvil: la semana en una línea y la racha (o el próximo logro) en otra;
+                  desde md, todo en una línea; el tercer dato solo en pantallas anchas */}
+              <span className="block font-semibold md:inline">{parts[0]}</span>
+              {parts.length > 1 && (
+                <span className="block truncate text-mist md:inline">
+                  <span aria-hidden="true" className="hidden px-[9px] text-linen/50 md:inline">
+                    ·
+                  </span>
+                  {parts[1]}
+                  {parts.slice(2).map((part) => (
+                    <span key={part} className="hidden min-[1180px]:inline">
+                      <span aria-hidden="true" className="px-[9px] text-linen/50">
+                        ·
+                      </span>
+                      {part}
+                    </span>
+                  ))}
+                </span>
+              )}
+            </span>
+            <span className="hidden shrink-0 whitespace-nowrap pl-2 pr-2.5 font-semibold underline decoration-linen/45 underline-offset-[5px] transition-colors group-hover:decoration-linen md:inline">
+              Ver mi progreso
+            </span>
+            <span className="sr-only md:hidden">Ver mi progreso</span>
+            <ChevronRight className="h-[18px] w-[18px] shrink-0 text-mist-dark md:hidden" aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </div>
   )

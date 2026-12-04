@@ -120,9 +120,9 @@ export default function ClassDatePicker({ value, onChange, initialDate }: ClassD
   return (
     <div className="space-y-4">
       {/* Patrón semanal */}
-      <div className="rounded-lg border border-beige p-2.5 sm:p-3 space-y-3">
+      <div className="rounded-2xl border border-line p-2.5 sm:p-3 space-y-3">
         <div>
-          <p className="text-sm font-medium text-gray-700">Se repite los días</p>
+          <p className="text-sm font-medium text-foreground">Se repite los días</p>
           <div className="flex gap-1 sm:gap-1.5 mt-2">
             {WEEKDAY_INITIALS.map((initial, day) => {
               const isOn = weekdays.includes(day)
@@ -136,8 +136,8 @@ export default function ClassDatePicker({ value, onChange, initialDate }: ClassD
                   className={cn(
                     'h-8 w-8 sm:h-9 sm:w-9 shrink-0 rounded-full text-sm font-medium transition-colors',
                     isOn
-                      ? 'bg-primary text-white'
-                      : 'bg-beige/60 text-gray-600 hover:bg-beige'
+                      ? 'bg-sage text-sage-ink'
+                      : 'bg-beige/60 text-earthTone hover:bg-beige'
                   )}
                 >
                   {initial}
@@ -150,24 +150,24 @@ export default function ClassDatePicker({ value, onChange, initialDate }: ClassD
         {weekdays.length > 0 && (
           <div className="grid grid-cols-2 gap-3">
             <label className="block min-w-0">
-              <span className="block text-xs text-gray-500 mb-1">Desde</span>
+              <span className="block text-xs text-earthTone/80 mb-1">Desde</span>
               <input
                 type="date"
                 value={patternFrom}
                 min={today}
                 max={patternUntil}
                 onChange={(e) => e.target.value && setPatternFrom(e.target.value)}
-                className="w-full px-2 py-1.5 border border-beige rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
+                className="w-full px-2 py-1.5 border border-line-strong rounded-xl bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage-deep"
               />
             </label>
             <label className="block min-w-0">
-              <span className="block text-xs text-gray-500 mb-1">Hasta</span>
+              <span className="block text-xs text-earthTone/80 mb-1">Hasta</span>
               <input
                 type="date"
                 value={patternUntil}
                 min={patternFrom}
                 onChange={(e) => e.target.value && setPatternUntil(e.target.value)}
-                className="w-full px-2 py-1.5 border border-beige rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
+                className="w-full px-2 py-1.5 border border-line-strong rounded-xl bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage-deep"
               />
             </label>
           </div>
@@ -175,7 +175,7 @@ export default function ClassDatePicker({ value, onChange, initialDate }: ClassD
       </div>
 
       {/* Calendario mensual */}
-      <div className="rounded-lg border border-beige p-2.5 sm:p-3">
+      <div className="rounded-2xl border border-line p-2.5 sm:p-3">
         <div className="flex items-center justify-between mb-2">
           <button
             type="button"
@@ -201,7 +201,7 @@ export default function ClassDatePicker({ value, onChange, initialDate }: ClassD
 
         <div className="grid grid-cols-7 gap-1 mb-1">
           {WEEKDAY_INITIALS.map((initial, i) => (
-            <div key={i} className="text-center text-[11px] text-gray-400 font-medium">
+            <div key={i} className="text-center text-[11px] text-earthTone/60 font-medium">
               {initial}
             </div>
           ))}
@@ -226,9 +226,9 @@ export default function ClassDatePicker({ value, onChange, initialDate }: ClassD
                 className={cn(
                   'h-9 min-w-0 rounded-lg text-sm transition-colors',
                   isSelected
-                    ? 'bg-primary text-white font-medium'
-                    : 'hover:bg-beige text-gray-700',
-                  isPast && 'text-gray-300 cursor-not-allowed hover:bg-transparent',
+                    ? 'bg-sage text-sage-ink font-medium'
+                    : 'hover:bg-beige text-foreground',
+                  isPast && 'text-mist-muted cursor-not-allowed hover:bg-transparent',
                   isBlockedByLimit && 'opacity-40 cursor-not-allowed hover:bg-transparent',
                   isToday && !isSelected && 'ring-1 ring-primary/40'
                 )}
@@ -243,7 +243,7 @@ export default function ClassDatePicker({ value, onChange, initialDate }: ClassD
       {/* Resumen de la selección */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <p className="text-sm font-medium text-gray-700">
+          <p className="text-sm font-medium text-foreground">
             {value.length === 0
               ? 'Ninguna fecha seleccionada'
               : `${value.length} ${value.length === 1 ? 'fecha seleccionada' : 'fechas seleccionadas'}`}
@@ -252,7 +252,7 @@ export default function ClassDatePicker({ value, onChange, initialDate }: ClassD
             <button
               type="button"
               onClick={clearAll}
-              className="text-xs text-gray-500 hover:text-gray-700 underline"
+              className="text-xs text-earthTone/80 hover:text-foreground underline"
             >
               Limpiar
             </button>
@@ -264,7 +264,7 @@ export default function ClassDatePicker({ value, onChange, initialDate }: ClassD
             {value.map((dateStr) => (
               <span
                 key={dateStr}
-                className="inline-flex items-center gap-1 pl-2 pr-1 py-0.5 rounded-full bg-beige/70 text-xs text-gray-700"
+                className="inline-flex items-center gap-1 pl-2 pr-1 py-0.5 rounded-full bg-beige/70 text-xs text-foreground"
               >
                 {formatDateShort(dateStr)}
                 <button
@@ -281,7 +281,7 @@ export default function ClassDatePicker({ value, onChange, initialDate }: ClassD
         )}
 
         {atLimit && (
-          <p className="text-xs text-amber-600 mt-2">
+          <p className="text-xs text-[#7A5A2E] mt-2">
             Máximo {MAX_DATES_PER_BATCH} clases por vez. Quita alguna fecha para agregar otra.
           </p>
         )}

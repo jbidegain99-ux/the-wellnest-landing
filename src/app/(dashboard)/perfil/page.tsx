@@ -26,6 +26,7 @@ import {
 import { format } from 'date-fns'
 import { LastClassCard } from '@/components/progress/LastClassCard'
 import { StatusCard } from '@/components/dashboard/StatusCard'
+import { AccountBody, AccountHeader } from '@/components/dashboard/AccountHeader'
 
 interface UserProfile {
   id: string
@@ -209,43 +210,40 @@ export default function PerfilPage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+      <>
+        <AccountHeader title="Mi perfil" />
+        <div className="flex items-center justify-center py-20" role="status">
+          <Loader2 className="h-8 w-8 animate-spin text-sage-deep" aria-hidden="true" />
+          <span className="sr-only">Cargando…</span>
+        </div>
+      </>
     )
   }
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">
-            Mi Perfil
-          </h1>
-          <p className="text-gray-600 mt-1">
-            Administra tu información personal
-          </p>
-        </div>
+    <>
+      <AccountHeader title="Mi perfil" subtitle="Administra tu información personal.">
+        <div className="mt-7">
         {!isEditing ? (
-          <Button onClick={() => setIsEditing(true)} variant="outline">
+          <Button onClick={() => setIsEditing(true)} variant="light" size="lg">
             <Edit2 className="h-4 w-4 mr-2" />
             Editar Perfil
           </Button>
         ) : (
-          <div className="flex gap-2">
-            <Button onClick={handleCancel} variant="ghost">
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={handleCancel} variant="ghost" size="lg" className="text-linen hover:bg-linen/10 hover:text-linen">
               <X className="h-4 w-4 mr-2" />
               Cancelar
             </Button>
-            <Button onClick={handleSave} isLoading={isSaving}>
+            <Button onClick={handleSave} isLoading={isSaving} size="lg">
               <Save className="h-4 w-4 mr-2" />
               Guardar
             </Button>
           </div>
         )}
-      </div>
-
+        </div>
+      </AccountHeader>
+      <AccountBody className="space-y-8">
       {/* Atajo a Mi progreso */}
       <LastClassCard />
 
@@ -272,7 +270,7 @@ export default function PerfilPage() {
         {/* Profile Photo & QR */}
         <div className="lg:col-span-1 space-y-6">
           {/* Profile Photo */}
-          <div className="bg-white rounded-2xl p-6 text-center">
+          <div className="bg-white rounded-[22px] border border-line p-6 text-center">
             <div className="relative inline-block">
               <Avatar
                 src={userData?.profileImage || session?.user?.image}
@@ -282,27 +280,27 @@ export default function PerfilPage() {
                 className="w-32 h-32"
               />
               {isEditing && (
-                <button className="absolute bottom-0 right-0 p-2 bg-primary text-white rounded-full shadow-md hover:bg-primary-600 transition-colors">
+                <button className="absolute bottom-0 right-0 p-2 bg-sand text-sage-ink rounded-full shadow-md hover:bg-sand-deep transition-colors">
                   <Camera className="h-5 w-5" />
                 </button>
               )}
             </div>
-            <h2 className="font-serif text-xl font-semibold text-foreground mt-4">
+            <h2 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground mt-4">
               {userData?.name || session?.user?.name}
             </h2>
-            <p className="text-gray-600 text-sm">{userData?.email || session?.user?.email}</p>
+            <p className="text-earthTone text-sm">{userData?.email || session?.user?.email}</p>
             <Badge variant="default" className="mt-2">
               Miembro Activo
             </Badge>
           </div>
 
           {/* QR Code */}
-          <div className="bg-white rounded-2xl p-6">
+          <div className="bg-white rounded-[22px] border border-line p-6">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-medium text-foreground">Mi Código QR</h3>
               <button
                 onClick={() => setShowQR(!showQR)}
-                className="text-primary text-sm hover:underline"
+                className="text-sage-deep text-sm hover:underline"
               >
                 {showQR ? 'Ocultar' : 'Mostrar'}
               </button>
@@ -312,15 +310,15 @@ export default function PerfilPage() {
                 <div className="bg-white rounded-lg flex items-center justify-center p-4">
                   <UserQRCode value={userData?.qrCode || ''} size={200} />
                 </div>
-                <p className="text-center font-mono text-sm text-gray-600">
+                <p className="text-center font-mono text-sm text-earthTone">
                   {userData?.qrCode || 'WN-XXXXXX'}
                 </p>
-                <p className="text-xs text-gray-500 text-center">
+                <p className="text-xs text-earthTone text-center">
                   Presenta este código al llegar al estudio para hacer check-in
                 </p>
               </div>
             ) : (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-earthTone">
                 Tu código QR único para check-in en el estudio.
               </p>
             )}
@@ -329,8 +327,8 @@ export default function PerfilPage() {
 
         {/* Profile Form */}
         <div className="lg:col-span-2">
-          <div className="bg-white rounded-2xl p-6">
-            <h3 className="font-serif text-xl font-semibold text-foreground mb-6">
+          <div className="bg-white rounded-[22px] border border-line p-6">
+            <h3 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground mb-6">
               Información Personal
             </h3>
 
@@ -363,7 +361,7 @@ export default function PerfilPage() {
               />
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label className="block text-sm font-medium text-foreground mb-1.5">
                   Género (opcional)
                 </label>
                 <Select
@@ -405,15 +403,15 @@ export default function PerfilPage() {
               </div>
             </div>
 
-            <p className="mt-4 text-xs text-gray-500">
+            <p className="mt-4 text-xs text-earthTone">
               La información de estatura y peso es opcional y solo se utiliza
               para consultas de nutrición.
             </p>
           </div>
 
           {/* Security */}
-          <div className="bg-white rounded-2xl p-6 mt-6">
-            <h3 className="font-serif text-xl font-semibold text-foreground mb-6">
+          <div className="bg-white rounded-[22px] border border-line p-6 mt-6">
+            <h3 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground mb-6">
               Seguridad
             </h3>
 
@@ -421,7 +419,7 @@ export default function PerfilPage() {
               <div className="flex items-center justify-between py-3">
                 <div>
                   <p className="font-medium text-foreground">Contraseña</p>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-earthTone">
                     Cambia tu contraseña de acceso
                   </p>
                 </div>
@@ -445,13 +443,13 @@ export default function PerfilPage() {
           {passwordSuccess ? (
             <>
               <div className="text-center py-6">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <Check className="h-8 w-8 text-primary" />
+                <div className="w-16 h-16 rounded-full bg-sage-wash flex items-center justify-center mx-auto mb-4">
+                  <Check className="h-8 w-8 text-sage-deep" />
                 </div>
-                <h3 className="font-serif text-2xl font-semibold text-foreground mb-2">
+                <h3 className="text-[26px] font-normal tracking-[-0.015em] text-foreground mb-2">
                   ¡Contraseña Actualizada!
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-earthTone">
                   Tu contraseña ha sido cambiada correctamente.
                 </p>
               </div>
@@ -513,6 +511,7 @@ export default function PerfilPage() {
           )}
         </ModalContent>
       </Modal>
-    </div>
+      </AccountBody>
+    </>
   )
 }

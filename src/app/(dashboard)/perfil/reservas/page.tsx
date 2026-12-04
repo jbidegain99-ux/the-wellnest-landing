@@ -15,6 +15,7 @@ import {
   ModalFooter,
 } from '@/components/ui/Modal'
 import { formatDate, formatTime } from '@/lib/utils'
+import { AccountBody, AccountHeader } from '@/components/dashboard/AccountHeader'
 
 interface Reservation {
   id: string
@@ -216,54 +217,51 @@ export default function ReservasPage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+      <>
+        <AccountHeader title="Próximas reservas" />
+        <div className="flex items-center justify-center py-20" role="status">
+          <Loader2 className="h-8 w-8 animate-spin text-sage-deep" aria-hidden="true" />
+          <span className="sr-only">Cargando…</span>
+        </div>
+      </>
     )
   }
 
   if (error) {
     return (
-      <div className="max-w-lg mx-auto py-12 text-center">
-        <AlertCircle className="h-16 w-16 mx-auto text-red-500 mb-6" />
-        <h1 className="font-serif text-2xl font-semibold text-foreground mb-4">
-          Error al cargar reservas
-        </h1>
-        <p className="text-gray-600 mb-8">{error}</p>
-        <Button onClick={fetchReservations}>Reintentar</Button>
-      </div>
+      <>
+        <AccountHeader title="Próximas reservas" />
+        <div className="max-w-lg mx-auto px-4 py-12 text-center">
+          <AlertCircle className="h-16 w-16 mx-auto text-red-500 mb-6" aria-hidden="true" />
+          <h2 className="text-[26px] font-normal tracking-[-0.015em] text-foreground mb-4">
+            Error al cargar reservas
+          </h2>
+          <p className="text-earthTone mb-8">{error}</p>
+          <Button onClick={fetchReservations}>Reintentar</Button>
+        </div>
+      </>
     )
   }
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">
-            Próximas Reservas
-          </h1>
-          <p className="text-gray-600 mt-1">
-            Tus clases programadas para los próximos días
-          </p>
-        </div>
-        <Link href="/reservar">
-          <Button>
-            <Plus className="h-4 w-4 mr-2" />
-            Nueva Reserva
-          </Button>
+    <>
+      <AccountHeader title="Próximas reservas" subtitle="Tus clases programadas para los próximos días.">
+        <Link href="/reservar" className="sol-btn sol-btn-md sol-btn-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-ink mt-7 max-sm:w-full">
+          <Plus className="h-[18px] w-[18px]" aria-hidden="true" />
+          Nueva reserva
         </Link>
-      </div>
+      </AccountHeader>
+      <AccountBody className="space-y-8">
 
       {/* Reservations List */}
       {reservations.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <Calendar className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+            <Calendar className="h-12 w-12 mx-auto text-[#A89C8A] mb-4" />
             <h3 className="font-medium text-foreground mb-2">
               No tienes reservas próximas
             </h3>
-            <p className="text-gray-600 mb-6">
+            <p className="text-earthTone mb-6">
               Reserva una clase para comenzar tu práctica
             </p>
             <Link href="/reservar">
@@ -298,13 +296,13 @@ export default function ReservasPage() {
                       {/* Class info */}
                       <div className="space-y-3">
                         <div className="flex items-center gap-3">
-                          <h3 className="font-serif text-xl font-semibold text-foreground">
+                          <h3 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">
                             {reservation.class.discipline.name}
                           </h3>
                           <Badge variant="success">Confirmada</Badge>
                         </div>
 
-                        <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+                        <div className="flex flex-wrap gap-4 text-sm text-earthTone">
                           <span className="flex items-center gap-1">
                             <Calendar className="h-4 w-4" />
                             {formatDate(classDate)}
@@ -330,7 +328,7 @@ export default function ReservasPage() {
                             <span>
                               Con invitado: {guestSibling.guestName || guestSibling.guestEmail}
                               {guestSibling.guestName && guestSibling.guestEmail && (
-                                <span className="text-gray-500 ml-1">({guestSibling.guestEmail})</span>
+                                <span className="text-earthTone ml-1">({guestSibling.guestEmail})</span>
                               )}
                               {guestSibling.guestStatus && (
                                 <span className={`ml-2 text-xs font-medium ${
@@ -372,7 +370,7 @@ export default function ReservasPage() {
                             Cancelar
                           </Button>
                         ) : (
-                          <span className="text-xs text-gray-500 flex items-center">
+                          <span className="text-xs text-earthTone flex items-center">
                             No cancelable (menos de 8h)
                           </span>
                         )}
@@ -387,7 +385,7 @@ export default function ReservasPage() {
       )}
 
       {/* Info note */}
-      <div className="p-4 bg-white rounded-xl border border-beige text-sm text-gray-600">
+      <div className="p-4 bg-white rounded-xl border border-line text-sm text-earthTone">
         <strong>Política de cancelación:</strong> Puedes cancelar tu reserva
         hasta 8 horas antes del inicio de la clase sin penalización. Las
         cancelaciones tardías o no asistencias resultarán en la pérdida de la
@@ -401,13 +399,13 @@ export default function ReservasPage() {
             // Success state
             <>
               <div className="text-center py-6">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <Check className="h-8 w-8 text-primary" />
+                <div className="w-16 h-16 rounded-full bg-sage-wash flex items-center justify-center mx-auto mb-4">
+                  <Check className="h-8 w-8 text-sage-deep" />
                 </div>
-                <h3 className="font-serif text-2xl font-semibold text-foreground mb-2">
+                <ModalTitle className="text-[26px] font-normal tracking-[-0.015em] text-foreground mb-2">
                   Reserva Cancelada
-                </h3>
-                <p className="text-gray-600">
+                </ModalTitle>
+                <p className="text-earthTone">
                   Tu reserva ha sido cancelada y las clases se devolvieron a tu paquete.
                 </p>
               </div>
@@ -429,7 +427,7 @@ export default function ReservasPage() {
                   <div
                     className={`p-4 rounded-xl text-white ${classColors[selectedReservation.class.discipline.slug] || 'bg-primary'}`}
                   >
-                    <p className="font-serif text-xl font-semibold">
+                    <p className="text-[22px] font-medium tracking-[-0.01em]">
                       {selectedReservation.class.discipline.name}
                     </p>
                     <p className="text-sm opacity-90">
@@ -437,7 +435,7 @@ export default function ReservasPage() {
                     </p>
                   </div>
 
-                  <p className="text-gray-600">
+                  <p className="text-earthTone">
                     {guestByClassId.has(selectedReservation.class.id)
                       ? 'Se cancelará tu reserva y la de tu invitado. Se devolverán 2 clases a tu paquete. Esta acción no se puede deshacer.'
                       : 'Al cancelar esta reserva, se devolverá 1 clase a tu paquete. Esta acción no se puede deshacer.'
@@ -459,7 +457,7 @@ export default function ReservasPage() {
                 <Button
                   onClick={handleCancelReservation}
                   isLoading={isCancelling}
-                  className="bg-red-600 hover:bg-red-700 text-white"
+                  variant="destructive"
                 >
                   Sí, Cancelar Reserva
                 </Button>
@@ -475,13 +473,13 @@ export default function ReservasPage() {
           {addGuestSuccess ? (
             <>
               <div className="text-center py-6">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <Check className="h-8 w-8 text-primary" />
+                <div className="w-16 h-16 rounded-full bg-sage-wash flex items-center justify-center mx-auto mb-4">
+                  <Check className="h-8 w-8 text-sage-deep" />
                 </div>
-                <h3 className="font-serif text-2xl font-semibold text-foreground mb-2">
+                <h3 className="text-[26px] font-normal tracking-[-0.015em] text-foreground mb-2">
                   Invitado agregado
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-earthTone">
                   Tu invitado ya tiene su cupo en esta clase.
                 </p>
               </div>
@@ -509,7 +507,7 @@ export default function ReservasPage() {
                   <div
                     className={`p-4 rounded-xl text-white ${classColors[guestModalFor.class.discipline.slug] || 'bg-primary'}`}
                   >
-                    <p className="font-serif text-xl font-semibold">
+                    <p className="text-[22px] font-medium tracking-[-0.01em]">
                       {guestModalFor.class.discipline.name}
                     </p>
                     <p className="text-sm opacity-90">
@@ -533,7 +531,7 @@ export default function ReservasPage() {
                     onChange={(e) => setGuestName(e.target.value)}
                   />
 
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-earthTone">
                     Tu invitado usa 1 clase de tu paquete &quot;{guestModalFor.purchase.package.name}&quot;
                     {' '}(te quedan {guestModalFor.purchase.classesRemaining}).
                   </p>
@@ -563,6 +561,7 @@ export default function ReservasPage() {
           )}
         </ModalContent>
       </Modal>
-    </div>
+      </AccountBody>
+    </>
   )
 }

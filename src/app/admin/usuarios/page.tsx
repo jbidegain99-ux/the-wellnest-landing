@@ -485,7 +485,7 @@ export default function AdminUsuariosPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-sage-deep" />
       </div>
     )
   }
@@ -494,24 +494,24 @@ export default function AdminUsuariosPage() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="font-serif text-3xl font-semibold text-foreground">
+        <h1 className="text-[34px] lg:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">
           Usuarios
         </h1>
-        <p className="text-gray-600 mt-1">
+        <p className="text-earthTone mt-2">
           Administra los usuarios registrados
         </p>
       </div>
 
       {/* Success/Error Messages */}
       {successMessage && (
-        <div className="p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-2 text-green-700">
+        <div className="p-4 bg-sage-wash border border-sage-light rounded-2xl flex items-center gap-2 text-sage-deep">
           <Check className="h-5 w-5" />
           {successMessage}
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-red-700">
+        <div className="p-4 bg-[#FBF0ED] border border-[#EBC9C1] rounded-2xl flex items-center gap-2 text-[#93402F]">
           <AlertCircle className="h-5 w-5" />
           {errorMessage}
         </div>
@@ -524,7 +524,7 @@ export default function AdminUsuariosPage() {
             placeholder="Buscar por nombre o email..."
             value={searchQuery}
             onChange={(e) => handleSearch(e.target.value)}
-            icon={isSearching ? <Loader2 className="h-5 w-5 animate-spin text-primary" /> : <Search className="h-5 w-5" />}
+            icon={isSearching ? <Loader2 className="h-5 w-5 animate-spin text-sage-deep" /> : <Search className="h-5 w-5" />}
           />
         </div>
       </div>
@@ -534,29 +534,29 @@ export default function AdminUsuariosPage() {
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-beige">
+              <thead className="border-b border-line">
                 <tr>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Usuario
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Contacto
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Paquetes
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Clases
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Miembro desde
                   </th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-right py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Acciones
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-beige">
+              <tbody className="divide-y divide-line">
                 {users.map((user) => (
                   <tr key={user.id} className="cursor-pointer hover:bg-beige/50 transition-colors" onClick={() => window.location.href = `/admin/usuarios/${user.id}`}>
                     <td className="py-3 px-4">
@@ -581,9 +581,9 @@ export default function AdminUsuariosPage() {
                     </td>
                     <td className="py-3 px-4">
                       <div className="text-sm">
-                        <p className="text-gray-600">{user.email}</p>
+                        <p className="text-earthTone">{user.email}</p>
                         {user.phone && (
-                          <p className="text-gray-500">{user.phone}</p>
+                          <p className="text-earthTone/80">{user.phone}</p>
                         )}
                       </div>
                     </td>
@@ -594,17 +594,17 @@ export default function AdminUsuariosPage() {
                             {user.activePackages} activo{user.activePackages > 1 ? 's' : ''}
                           </Badge>
                           {user.currentPackage && (
-                            <p className="text-xs text-gray-500 mt-1">{user.currentPackage}</p>
+                            <p className="text-xs text-earthTone/80 mt-1">{user.currentPackage}</p>
                           )}
                         </div>
                       ) : (
                         <Badge variant="error">Sin paquete</Badge>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-gray-600">
+                    <td className="py-3 px-4 text-earthTone">
                       {user.totalClasses} clases
                     </td>
-                    <td className="py-3 px-4 text-gray-600">
+                    <td className="py-3 px-4 text-earthTone">
                       {formatDate(new Date(user.createdAt))}
                     </td>
                     <td className="py-3 px-4" onClick={(e) => e.stopPropagation()}>
@@ -660,7 +660,7 @@ export default function AdminUsuariosPage() {
       </Card>
 
       {users.length === 0 && !isLoading && (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-earthTone/80">
           No se encontraron usuarios
         </div>
       )}
@@ -668,7 +668,7 @@ export default function AdminUsuariosPage() {
       {/* Pagination */}
       {pagination.pages > 1 && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-4">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-earthTone">
             Mostrando página <strong>{pagination.current}</strong> de{' '}
             <strong>{pagination.pages}</strong> ({pagination.total} usuarios)
           </p>
@@ -694,7 +694,7 @@ export default function AdminUsuariosPage() {
               }, [])
               .map((p, i) =>
                 typeof p === 'string' ? (
-                  <span key={`ellipsis-${i}`} className="px-2 py-1 text-gray-400">
+                  <span key={`ellipsis-${i}`} className="px-2 py-1 text-earthTone/60">
                     {p}
                   </span>
                 ) : (
@@ -738,34 +738,34 @@ export default function AdminUsuariosPage() {
                   size="lg"
                 />
                 <div>
-                  <h3 className="font-serif text-xl font-semibold text-foreground">
+                  <h3 className="text-[22px] font-normal tracking-[-0.01em] text-foreground">
                     {selectedUser.name || 'Sin nombre'}
                   </h3>
-                  <p className="text-gray-600">{selectedUser.email}</p>
+                  <p className="text-earthTone">{selectedUser.email}</p>
                   {selectedUser.phone && (
-                    <p className="text-gray-500 text-sm">{selectedUser.phone}</p>
+                    <p className="text-earthTone/80 text-sm">{selectedUser.phone}</p>
                   )}
                 </div>
               </div>
 
               {/* Stats */}
               <div className="grid grid-cols-3 gap-4">
-                <div className="p-4 bg-beige rounded-lg text-center">
-                  <Package className="h-5 w-5 mx-auto text-primary mb-1" />
+                <div className="p-4 bg-beige rounded-2xl text-center">
+                  <Package className="h-5 w-5 mx-auto text-sage-deep mb-1" />
                   <p className="text-2xl font-semibold text-foreground">
                     {selectedUser.activePackages}
                   </p>
-                  <p className="text-sm text-gray-600">Paquetes</p>
+                  <p className="text-sm text-earthTone">Paquetes</p>
                 </div>
-                <div className="p-4 bg-beige rounded-lg text-center">
-                  <Calendar className="h-5 w-5 mx-auto text-primary mb-1" />
+                <div className="p-4 bg-beige rounded-2xl text-center">
+                  <Calendar className="h-5 w-5 mx-auto text-sage-deep mb-1" />
                   <p className="text-2xl font-semibold text-foreground">
                     {selectedUser.totalClasses}
                   </p>
-                  <p className="text-sm text-gray-600">Clases</p>
+                  <p className="text-sm text-earthTone">Clases</p>
                 </div>
-                <div className="p-4 bg-beige rounded-lg text-center">
-                  <p className="text-sm text-gray-600">Última actividad</p>
+                <div className="p-4 bg-beige rounded-2xl text-center">
+                  <p className="text-sm text-earthTone">Última actividad</p>
                   <p className="text-sm font-medium text-foreground mt-1">
                     {formatDate(new Date(selectedUser.lastActivity))}
                   </p>
@@ -773,7 +773,7 @@ export default function AdminUsuariosPage() {
               </div>
 
               {/* Actions */}
-              <div className="flex flex-wrap gap-2 pt-4 border-t border-beige">
+              <div className="flex flex-wrap gap-2 pt-4 border-t border-line">
                 <Button
                   variant="outline"
                   className="flex-1"
@@ -822,8 +822,8 @@ export default function AdminUsuariosPage() {
 
           <div className="py-4 space-y-4">
             {userToAssign && (
-              <div className="p-4 bg-beige rounded-lg">
-                <p className="text-sm text-gray-600">Asignar paquete a:</p>
+              <div className="p-4 bg-beige rounded-2xl">
+                <p className="text-sm text-earthTone">Asignar paquete a:</p>
                 <p className="font-medium text-foreground">
                   {userToAssign.name || userToAssign.email}
                 </p>
@@ -883,10 +883,10 @@ export default function AdminUsuariosPage() {
 
                   <div
                     className={
-                      'p-4 rounded-lg text-sm ' +
+                      'p-4 rounded-2xl text-sm ' +
                       (isGift
-                        ? 'bg-amber-50 border border-amber-200 text-amber-800'
-                        : 'bg-emerald-50 border border-emerald-200 text-emerald-800')
+                        ? 'bg-sand/10 border border-sand/40 text-[#7A5A2E]'
+                        : 'bg-sage-wash border border-sage-light text-sage-deep')
                     }
                   >
                     {isGift ? (
@@ -906,19 +906,19 @@ export default function AdminUsuariosPage() {
                   </div>
 
                   {!isGift && hasPrice && (
-                    <label className="flex items-start gap-3 p-4 bg-blue-50 border border-blue-200 rounded-lg cursor-pointer">
+                    <label className="flex items-start gap-3 p-4 bg-[#EEF2F5] border border-[#D3DDE6] rounded-2xl cursor-pointer">
                       <input
                         type="checkbox"
                         checked={sendInvoice}
                         onChange={(e) => setSendInvoice(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                        className="mt-0.5 h-4 w-4 rounded border-line-strong text-sage-deep focus:ring-primary"
                       />
                       <div className="text-sm">
-                        <p className="font-medium text-blue-800 flex items-center gap-1.5">
+                        <p className="font-medium text-[#3F5468] flex items-center gap-1.5">
                           <FileText className="h-4 w-4" />
                           Generar factura electrónica
                         </p>
-                        <p className="text-blue-600 mt-0.5">
+                        <p className="text-[#3F5468] mt-0.5">
                           Envía la venta al Facturador SV para crear el DTE
                           por ${selectedPkg.price.toFixed(2)}.
                         </p>
@@ -962,8 +962,8 @@ export default function AdminUsuariosPage() {
 
           <div className="py-4 space-y-4">
             {userToDeduct && (
-              <div className="p-4 bg-beige rounded-lg">
-                <p className="text-sm text-gray-600">Deducir clases de:</p>
+              <div className="p-4 bg-beige rounded-2xl">
+                <p className="text-sm text-earthTone">Deducir clases de:</p>
                 <p className="font-medium text-foreground">
                   {userToDeduct.name || userToDeduct.email}
                 </p>
@@ -972,10 +972,10 @@ export default function AdminUsuariosPage() {
 
             {isLoadingPurchases ? (
               <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                <Loader2 className="h-6 w-6 animate-spin text-sage-deep" />
               </div>
             ) : userPurchases.length === 0 ? (
-              <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-700">
+              <div className="p-4 bg-sand/10 border border-sand/40 rounded-2xl text-sm text-[#7A5A2E]">
                 Este usuario no tiene paquetes con clases disponibles.
               </div>
             ) : (
@@ -1006,11 +1006,11 @@ export default function AdminUsuariosPage() {
 
                 {selectedPurchase && (
                   <>
-                    <div className="p-3 bg-beige rounded-lg text-sm space-y-1">
-                      <p><span className="text-gray-500">Paquete:</span> {selectedPurchase.packageName}</p>
-                      <p><span className="text-gray-500">Clases disponibles:</span> {selectedPurchase.classesRemaining}</p>
-                      <p><span className="text-gray-500">Expira:</span> {formatDate(new Date(selectedPurchase.expiresAt))}</p>
-                      <p><span className="text-gray-500">Estado:</span>{' '}
+                    <div className="p-3 bg-beige rounded-2xl text-sm space-y-1">
+                      <p><span className="text-earthTone/80">Paquete:</span> {selectedPurchase.packageName}</p>
+                      <p><span className="text-earthTone/80">Clases disponibles:</span> {selectedPurchase.classesRemaining}</p>
+                      <p><span className="text-earthTone/80">Expira:</span> {formatDate(new Date(selectedPurchase.expiresAt))}</p>
+                      <p><span className="text-earthTone/80">Estado:</span>{' '}
                         <Badge variant={selectedPurchase.status === 'ACTIVE' ? 'success' : 'error'}>
                           {selectedPurchase.status}
                         </Badge>
@@ -1031,7 +1031,7 @@ export default function AdminUsuariosPage() {
                           parseInt(e.target.value) || 1
                         )))}
                       />
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-earthTone/80 mt-1">
                         Máximo: {selectedPurchase.classesRemaining}
                       </p>
                     </div>
@@ -1047,7 +1047,7 @@ export default function AdminUsuariosPage() {
                     </div>
 
                     {deductQuantity > 0 && deductReason.trim() && (
-                      <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+                      <div className="p-4 bg-[#FBF0ED] border border-[#EBC9C1] rounded-2xl text-sm text-[#93402F]">
                         <p>
                           Se deducirán <strong>{deductQuantity}</strong> clase(s) de &quot;{selectedPurchase.packageName}&quot;.
                           Balance resultante: <strong>{selectedPurchase.classesRemaining - deductQuantity}</strong> clase(s).
@@ -1072,7 +1072,7 @@ export default function AdminUsuariosPage() {
               onClick={handleDeductPackage}
               disabled={!selectedPurchaseId || !deductReason.trim() || deductQuantity < 1 || isLoadingPurchases}
               isLoading={isDeducting}
-              className="bg-red-600 hover:bg-red-700 text-white"
+              className="bg-[#A04A3A] hover:bg-[#873D2F] text-white"
             >
               Confirmar Deducción
             </Button>
@@ -1090,15 +1090,15 @@ export default function AdminUsuariosPage() {
           <div className="py-4 space-y-4">
             {userToReset && (
               <>
-                <div className="p-4 bg-beige rounded-lg">
-                  <p className="text-sm text-gray-600">Resetear contraseña de:</p>
+                <div className="p-4 bg-beige rounded-2xl">
+                  <p className="text-sm text-earthTone">Resetear contraseña de:</p>
                   <p className="font-medium text-foreground">
                     {userToReset.name || 'Sin nombre'}
                   </p>
-                  <p className="text-sm text-gray-500">{userToReset.email}</p>
+                  <p className="text-sm text-earthTone/80">{userToReset.email}</p>
                 </div>
 
-                <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-700">
+                <div className="p-4 bg-sand/10 border border-sand/40 rounded-2xl text-sm text-[#7A5A2E]">
                   <p>
                     Se generar&aacute; una contraseña temporal y se enviar&aacute; a <strong>{userToReset.email}</strong>. La contraseña actual del usuario dejar&aacute; de funcionar.
                   </p>
@@ -1140,8 +1140,8 @@ export default function AdminUsuariosPage() {
 
           <div className="py-4 space-y-4">
             {userToShare && (
-              <div className="p-4 bg-beige rounded-lg">
-                <p className="text-sm text-gray-600">Compartir paquete de:</p>
+              <div className="p-4 bg-beige rounded-2xl">
+                <p className="text-sm text-earthTone">Compartir paquete de:</p>
                 <p className="font-medium text-foreground">
                   {userToShare.name || userToShare.email}
                 </p>
@@ -1150,19 +1150,19 @@ export default function AdminUsuariosPage() {
 
             {/* Step indicator */}
             <div className="flex items-center gap-2 text-sm">
-              <span className={`px-2 py-1 rounded ${shareStep >= 1 ? 'bg-primary text-white' : 'bg-beige text-gray-500'}`}>1. Paquete</span>
-              <span className="text-gray-300">→</span>
-              <span className={`px-2 py-1 rounded ${shareStep >= 2 ? 'bg-primary text-white' : 'bg-beige text-gray-500'}`}>2. Usuarios</span>
-              <span className="text-gray-300">→</span>
-              <span className={`px-2 py-1 rounded ${shareStep >= 3 ? 'bg-primary text-white' : 'bg-beige text-gray-500'}`}>3. Confirmar</span>
+              <span className={`px-3 py-1 rounded-full font-medium ${shareStep >= 1 ? 'bg-sage text-sage-ink' : 'bg-beige text-earthTone/80'}`}>1. Paquete</span>
+              <span className="text-mist-muted">→</span>
+              <span className={`px-3 py-1 rounded-full font-medium ${shareStep >= 2 ? 'bg-sage text-sage-ink' : 'bg-beige text-earthTone/80'}`}>2. Usuarios</span>
+              <span className="text-mist-muted">→</span>
+              <span className={`px-3 py-1 rounded-full font-medium ${shareStep >= 3 ? 'bg-sage text-sage-ink' : 'bg-beige text-earthTone/80'}`}>3. Confirmar</span>
             </div>
 
             {isLoadingSharePurchases ? (
               <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                <Loader2 className="h-6 w-6 animate-spin text-sage-deep" />
               </div>
             ) : sharePurchases.length === 0 ? (
-              <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-700">
+              <div className="p-4 bg-sand/10 border border-sand/40 rounded-2xl text-sm text-[#7A5A2E]">
                 Este usuario no tiene paquetes activos con clases disponibles.
               </div>
             ) : (
@@ -1196,13 +1196,13 @@ export default function AdminUsuariosPage() {
                     </div>
 
                     {selectedSharePurchase && (
-                      <div className="p-3 bg-beige rounded-lg text-sm space-y-1">
-                        <p><span className="text-gray-500">Paquete:</span> {selectedSharePurchase.packageName}</p>
-                        <p><span className="text-gray-500">Clases disponibles:</span> {selectedSharePurchase.classesRemaining}</p>
-                        <p><span className="text-gray-500">Expira:</span> {formatDate(new Date(selectedSharePurchase.expiresAt))}</p>
+                      <div className="p-3 bg-beige rounded-2xl text-sm space-y-1">
+                        <p><span className="text-earthTone/80">Paquete:</span> {selectedSharePurchase.packageName}</p>
+                        <p><span className="text-earthTone/80">Clases disponibles:</span> {selectedSharePurchase.classesRemaining}</p>
+                        <p><span className="text-earthTone/80">Expira:</span> {formatDate(new Date(selectedSharePurchase.expiresAt))}</p>
                         {selectedSharePurchase.sharedMembers && selectedSharePurchase.sharedMembers.length > 0 && (
                           <div className="pt-1">
-                            <span className="text-gray-500">Ya compartido con:</span>
+                            <span className="text-earthTone/80">Ya compartido con:</span>
                             <div className="flex flex-wrap gap-1 mt-1">
                               {selectedSharePurchase.sharedMembers.map((m) => (
                                 <Badge key={m.purchaseId} variant="secondary">
@@ -1221,9 +1221,9 @@ export default function AdminUsuariosPage() {
                 {/* Step 2: Add users and allocations */}
                 {shareStep === 2 && selectedSharePurchase && (
                   <div className="space-y-4">
-                    <div className="p-3 bg-beige rounded-lg text-sm">
-                      <p><span className="text-gray-500">Paquete:</span> {selectedSharePurchase.packageName}</p>
-                      <p><span className="text-gray-500">Disponibles:</span> {selectedSharePurchase.classesRemaining} clases</p>
+                    <div className="p-3 bg-beige rounded-2xl text-sm">
+                      <p><span className="text-earthTone/80">Paquete:</span> {selectedSharePurchase.packageName}</p>
+                      <p><span className="text-earthTone/80">Disponibles:</span> {selectedSharePurchase.classesRemaining} clases</p>
                     </div>
 
                     {/* Search users */}
@@ -1236,10 +1236,10 @@ export default function AdminUsuariosPage() {
                           placeholder="Buscar por nombre o email..."
                           value={shareUserSearch}
                           onChange={(e) => handleShareUserSearch(e.target.value)}
-                          icon={isSearchingShareUsers ? <Loader2 className="h-5 w-5 animate-spin text-primary" /> : <Search className="h-5 w-5" />}
+                          icon={isSearchingShareUsers ? <Loader2 className="h-5 w-5 animate-spin text-sage-deep" /> : <Search className="h-5 w-5" />}
                         />
                         {shareSearchResults.length > 0 && (
-                          <div className="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-40 overflow-y-auto">
+                          <div className="absolute z-10 w-full mt-1 bg-white border border-line rounded-xl shadow-[0_18px_40px_-18px_rgba(13,15,13,0.25)] max-h-40 overflow-y-auto">
                             {shareSearchResults.map((user) => (
                               <button
                                 key={user.id}
@@ -1248,7 +1248,7 @@ export default function AdminUsuariosPage() {
                                 onClick={() => addShareAllocation(user)}
                               >
                                 <span className="font-medium">{user.name || 'Sin nombre'}</span>
-                                <span className="text-gray-500">{user.email}</span>
+                                <span className="text-earthTone/80">{user.email}</span>
                               </button>
                             ))}
                           </div>
@@ -1265,7 +1265,7 @@ export default function AdminUsuariosPage() {
                         {shareAllocations.map((allocation) => (
                           <div
                             key={allocation.userId}
-                            className="flex items-center gap-3 p-3 bg-beige rounded-lg"
+                            className="flex items-center gap-3 p-3 bg-beige rounded-2xl"
                           >
                             <div className="flex-1">
                               <p className="text-sm font-medium">{allocation.userName}</p>
@@ -1286,22 +1286,22 @@ export default function AdminUsuariosPage() {
                               }
                               className="w-20"
                             />
-                            <span className="text-sm text-gray-500">clases</span>
+                            <span className="text-sm text-earthTone/80">clases</span>
                             <button
                               type="button"
                               onClick={() => removeShareAllocation(allocation.userId)}
-                              className="p-1 hover:bg-red-100 rounded text-red-500"
+                              className="p-1 hover:bg-[#F5E3DF] rounded text-[#93402F]"
                             >
                               <X className="h-4 w-4" />
                             </button>
                           </div>
                         ))}
-                        <div className="text-sm text-gray-600 flex justify-between">
+                        <div className="text-sm text-earthTone flex justify-between">
                           <span>Total a compartir: <strong>{totalAllocated}</strong></span>
                           <span>Restante para origen: <strong>{maxShareable - totalAllocated}</strong></span>
                         </div>
                         {totalAllocated > maxShareable && (
-                          <div className="p-2 bg-red-50 border border-red-200 rounded text-sm text-red-700">
+                          <div className="p-2 bg-[#FBF0ED] border border-[#EBC9C1] rounded text-sm text-[#93402F]">
                             Las clases asignadas exceden las disponibles
                           </div>
                         )}
@@ -1313,23 +1313,23 @@ export default function AdminUsuariosPage() {
                 {/* Step 3: Confirm */}
                 {shareStep === 3 && selectedSharePurchase && (
                   <div className="space-y-4">
-                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg text-sm space-y-2">
-                      <p className="font-medium text-green-800">Resumen de la distribución:</p>
-                      <div className="space-y-1 text-green-700">
+                    <div className="p-4 bg-sage-wash border border-sage-light rounded-2xl text-sm space-y-2">
+                      <p className="font-medium text-sage-deep">Resumen de la distribución:</p>
+                      <div className="space-y-1 text-sage-deep">
                         <p>
-                          <span className="text-green-600">Origen:</span>{' '}
+                          <span className="text-sage-deep">Origen:</span>{' '}
                           {userToShare?.name || userToShare?.email} →{' '}
                           <strong>{maxShareable - totalAllocated}</strong> clases restantes
                         </p>
                         {shareAllocations.map((a) => (
                           <p key={a.userId}>
-                            <span className="text-green-600">→</span>{' '}
+                            <span className="text-sage-deep">→</span>{' '}
                             {a.userName}: <strong>{a.classCount}</strong> clases
                           </p>
                         ))}
                       </div>
-                      <hr className="border-green-200" />
-                      <p className="text-green-700">
+                      <hr className="border-sage-light" />
+                      <p className="text-sage-deep">
                         Paquete: <strong>{selectedSharePurchase.packageName}</strong>
                         {' '}| Vence: {formatDate(new Date(selectedSharePurchase.expiresAt))}
                       </p>

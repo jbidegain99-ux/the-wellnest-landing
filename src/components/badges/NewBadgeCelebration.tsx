@@ -78,23 +78,24 @@ interface CelebrationDialogProps {
 }
 
 /** Destello de cuatro puntas (sin arcos). */
-function Sparkle({ className, size, delay }: { className: string; size: number; delay: string }) {
+function Sparkle({ style, size, delay }: { style: React.CSSProperties; size: number; delay: string }) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className={`celebrate-twinkle absolute ${className}`}
-      style={{ animationDelay: delay }}
+      className="celebrate-twinkle absolute"
+      style={{ ...style, animationDelay: delay }}
     >
-      <path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z" fill="#C4A77D" />
+      <path d="M12 0 L14.2 9.8 L24 12 L14.2 14.2 L12 24 L9.8 14.2 L0 12 L9.8 9.8 Z" fill="#E3C594" />
     </svg>
   )
 }
 
 function CelebrationDialog({ badge, extra, onClose, onGoToBadges }: CelebrationDialogProps) {
   const titleId = React.useId()
+  const nameId = React.useId()
   const descId = React.useId()
   const artId = React.useId()
   const panelRef = React.useRef<HTMLDivElement>(null)
@@ -106,34 +107,31 @@ function CelebrationDialog({ badge, extra, onClose, onGoToBadges }: CelebrationD
 
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
-      <div aria-hidden="true" className="badge-backdrop-in absolute inset-0 bg-black/50" onClick={onClose} />
+      <div aria-hidden="true" className="badge-backdrop-in absolute inset-0 bg-[rgba(8,9,7,.64)]" onClick={onClose} />
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={titleId}
+        aria-labelledby={`${titleId} ${nameId}`}
         aria-describedby={descId}
         tabIndex={-1}
-        className="celebrate-pop outline-none focus-visible:outline-none relative w-full max-w-sm max-h-[92vh] overflow-y-auto rounded-[28px] bg-white text-center shadow-2xl"
+        className="celebrate-pop relative max-h-[92vh] w-full max-w-[410px] overflow-y-auto rounded-[30px] bg-cream text-center text-foreground shadow-[0_40px_80px_-28px_rgba(0,0,0,.75)] outline-none focus-visible:outline-none sm:rounded-[32px]"
       >
-        {/* Vitrina: la medalla entra con escala sobre un halo de arena */}
-        <div
-          className="relative flex justify-center overflow-hidden rounded-t-[28px] px-6 pb-4 pt-10"
-          style={{ background: 'linear-gradient(180deg, #FFF8EF 0%, #FFFFFF 100%)' }}
-        >
-          <div className="relative h-[176px] w-[176px]">
-            <div
-              aria-hidden="true"
-              className="celebrate-halo absolute -inset-10 rounded-full"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(232,203,150,0.75) 0%, rgba(245,228,196,0.55) 38%, rgba(255,248,239,0) 70%)',
-              }}
-            />
-            <Sparkle className="-left-3 top-6" size={18} delay="0.55s" />
-            <Sparkle className="-right-2 top-0" size={13} delay="0.75s" />
-            <Sparkle className="-right-5 bottom-8" size={16} delay="0.95s" />
-            <BadgeArt badge={state} size={176} animate idSuffix={artId} className="relative" />
+        {/* Vitrina: la medalla entra con escala sobre un halo dorado */}
+        <div className="relative flex justify-center overflow-hidden bg-ink-800 px-6 pb-5 pt-10">
+          <div
+            aria-hidden="true"
+            className="celebrate-halo pointer-events-none absolute left-1/2 top-[56%] h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(203,170,120,.46) 0%, rgba(196,167,125,.16) 36%, rgba(196,167,125,0) 66%)',
+            }}
+          />
+          <Sparkle style={{ left: 'calc(50% - 124px)', top: 78 }} size={18} delay="0.55s" />
+          <Sparkle style={{ left: 'calc(50% + 96px)', top: 46 }} size={13} delay="0.75s" />
+          <Sparkle style={{ left: 'calc(50% + 108px)', top: 176 }} size={16} delay="0.95s" />
+          <div className="relative h-[190px] w-[190px] sm:h-[214px] sm:w-[214px]">
+            <BadgeArt badge={state} size={214} animate idSuffix={artId} className="relative max-sm:!h-[190px] max-sm:!w-[190px]" />
             {/* El brillo cruza solo el disco de la medalla */}
             <span aria-hidden="true" className="pointer-events-none absolute inset-[6%] overflow-hidden rounded-full">
               <span
@@ -147,25 +145,27 @@ function CelebrationDialog({ badge, extra, onClose, onGoToBadges }: CelebrationD
           </div>
         </div>
 
-        <div className="px-6 pb-6 pt-2 sm:px-8 sm:pb-8">
-          <p className="text-sm font-semibold text-primary-700">¡Nuevo logro!</p>
-          <h2 id={titleId} className="mt-1 text-2xl font-semibold text-foreground">
-            {badge.title}
+        <div className="px-6 pb-[34px] pt-6 sm:px-[30px] sm:pt-[26px]">
+          <h2 id={titleId} className="text-[28px] font-normal leading-[1.15] tracking-[-0.015em]">
+            ¡Nuevo logro!
           </h2>
-          <p id={descId} className="mx-auto mt-2 max-w-xs text-gray-600">
+          <p id={nameId} className="mt-1.5 text-lg font-semibold text-foreground">
+            {badge.title}
+          </p>
+          <p id={descId} className="mx-auto mt-2 max-w-[19em] text-[16.5px] leading-normal text-earthTone [text-wrap:pretty]">
             {badge.description}
           </p>
           {extra > 0 && (
-            <p className="mt-4 inline-flex rounded-full bg-beige px-3 py-1 text-sm font-medium text-foreground">
+            <p className="mt-[18px] inline-flex rounded-full bg-[#F0E9DD] px-3.5 py-1.5 text-[14.5px] font-semibold">
               +{extra} {extra === 1 ? 'logro más' : 'logros más'}
             </p>
           )}
 
-          <div className="mt-6 flex flex-col gap-2">
-            <Button type="button" onClick={onGoToBadges} className="w-full">
+          <div className="mt-[26px] flex flex-col gap-2">
+            <Button type="button" onClick={onGoToBadges} size="lg" className="w-full">
               Ver mis logros
             </Button>
-            <Button type="button" variant="ghost" onClick={onClose} className="w-full">
+            <Button type="button" variant="ghost" onClick={onClose} className="h-[52px] w-full hover:bg-[#F0E9DD]">
               Cerrar
             </Button>
           </div>
