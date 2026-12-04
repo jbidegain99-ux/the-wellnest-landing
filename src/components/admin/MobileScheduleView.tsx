@@ -92,7 +92,7 @@ export default function MobileScheduleView({
             key={index}
             className={cn(
               'rounded-xl border overflow-hidden',
-              isToday ? 'border-primary/40 bg-primary/5' : 'border-beige bg-white'
+              isToday ? 'border-primary/40 bg-sage-wash/60' : 'border-line bg-white'
             )}
           >
             {/* Day header */}
@@ -110,30 +110,30 @@ export default function MobileScheduleView({
                       onSelectAllForDay(date.getDay())
                     }}
                     onClick={(e) => e.stopPropagation()}
-                    className="h-4 w-4 rounded border-beige-dark accent-primary shrink-0"
+                    className="h-4 w-4 rounded border-line-strong accent-primary shrink-0"
                   />
                 )}
                 <div className={cn(
                   'w-10 h-10 rounded-full flex items-center justify-center font-serif text-lg font-semibold',
-                  isToday ? 'bg-primary text-white' : 'bg-beige text-foreground'
+                  isToday ? 'bg-sage text-sage-ink' : 'bg-beige text-foreground'
                 )}>
                   {date.getDate()}
                 </div>
                 <div>
                   <p className={cn(
                     'font-medium',
-                    isToday ? 'text-primary' : 'text-foreground'
+                    isToday ? 'text-sage-deep' : 'text-foreground'
                   )}>
                     {weekDays[date.getDay()]}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-earthTone/80">
                     {dayClasses.length} {dayClasses.length === 1 ? 'clase' : 'clases'}
                   </p>
                 </div>
               </div>
               <ChevronDown
                 className={cn(
-                  'h-5 w-5 text-gray-400 transition-transform duration-200',
+                  'h-5 w-5 text-earthTone/60 transition-transform duration-200',
                   isExpanded && 'rotate-180'
                 )}
               />
@@ -143,7 +143,7 @@ export default function MobileScheduleView({
             {isExpanded && (
               <div className="px-4 pb-4 space-y-2">
                 {dayClasses.length === 0 ? (
-                  <p className="text-sm text-gray-400 text-center py-2">
+                  <p className="text-sm text-earthTone/60 text-center py-2">
                     Sin clases programadas
                   </p>
                 ) : (
@@ -215,7 +215,7 @@ export default function MobileScheduleView({
                 {!isSelectionMode && (
                   <button
                     onClick={() => onAddClass(date)}
-                    className="w-full border-2 border-dashed border-stone-300 rounded-lg py-2.5 text-stone-400 text-sm hover:border-primary hover:text-primary transition-colors"
+                    className="w-full border-2 border-dashed border-line-strong rounded-xl py-2.5 text-earthTone/70 text-sm hover:border-primary hover:text-sage-deep transition-colors"
                   >
                     <Plus className="h-4 w-4 inline mr-1" />
                     Agregar clase

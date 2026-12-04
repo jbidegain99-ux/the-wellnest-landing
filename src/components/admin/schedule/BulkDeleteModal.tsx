@@ -43,7 +43,7 @@ export default function BulkDeleteModal({
         </ModalHeader>
 
         <div className="py-4 space-y-4">
-          <p className="text-gray-600 text-sm">
+          <p className="text-earthTone text-sm">
             {deletable.length === 0
               ? 'Ninguna de las clases seleccionadas se puede eliminar.'
               : `Se ${deletable.length === 1 ? 'eliminará' : 'eliminarán'} ${deletable.length} ${
@@ -52,16 +52,16 @@ export default function BulkDeleteModal({
           </p>
 
           {deletable.length > 0 && (
-            <ul className="max-h-44 overflow-y-auto rounded-lg border border-beige divide-y divide-beige text-sm">
+            <ul className="max-h-44 overflow-y-auto rounded-xl border border-line divide-y divide-line text-sm">
               {deletable.map((cls) => (
                 <li key={cls.id} className="px-3 py-2 flex justify-between gap-3">
-                  <span className="text-gray-700 truncate">
+                  <span className="text-foreground truncate">
                     {cls.discipline}
                     {cls.classType && (
-                      <span className="text-gray-400"> · {formatClassType(cls.classType)}</span>
+                      <span className="text-earthTone/60"> · {formatClassType(cls.classType)}</span>
                     )}
                   </span>
-                  <span className="text-gray-500 whitespace-nowrap">
+                  <span className="text-earthTone/80 whitespace-nowrap">
                     {formatDateShort(cls.dateStr)} {cls.time}
                   </span>
                 </li>
@@ -70,7 +70,7 @@ export default function BulkDeleteModal({
           )}
 
           {blocked.length > 0 && (
-            <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-sm space-y-2">
+            <div className="p-3 bg-sand/10 border border-sand/40 rounded-2xl text-[#7A5A2E] text-sm space-y-2">
               <p className="flex items-start gap-2 font-medium">
                 <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
                 {blocked.length === 1
@@ -103,7 +103,7 @@ export default function BulkDeleteModal({
             </Button>
             <Button
               onClick={onConfirm}
-              className="flex-1 bg-red-600 hover:bg-red-700 text-white"
+              className="flex-1 bg-[#A04A3A] hover:bg-[#873D2F] text-white"
               isLoading={isDeleting}
               disabled={deletable.length === 0}
             >

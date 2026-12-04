@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardContent } from '@/components/ui/Card'
 import { formatDate, formatTime } from '@/lib/utils'
+import { AccountBody, AccountHeader } from '@/components/dashboard/AccountHeader'
 
 interface WaitlistItem {
   id: string
@@ -77,23 +78,20 @@ export default function ListaEsperaPage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+      <>
+        <AccountHeader title="Lista de espera" />
+        <div className="flex items-center justify-center py-20" role="status">
+          <Loader2 className="h-8 w-8 animate-spin text-sage-deep" aria-hidden="true" />
+          <span className="sr-only">Cargando…</span>
+        </div>
+      </>
     )
   }
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div>
-        <h1 className="font-serif text-3xl font-semibold text-foreground">
-          Lista de Espera
-        </h1>
-        <p className="text-gray-600 mt-1">
-          Clases en las que estás esperando un cupo
-        </p>
-      </div>
+    <>
+      <AccountHeader title="Lista de espera" subtitle="Clases en las que estás esperando un cupo." />
+      <AccountBody className="space-y-8">
 
       {/* Message */}
       {message && (
@@ -117,11 +115,11 @@ export default function ListaEsperaPage() {
       {hasLoadError ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <AlertCircle className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+            <AlertCircle className="h-12 w-12 mx-auto text-[#A89C8A] mb-4" />
             <h3 className="font-medium text-foreground mb-2">
               No pudimos cargar tu lista de espera
             </h3>
-            <p className="text-gray-600 mb-6">
+            <p className="text-earthTone mb-6">
               Revisa tu conexión e intenta de nuevo.
             </p>
             <Button variant="outline" onClick={fetchWaitlist}>
@@ -132,11 +130,11 @@ export default function ListaEsperaPage() {
       ) : items.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <Clock className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+            <Clock className="h-12 w-12 mx-auto text-[#A89C8A] mb-4" />
             <h3 className="font-medium text-foreground mb-2">
               No estás en ninguna lista de espera
             </h3>
-            <p className="text-gray-600 mb-6">
+            <p className="text-earthTone mb-6">
               Cuando una clase esté llena, podrás unirte a la lista de espera
             </p>
           </CardContent>
@@ -150,7 +148,7 @@ export default function ListaEsperaPage() {
                   {/* Class info */}
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
-                      <h3 className="font-serif text-xl font-semibold text-foreground">
+                      <h3 className="text-[22px] font-medium leading-tight tracking-[-0.01em] text-foreground">
                         {item.className}
                       </h3>
                       <Badge variant="warning">
@@ -158,7 +156,7 @@ export default function ListaEsperaPage() {
                       </Badge>
                     </div>
 
-                    <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+                    <div className="flex flex-wrap gap-4 text-sm text-earthTone">
                       <span className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
                         {formatDate(new Date(item.dateTime))}
@@ -180,7 +178,7 @@ export default function ListaEsperaPage() {
                     size="sm"
                     onClick={() => handleRemoveFromWaitlist(item.id)}
                     disabled={removingId === item.id}
-                    className="text-gray-500 hover:text-[var(--color-error)]"
+                    className="text-earthTone hover:text-[var(--color-error)]"
                   >
                     {removingId === item.id ? (
                       <Loader2 className="h-4 w-4 mr-1 animate-spin" />
@@ -197,7 +195,7 @@ export default function ListaEsperaPage() {
       )}
 
       {/* Info note */}
-      <div className="p-4 bg-white rounded-xl border border-beige text-sm text-gray-600">
+      <div className="rounded-[22px] bg-linen p-5 text-[14.5px] leading-normal text-earthTone">
         <p>
           <strong>Importante:</strong> Cuando alguien cancela su reserva, el primer lugar
           de la lista de espera es asignado automáticamente si tiene clases disponibles
@@ -205,6 +203,7 @@ export default function ListaEsperaPage() {
           El cupo se descontará de tu paquete activo más próximo a vencer.
         </p>
       </div>
-    </div>
+      </AccountBody>
+    </>
   )
 }

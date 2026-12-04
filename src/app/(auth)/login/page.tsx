@@ -4,9 +4,23 @@ import * as React from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { signIn } from 'next-auth/react'
-import { Eye, EyeOff, Mail, Lock } from 'lucide-react'
+import { Mail, Lock } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { cn } from '@/lib/utils'
+import {
+  AuthShell,
+  AuthIntro,
+  AuthSkeleton,
+  PasswordToggle,
+  authCardClass,
+  authErrorClass,
+  authFieldClass,
+  authLabelClass,
+  authLinkClass,
+  authNoticeClass,
+  authSubmitClass,
+} from '../_components/AuthShell'
 
 // Solo rutas internas: un redirect absoluto (https://evil.com) convertiría el
 // login en un open redirect para phishing post-autenticación. callbackUrl de
@@ -73,90 +87,75 @@ function LoginForm() {
 
   return (
     <div className="w-full max-w-md">
-      <div className="text-center mb-8">
-        <Link href="/" className="inline-block">
-          <span className="font-serif text-3xl font-semibold text-foreground">
-            Wellnest
-          </span>
-        </Link>
-        <h1 className="font-serif text-2xl font-semibold text-foreground mt-6">
-          Bienvenida de vuelta
-        </h1>
-        <p className="text-gray-600 mt-2">
-          Inicia sesión para reservar tus clases
-        </p>
-      </div>
+      <AuthIntro title="Bienvenida de vuelta" subtitle="Inicia sesión para reservar tus clases" />
 
-      <div className="bg-white rounded-2xl p-8 shadow-sm">
+      <div className={authCardClass}>
         {passwordChanged && !error && (
-          <div className="mb-4 p-3 rounded-lg bg-primary/10 text-sm text-foreground">
+          <div role="status" className={authNoticeClass}>
             Tu contraseña fue actualizada. Inicia sesión con la nueva contraseña.
           </div>
         )}
         {error && (
-          <div className="mb-6 p-4 bg-[var(--color-error)]/10 text-[var(--color-error)] rounded-lg text-sm">
+          <div role="alert" className={authErrorClass}>
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
-          <Input
-            label="Email"
-            name="email"
-            type="email"
-            placeholder="tu@email.com"
-            required
-            icon={<Mail className="h-5 w-5" />}
-          />
-
-          <div className="relative">
+          <div>
+            <label htmlFor="login-email" className={authLabelClass}>Email</label>
             <Input
-              label="Contraseña"
-              name="password"
-              type={showPassword ? 'text' : 'password'}
-              placeholder="••••••••"
+              id="login-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="tu@email.com"
               required
-              icon={<Lock className="h-5 w-5" />}
+              icon={<Mail className="h-5 w-5" aria-hidden="true" />}
+              className={authFieldClass()}
             />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-[38px] text-gray-400 hover:text-gray-600"
-            >
-              {showPassword ? (
-                <EyeOff className="h-5 w-5" />
-              ) : (
-                <Eye className="h-5 w-5" />
-              )}
-            </button>
           </div>
 
-          <div className="flex items-center justify-between text-sm">
-            <label className="flex items-center gap-2 cursor-pointer">
+          <div>
+            <label htmlFor="login-password" className={authLabelClass}>Contraseña</label>
+            <div className="relative">
+              <Input
+                id="login-password"
+                name="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                placeholder="••••••••"
+                required
+                icon={<Lock className="h-5 w-5" aria-hidden="true" />}
+                className={cn(authFieldClass(), 'pr-12')}
+              />
+              <PasswordToggle shown={showPassword} onToggle={() => setShowPassword(!showPassword)} />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 text-[15px]">
+            <label className="flex cursor-pointer items-center gap-2">
               <input
                 type="checkbox"
                 name="remember"
-                className="rounded border-beige-dark text-primary focus:ring-primary"
+                className="h-4 w-4 rounded accent-[#5A6E4E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand"
               />
-              <span className="text-gray-600">Recordarme</span>
+              <span className="text-earthTone">Recordarme</span>
             </label>
-            <Link
-              href="/recuperar-contrasena"
-              className="text-primary hover:underline"
-            >
+            <Link href="/recuperar-contrasena" className={authLinkClass}>
               ¿Olvidaste tu contraseña?
             </Link>
           </div>
 
-          <Button type="submit" className="w-full" isLoading={isLoading}>
-            Iniciar Sesión
+          <Button type="submit" className={authSubmitClass} isLoading={isLoading}>
+            Iniciar sesión
           </Button>
         </form>
       </div>
 
-      <p className="text-center mt-6 text-gray-600">
+      <p className="mt-7 text-center text-earthTone">
         ¿No tienes cuenta?{' '}
-        <Link href="/registro" className="text-primary hover:underline font-medium">
+        <Link href="/registro" className={authLinkClass}>
           Regístrate gratis
         </Link>
       </p>
@@ -166,25 +165,10 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cream py-12 px-4">
-      <React.Suspense
-        fallback={
-          <div className="w-full max-w-md text-center">
-            <span className="font-serif text-3xl font-semibold text-foreground">
-              Wellnest
-            </span>
-            <div className="mt-8 bg-white rounded-2xl p-8 shadow-sm">
-              <div className="animate-pulse space-y-4">
-                <div className="h-6 bg-gray-200 rounded w-3/4 mx-auto" />
-                <div className="h-10 bg-gray-200 rounded w-full" />
-                <div className="h-10 bg-gray-200 rounded w-full" />
-              </div>
-            </div>
-          </div>
-        }
-      >
+    <AuthShell>
+      <React.Suspense fallback={<AuthSkeleton />}>
         <LoginForm />
       </React.Suspense>
-    </div>
+    </AuthShell>
   )
 }

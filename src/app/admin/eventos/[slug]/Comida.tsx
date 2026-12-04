@@ -178,10 +178,10 @@ export function Comida({ slug }: { slug: string }) {
   }
 
   if (loading && !menu) {
-    return <div className="flex justify-center p-10"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+    return <div className="flex justify-center p-10"><Loader2 className="h-6 w-6 animate-spin text-sage-deep" /></div>
   }
   if (!menu) {
-    return <p role="alert" className="rounded-lg bg-white p-4 text-sm text-[var(--color-error)]">{loadError || 'No se pudo cargar la comida.'}</p>
+    return <p role="alert" className="rounded-2xl bg-[#F6E3E1] p-4 text-sm text-[#8E3F3A]">{loadError || 'No se pudo cargar la comida.'}</p>
   }
 
   const summary = summarizeFoodOrders(menu, orders)
@@ -195,20 +195,20 @@ export function Comida({ slug }: { slug: string }) {
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {summary.byItem.map((i) => (
-          <Card key={i.id}><CardContent className="p-4"><p className="text-sm text-gray-600">{i.name}</p><p className="text-2xl font-semibold">{i.qty}</p></CardContent></Card>
+          <Card key={i.id}><CardContent className="p-5"><p className="text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">{i.name}</p><p className="mt-2 text-[30px] font-light leading-none tracking-[-0.02em] text-foreground tabular-nums">{i.qty}</p></CardContent></Card>
         ))}
         <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Cobrado</p>
-            <p className="text-2xl font-semibold">{usd(summary.paidCents)}</p>
-            <p className="text-xs text-gray-600">de {usd(summary.totalCents)} · faltan {usd(summary.unpaidCents)}</p>
+          <CardContent className="p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">Cobrado</p>
+            <p className="mt-2 text-[30px] font-light leading-none tracking-[-0.02em] text-foreground tabular-nums">{usd(summary.paidCents)}</p>
+            <p className="mt-2 text-xs text-earthTone">de {usd(summary.totalCents)} · faltan {usd(summary.unpaidCents)}</p>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Entregados</p>
-            <p className="text-2xl font-semibold">{summary.deliveredOrders} / {summary.orders}</p>
-            <p className="text-xs text-gray-600">pedidos · {summary.burgers} hamburguesas</p>
+          <CardContent className="p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">Entregados</p>
+            <p className="mt-2 text-[30px] font-light leading-none tracking-[-0.02em] text-foreground tabular-nums">{summary.deliveredOrders} / {summary.orders}</p>
+            <p className="mt-2 text-xs text-earthTone">pedidos · {summary.burgers} hamburguesas</p>
           </CardContent>
         </Card>
       </div>
@@ -223,22 +223,22 @@ export function Comida({ slug }: { slug: string }) {
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar pedidos de comida">
         {FILTERS.map((f) => (
           <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}
-            className={`rounded-full border px-3 py-1.5 text-sm font-medium ${filter === f.id ? 'border-primary-600 bg-primary-50 text-primary-600' : 'border-gray-200 bg-white text-gray-600'}`}>
+            className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep ${filter === f.id ? 'border-sage bg-sage text-sage-ink' : 'border-line bg-white text-earthTone hover:bg-beige'}`}>
             {f.label} ({countFor(f.id)})
           </button>
         ))}
       </div>
 
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-earthTone/60" aria-hidden="true" />
         <Input aria-label="Buscar pedido de comida" placeholder="Nombre o teléfono" value={query} onChange={(e) => setQuery(e.target.value)} className="pl-9" />
       </div>
 
-      {loadError && <p role="alert" className="rounded-lg bg-white p-3 text-sm text-[var(--color-error)]">{loadError}</p>}
-      {rowError && <p role="alert" className="rounded-lg bg-white p-3 text-sm text-[var(--color-error)]">{rowError}</p>}
+      {loadError && <p role="alert" className="rounded-2xl bg-[#F6E3E1] p-3 text-sm text-[#8E3F3A]">{loadError}</p>}
+      {rowError && <p role="alert" className="rounded-2xl bg-[#F6E3E1] p-3 text-sm text-[#8E3F3A]">{rowError}</p>}
 
       {visible.length === 0 ? (
-        <Card><CardContent className="p-10 text-center text-gray-500">{orders.length === 0 ? 'Todavía no hay pedidos de comida.' : 'Ningún pedido coincide.'}</CardContent></Card>
+        <Card><CardContent className="p-10 text-center text-earthTone/80">{orders.length === 0 ? 'Todavía no hay pedidos de comida.' : 'Ningún pedido coincide.'}</CardContent></Card>
       ) : (
         <ul className="space-y-3">
           {visible.map((o) => (
@@ -248,11 +248,11 @@ export function Comida({ slug }: { slug: string }) {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-semibold text-foreground">{o.customerName}</p>
-                      <p className="text-sm text-gray-700">{itemsLabel(o.items)}</p>
-                      {o.customerPhone && <p className="text-xs text-gray-500">{phoneLabel(o.customerPhone)}</p>}
-                      {o.note && <p className="mt-1 text-sm italic text-gray-600">{o.note}</p>}
+                      <p className="text-sm text-foreground">{itemsLabel(o.items)}</p>
+                      {o.customerPhone && <p className="text-xs text-earthTone/80">{phoneLabel(o.customerPhone)}</p>}
+                      {o.note && <p className="mt-1 text-sm italic text-earthTone">{o.note}</p>}
                     </div>
-                    <p className="shrink-0 text-lg font-semibold">{usd(o.totalCents)}</p>
+                    <p className="shrink-0 text-xl font-light tracking-[-0.01em] text-foreground tabular-nums">{usd(o.totalCents)}</p>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <StatusToggle
@@ -301,7 +301,7 @@ export function Comida({ slug }: { slug: string }) {
                   const qty = form.quantities[i.id] ?? 0
                   const setQty = (n: number) => setForm({ quantities: { ...form.quantities, [i.id]: Math.max(0, Math.min(50, n)) } })
                   return (
-                    <div key={i.id} className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 p-2 pl-3">
+                    <div key={i.id} className="flex items-center justify-between gap-3 rounded-2xl border border-line p-2 pl-3">
                       <span className="font-medium">{i.name}</span>
                       <div className="flex items-center gap-2">
                         <Button type="button" variant="outline" size="icon" aria-label={`Quitar una ${i.name}`} onClick={() => setQty(qty - 1)} disabled={qty === 0}><Minus className="h-4 w-4" /></Button>
@@ -320,7 +320,7 @@ export function Comida({ slug }: { slug: string }) {
                   Ya pagó (cancelado)
                 </label>
               )}
-              {actionError && <p role="alert" className="text-sm text-[var(--color-error)]">{actionError}</p>}
+              {actionError && <p role="alert" className="text-sm text-[#8E3F3A]">{actionError}</p>}
               <ModalFooter>
                 <Button type="button" variant="ghost" onClick={close} disabled={busy}>Volver</Button>
                 <Button type="submit" isLoading={busy} disabled={formTotal === 0}>{form.id ? 'Guardar' : 'Registrar'}</Button>
@@ -335,7 +335,7 @@ export function Comida({ slug }: { slug: string }) {
                   {dialog.order.customerName}: {itemsLabel(dialog.order.items)} ({usd(dialog.order.totalCents)}). No se puede deshacer.
                 </ModalDescription>
               </ModalHeader>
-              {actionError && <p role="alert" className="text-sm text-[var(--color-error)]">{actionError}</p>}
+              {actionError && <p role="alert" className="text-sm text-[#8E3F3A]">{actionError}</p>}
               <ModalFooter>
                 <Button variant="ghost" onClick={close} disabled={busy}>Volver</Button>
                 <Button variant="destructive" onClick={() => remove(dialog.order)} isLoading={busy}>Borrar</Button>
@@ -355,11 +355,11 @@ function StatusToggle(p: { label: string; done: boolean; doneText: string; pendi
       aria-pressed={p.done}
       aria-label={`${p.label}: ${p.done ? p.doneText : p.pendingText}`}
       onClick={p.onClick}
-      className={`flex min-h-14 items-center justify-center gap-2 rounded-lg border-2 px-3 py-1 text-left ${
-        p.done ? 'border-primary-600 bg-primary-50 text-primary-600' : 'border-gray-300 bg-white text-gray-800'
+      className={`flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 px-3 py-1 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep focus-visible:ring-offset-2 ${
+        p.done ? 'border-sage bg-sage-wash text-sage-deep' : 'border-line-strong bg-white text-foreground'
       }`}
     >
-      {p.done ? <Check className="h-4 w-4" aria-hidden="true" /> : <Clock className="h-4 w-4 text-[var(--color-warning)]" aria-hidden="true" />}
+      {p.done ? <Check className="h-4 w-4" aria-hidden="true" /> : <Clock className="h-4 w-4 text-[#7A5A2E]" aria-hidden="true" />}
       <span className="flex flex-col leading-tight">
         <span className="text-xs font-normal">{p.label}</span>
         <span className="text-sm font-semibold">{p.done ? p.doneText : p.pendingText}</span>

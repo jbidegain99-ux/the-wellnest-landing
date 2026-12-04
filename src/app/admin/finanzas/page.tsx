@@ -199,28 +199,29 @@ export default async function FinanzasPage({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl lg:text-4xl font-semibold text-foreground">
+          <h1 className="text-[34px] sm:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">
             Finanzas
           </h1>
-          <p className="text-xs text-gray-400 mt-2">
+          <p className="text-sm text-earthTone mt-2">
             Rango: {range.start.toLocaleDateString('es-SV')} —{' '}
             {range.end.toLocaleDateString('es-SV')} ({PERIOD_LABELS[period]})
           </p>
         </div>
 
         {/* Period selector */}
-        <nav className="flex gap-2 bg-white border border-beige rounded-xl p-1 shadow-sm">
+        <nav aria-label="Periodo" className="flex gap-1 self-start sm:self-auto bg-white border border-line rounded-full p-1">
           {(Object.keys(PERIOD_LABELS) as Period[]).map((p) => {
             const active = p === period
             return (
               <Link
                 key={p}
                 href={`/admin/finanzas?period=${p}`}
+                aria-current={active ? 'page' : undefined}
                 className={
-                  'px-4 py-2 text-sm font-medium rounded-lg transition-colors ' +
+                  'px-4 py-2 text-sm font-semibold rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep ' +
                   (active
-                    ? 'bg-primary text-white'
-                    : 'text-gray-600 hover:bg-beige')
+                    ? 'bg-sage text-sage-ink'
+                    : 'text-earthTone hover:bg-beige')
                 }
               >
                 {PERIOD_LABELS[p]}
@@ -233,14 +234,14 @@ export default async function FinanzasPage({
       {/* Summary cards — Row 1 */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <MetricCard
-          icon={<DollarSign className="h-5 w-5 text-primary" />}
+          icon={<DollarSign className="h-5 w-5 text-sage-deep" />}
           label="Ventas brutas"
           value={formatPrice(totals.bruto)}
           hint={`${totals.count} transacciones`}
           tone="neutral"
         />
         <MetricCard
-          icon={<Landmark className="h-5 w-5 text-emerald-600" />}
+          icon={<Landmark className="h-5 w-5 text-sage-deep" />}
           label="Dinero al banco (est.)"
           value={formatPrice(totals.neto - refunds.total)}
           hint={
@@ -251,7 +252,7 @@ export default async function FinanzasPage({
           tone="positive"
         />
         <MetricCard
-          icon={<Receipt className="h-5 w-5 text-slate-600" />}
+          icon={<Receipt className="h-5 w-5 text-earthTone" />}
           label="IVA"
           value={formatPrice(totals.ivaToPayMinistry)}
           hint="Débito ventas − crédito comisiones"
@@ -283,13 +284,13 @@ export default async function FinanzasPage({
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-gray-500 border-b border-beige">
-                  <th className="py-2">Método</th>
-                  <th className="py-2 text-right">Transacciones</th>
-                  <th className="py-2 text-right">Bruto</th>
-                  <th className="py-2 text-right">% bruto</th>
-                  <th className="py-2 text-right">Comisión</th>
-                  <th className="py-2 text-right">Neto</th>
+                <tr className="text-left text-xs font-semibold uppercase tracking-[0.12em] text-earthTone border-b border-line">
+                  <th className="py-3">Método</th>
+                  <th className="py-3 text-right">Transacciones</th>
+                  <th className="py-3 text-right">Bruto</th>
+                  <th className="py-3 text-right">% bruto</th>
+                  <th className="py-3 text-right">Comisión</th>
+                  <th className="py-3 text-right">Neto</th>
                 </tr>
               </thead>
               <tbody>
@@ -298,7 +299,7 @@ export default async function FinanzasPage({
                   if (m.count === 0 || m.bruto === 0) return null
                   const pct = totals.bruto > 0 ? (m.bruto / totals.bruto) * 100 : 0
                   return (
-                    <tr key={method} className="border-b border-beige/50">
+                    <tr key={method} className="border-b border-line hover:bg-beige transition-colors">
                       <td className="py-2">
                         <MethodLabel method={method} />
                       </td>
@@ -308,10 +309,10 @@ export default async function FinanzasPage({
                       <td className="py-2 text-right tabular-nums">
                         {formatPrice(m.bruto)}
                       </td>
-                      <td className="py-2 text-right tabular-nums text-gray-600">
+                      <td className="py-2 text-right tabular-nums text-earthTone">
                         {pct.toFixed(1)}%
                       </td>
-                      <td className="py-2 text-right tabular-nums text-red-600">
+                      <td className="py-2 text-right tabular-nums text-[#8E3F3A]">
                         {m.fee > 0 ? `−${formatPrice(m.fee)}` : '—'}
                       </td>
                       <td className="py-2 text-right tabular-nums font-medium">
@@ -322,7 +323,7 @@ export default async function FinanzasPage({
                 })}
               </tbody>
               <tfoot>
-                <tr className="font-semibold">
+                <tr className="font-semibold text-foreground">
                   <td className="py-3">Total</td>
                   <td className="py-3 text-right tabular-nums">
                     {totals.count}
@@ -330,10 +331,10 @@ export default async function FinanzasPage({
                   <td className="py-3 text-right tabular-nums">
                     {formatPrice(totals.bruto)}
                   </td>
-                  <td className="py-3 text-right tabular-nums text-gray-600">
+                  <td className="py-3 text-right tabular-nums text-earthTone">
                     100%
                   </td>
-                  <td className="py-3 text-right tabular-nums text-red-600">
+                  <td className="py-3 text-right tabular-nums text-[#8E3F3A]">
                     −{formatPrice(totals.fee)}
                   </td>
                   <td className="py-3 text-right tabular-nums">
@@ -350,14 +351,14 @@ export default async function FinanzasPage({
       <Card>
         <CardHeader>
           <CardTitle>Distribución por disciplina</CardTitle>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-earthTone/80 mt-1">
             Ingresos atribuidos equitativamente cuando un paquete cubre varias disciplinas.
             Excluye cortesías y trials.
           </p>
         </CardHeader>
         <CardContent>
           {disciplines.length === 0 ? (
-            <p className="text-sm text-gray-500 py-8 text-center">
+            <p className="text-sm text-earthTone/80 py-8 text-center">
               Sin ventas por disciplina en el rango.
             </p>
           ) : (
@@ -373,20 +374,20 @@ export default async function FinanzasPage({
         </CardHeader>
         <CardContent>
           {daily.length === 0 ? (
-            <p className="text-sm text-gray-500 py-8 text-center">
+            <p className="text-sm text-earthTone/80 py-8 text-center">
               Sin ventas en el rango seleccionado.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-500 border-b border-beige">
-                    <th className="py-2">Fecha</th>
-                    <th className="py-2 text-right">Transacciones</th>
-                    <th className="py-2 text-right">Bruto</th>
-                    <th className="py-2 text-right">IVA</th>
-                    <th className="py-2 text-right">Comisiones</th>
-                    <th className="py-2 text-right">Neto al banco</th>
+                  <tr className="text-left text-xs font-semibold uppercase tracking-[0.12em] text-earthTone border-b border-line">
+                    <th className="py-3">Fecha</th>
+                    <th className="py-3 text-right">Transacciones</th>
+                    <th className="py-3 text-right">Bruto</th>
+                    <th className="py-3 text-right">IVA</th>
+                    <th className="py-3 text-right">Comisiones</th>
+                    <th className="py-3 text-right">Neto al banco</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -394,7 +395,7 @@ export default async function FinanzasPage({
                     const details = detailsByDay.get(d.day) ?? []
                     return (
                       <React.Fragment key={d.day}>
-                        <tr className="border-b border-beige/50">
+                        <tr className="border-b border-line">
                           <td className="py-2 font-medium">{d.day}</td>
                           <td className="py-2 text-right tabular-nums">
                             {d.count}
@@ -402,20 +403,20 @@ export default async function FinanzasPage({
                           <td className="py-2 text-right tabular-nums">
                             {formatPrice(d.bruto)}
                           </td>
-                          <td className="py-2 text-right tabular-nums text-slate-600">
+                          <td className="py-2 text-right tabular-nums text-earthTone">
                             {formatPrice(d.iva)}
                           </td>
-                          <td className="py-2 text-right tabular-nums text-red-600">
+                          <td className="py-2 text-right tabular-nums text-[#8E3F3A]">
                             {d.fee > 0 ? `−${formatPrice(d.fee)}` : '—'}
                           </td>
-                          <td className="py-2 text-right tabular-nums font-medium text-emerald-700">
+                          <td className="py-2 text-right tabular-nums font-medium text-sage-deep">
                             {formatPrice(d.neto)}
                           </td>
                         </tr>
                         {details.length > 0 && (
-                          <tr className="border-b border-beige/50 bg-beige/20">
+                          <tr className="border-b border-line bg-beige/60">
                             <td colSpan={6} className="py-2 px-3">
-                              <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">
+                              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-earthTone mb-2">
                                 POS / Transferencia / Cortesías
                               </p>
                               <ul className="space-y-1.5">
@@ -428,14 +429,14 @@ export default async function FinanzasPage({
                                       <DetailMethodBadge method={row.method} />
                                       <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-2 min-w-0">
-                                          <span className="truncate text-gray-800 font-medium">
+                                          <span className="truncate text-foreground font-medium">
                                             {row.userName}
                                           </span>
-                                          <span className="truncate text-gray-400">
+                                          <span className="truncate text-earthTone/60">
                                             {row.userEmail}
                                           </span>
                                         </div>
-                                        <div className="flex items-center gap-2 text-[11px] text-gray-500 mt-0.5">
+                                        <div className="flex items-center gap-2 text-[11px] text-earthTone/80 mt-0.5">
                                           <span className="truncate">
                                             {row.packageName}
                                           </span>
@@ -454,7 +455,7 @@ export default async function FinanzasPage({
                                         </div>
                                       </div>
                                     </div>
-                                    <span className="tabular-nums text-gray-700 whitespace-nowrap">
+                                    <span className="tabular-nums text-foreground whitespace-nowrap">
                                       {row.method === 'GIFT'
                                         ? 'Cortesía'
                                         : formatPrice(row.amount)}
@@ -495,20 +496,20 @@ function MetricCard({
     <Card>
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
-          <p className="text-sm font-medium text-gray-600">{label}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">{label}</p>
           {icon}
         </div>
       </CardHeader>
       <CardContent>
         <p
           className={
-            'font-serif text-3xl font-semibold ' +
-            (tone === 'positive' ? 'text-emerald-700' : 'text-foreground')
+            'text-[34px] font-light leading-none tracking-[-0.02em] tabular-nums ' +
+            (tone === 'positive' ? 'text-sage-deep' : 'text-foreground')
           }
         >
           {value}
         </p>
-        <p className="text-xs text-gray-500 mt-1">{hint}</p>
+        <p className="text-xs text-earthTone/80 mt-2">{hint}</p>
       </CardContent>
     </Card>
   )
@@ -527,17 +528,17 @@ function DiscountCard({
     <Card>
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
             {label}
           </p>
-          <ArrowDownRight className="h-4 w-4 text-gray-400" />
+          <ArrowDownRight className="h-4 w-4 text-earthTone/60" />
         </div>
       </CardHeader>
       <CardContent>
-        <p className="font-serif text-xl font-semibold text-slate-700 tabular-nums">
+        <p className="text-2xl font-light tracking-[-0.01em] text-foreground tabular-nums">
           {value > 0 ? `−${formatPrice(value)}` : formatPrice(0)}
         </p>
-        {detail && <p className="text-xs text-gray-500 mt-1">{detail}</p>}
+        {detail && <p className="text-xs text-earthTone/80 mt-1">{detail}</p>}
       </CardContent>
     </Card>
   )
@@ -545,15 +546,15 @@ function DiscountCard({
 
 function DetailMethodBadge({ method }: { method: PaymentMethod }) {
   const cfg: Partial<Record<PaymentMethod, { label: string; className: string }>> = {
-    POS: { label: 'POS', className: 'bg-indigo-50 text-indigo-700' },
-    MANUAL: { label: 'Transferencia', className: 'bg-purple-50 text-purple-700' },
-    GIFT: { label: 'Cortesía', className: 'bg-amber-50 text-amber-700' },
+    POS: { label: 'POS', className: 'bg-sand/25 text-foreground' },
+    MANUAL: { label: 'Transferencia', className: 'bg-[#F6EBD9] text-[#7A5A2E]' },
+    GIFT: { label: 'Cortesía', className: 'bg-white border border-line-strong text-earthTone' },
   }
-  const c = cfg[method] ?? { label: method, className: 'bg-gray-100 text-gray-700' }
+  const c = cfg[method] ?? { label: method, className: 'bg-beige text-foreground' }
   return (
     <span
       className={
-        'inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium shrink-0 ' +
+        'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ' +
         c.className
       }
     >
@@ -563,12 +564,12 @@ function DetailMethodBadge({ method }: { method: PaymentMethod }) {
 }
 
 const DISCIPLINE_COLORS = [
-  '#639922',
-  '#8B7355',
-  '#A6B7A8',
-  '#D4A574',
-  '#6B8E7B',
-  '#C99A6B',
+  '#5A6E4E',
+  '#C4A77D',
+  '#9CAF88',
+  '#453C34',
+  '#B4C5A3',
+  '#D9BC8E',
 ]
 
 function DisciplineTable({ disciplines }: { disciplines: DisciplineStats[] }) {
@@ -577,13 +578,13 @@ function DisciplineTable({ disciplines }: { disciplines: DisciplineStats[] }) {
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-gray-500 border-b border-beige">
-            <th className="py-2 w-8">#</th>
-            <th className="py-2">Disciplina</th>
-            <th className="py-2 text-right">Ingresos</th>
-            <th className="py-2 text-right">Clientes</th>
-            <th className="py-2 text-right">Órdenes</th>
-            <th className="py-2 text-right w-[28%]">%</th>
+          <tr className="text-left text-xs font-semibold uppercase tracking-[0.12em] text-earthTone border-b border-line">
+            <th className="py-3 w-8">#</th>
+            <th className="py-3">Disciplina</th>
+            <th className="py-3 text-right">Ingresos</th>
+            <th className="py-3 text-right">Clientes</th>
+            <th className="py-3 text-right">Órdenes</th>
+            <th className="py-3 text-right w-[28%]">%</th>
           </tr>
         </thead>
         <tbody>
@@ -591,8 +592,8 @@ function DisciplineTable({ disciplines }: { disciplines: DisciplineStats[] }) {
             const pct = total > 0 ? (d.revenue / total) * 100 : 0
             const color = DISCIPLINE_COLORS[i % DISCIPLINE_COLORS.length]
             return (
-              <tr key={d.name} className="border-b border-beige/50">
-                <td className="py-2 text-gray-500 tabular-nums">{i + 1}</td>
+              <tr key={d.name} className="border-b border-line hover:bg-beige transition-colors">
+                <td className="py-2 text-earthTone/80 tabular-nums">{i + 1}</td>
                 <td className="py-2">
                   <span className="inline-flex items-center gap-2">
                     <span
@@ -605,21 +606,21 @@ function DisciplineTable({ disciplines }: { disciplines: DisciplineStats[] }) {
                 <td className="py-2 text-right tabular-nums font-medium">
                   {formatPrice(d.revenue)}
                 </td>
-                <td className="py-2 text-right tabular-nums text-gray-600">
+                <td className="py-2 text-right tabular-nums text-earthTone">
                   {d.customers}
                 </td>
-                <td className="py-2 text-right tabular-nums text-gray-600">
+                <td className="py-2 text-right tabular-nums text-earthTone">
                   {d.orders}
                 </td>
                 <td className="py-2 pl-4">
                   <div className="flex items-center gap-2">
-                    <div className="flex-1 h-1.5 bg-beige/60 rounded-full overflow-hidden">
+                    <div className="flex-1 h-1.5 bg-line rounded-full overflow-hidden">
                       <div
                         className="h-full rounded-full"
                         style={{ width: `${pct}%`, backgroundColor: color }}
                       />
                     </div>
-                    <span className="tabular-nums text-xs text-gray-600 w-12 text-right">
+                    <span className="tabular-nums text-xs text-earthTone w-12 text-right">
                       {pct.toFixed(1)}%
                     </span>
                   </div>
@@ -629,7 +630,7 @@ function DisciplineTable({ disciplines }: { disciplines: DisciplineStats[] }) {
           })}
         </tbody>
         <tfoot>
-          <tr className="font-semibold">
+          <tr className="font-semibold text-foreground">
             <td className="py-3" colSpan={2}>Total</td>
             <td className="py-3 text-right tabular-nums">{formatPrice(total)}</td>
             <td className="py-3" colSpan={3} />
@@ -646,17 +647,17 @@ function MethodLabel({ method }: { method: RevenueMethod }) {
   const cfg: Record<RevenueMethod, { label: string; className: string; icon: React.ReactNode }> = {
     PAYWAY: {
       label: 'Pago en línea',
-      className: 'bg-blue-50 text-blue-700',
+      className: 'bg-sage-wash text-sage-deep',
       icon: <CreditCard className="h-3.5 w-3.5" />,
     },
     POS: {
       label: 'Pago por POS',
-      className: 'bg-indigo-50 text-indigo-700',
+      className: 'bg-sand/25 text-foreground',
       icon: <CreditCard className="h-3.5 w-3.5" />,
     },
     MANUAL: {
       label: 'Transferencia / Efectivo',
-      className: 'bg-purple-50 text-purple-700',
+      className: 'bg-[#F6EBD9] text-[#7A5A2E]',
       icon: <DollarSign className="h-3.5 w-3.5" />,
     },
   }
@@ -664,7 +665,7 @@ function MethodLabel({ method }: { method: RevenueMethod }) {
   return (
     <span
       className={
-        'inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-medium ' +
+        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ' +
         c.className
       }
     >

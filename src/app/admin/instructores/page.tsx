@@ -326,7 +326,7 @@ export default function AdminInstructoresPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-sage-deep" />
       </div>
     )
   }
@@ -336,10 +336,10 @@ export default function AdminInstructoresPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">
+          <h1 className="text-[34px] lg:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">
             Instructores
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-earthTone mt-2">
             Administra el equipo de instructores
           </p>
         </div>
@@ -351,14 +351,14 @@ export default function AdminInstructoresPage() {
 
       {/* Success/Error Messages */}
       {successMessage && (
-        <div className="p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-2 text-green-700">
+        <div className="p-4 bg-sage-wash border border-sage-light rounded-2xl flex items-center gap-2 text-sage-deep">
           <Check className="h-5 w-5" />
           {successMessage}
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-red-700">
+        <div className="p-4 bg-[#FBF0ED] border border-[#EBC9C1] rounded-2xl flex items-center gap-2 text-[#93402F]">
           <AlertCircle className="h-5 w-5" />
           {errorMessage}
         </div>
@@ -381,36 +381,36 @@ export default function AdminInstructoresPage() {
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-beige">
+              <thead className="border-b border-line">
                 <tr>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600 w-16">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone w-16">
                     Orden
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Instructor
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Tags
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-left py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Estado
                   </th>
-                  <th className="text-right py-3 px-4 text-sm font-medium text-gray-600">
+                  <th className="text-right py-3.5 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">
                     Acciones
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-beige">
+              <tbody className="divide-y divide-line">
                 {filteredInstructors.map((instructor, idx) => (
                   <tr key={instructor.id}>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-1">
-                        <span className="text-sm text-gray-500 w-5 text-center">{instructor.order}</span>
+                        <span className="text-sm text-earthTone/80 w-5 text-center">{instructor.order}</span>
                         <div className="flex flex-col">
                           <button
                             onClick={() => handleReorder(instructor, 'up')}
                             disabled={idx === 0 || isReordering !== null}
-                            className="p-0.5 text-gray-400 hover:text-primary disabled:opacity-30"
+                            className="p-0.5 text-earthTone/60 hover:text-sage-deep disabled:opacity-30"
                             title="Subir"
                           >
                             <ChevronUp className="h-3.5 w-3.5" />
@@ -418,7 +418,7 @@ export default function AdminInstructoresPage() {
                           <button
                             onClick={() => handleReorder(instructor, 'down')}
                             disabled={idx === filteredInstructors.length - 1 || isReordering !== null}
-                            className="p-0.5 text-gray-400 hover:text-primary disabled:opacity-30"
+                            className="p-0.5 text-earthTone/60 hover:text-sage-deep disabled:opacity-30"
                             title="Bajar"
                           >
                             <ChevronDown className="h-3.5 w-3.5" />
@@ -438,7 +438,7 @@ export default function AdminInstructoresPage() {
                           <p className="font-medium text-foreground">
                             {instructor.name}
                           </p>
-                          <p className="text-sm text-gray-500 line-clamp-1 max-w-xs">
+                          <p className="text-sm text-earthTone/80 line-clamp-1 max-w-xs">
                             {instructor.headline || formatDisciplines(instructor.disciplines)}
                           </p>
                         </div>
@@ -476,7 +476,7 @@ export default function AdminInstructoresPage() {
                           variant="ghost"
                           size="sm"
                           onClick={() => setDeleteConfirmId(instructor.id)}
-                          className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                          className="text-[#93402F] hover:text-[#93402F] hover:bg-[#FBF0ED]"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
@@ -491,7 +491,7 @@ export default function AdminInstructoresPage() {
       </Card>
 
       {filteredInstructors.length === 0 && !isLoading && (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-earthTone/80">
           No se encontraron instructores
         </div>
       )}
@@ -536,8 +536,8 @@ export default function AdminInstructoresPage() {
                     onClick={() => toggleDiscipline(discipline)}
                     className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
                       formData.disciplines.includes(discipline)
-                        ? 'bg-primary text-white'
-                        : 'bg-beige text-gray-600 hover:bg-beige-dark'
+                        ? 'bg-sage text-sage-ink'
+                        : 'bg-beige text-earthTone hover:bg-beige-dark'
                     }`}
                   >
                     {discipline}
@@ -558,8 +558,8 @@ export default function AdminInstructoresPage() {
                     onClick={() => toggleTag(tag)}
                     className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
                       formData.tags.includes(tag)
-                        ? 'bg-primary text-white'
-                        : 'bg-beige text-gray-600 hover:bg-beige-dark'
+                        ? 'bg-sage text-sage-ink'
+                        : 'bg-beige text-earthTone hover:bg-beige-dark'
                     }`}
                   >
                     {tag}
@@ -578,7 +578,7 @@ export default function AdminInstructoresPage() {
                   setFormData((prev) => ({ ...prev, shortBio: e.target.value }))
                 }
                 rows={2}
-                className="w-full px-4 py-3 rounded-xl border border-beige-dark bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-line-strong bg-white focus:outline-none focus:border-sage-deep focus:ring-2 focus:ring-sage/30 transition-colors resize-none"
                 placeholder="Descripción breve para la card pública..."
               />
             </div>
@@ -593,7 +593,7 @@ export default function AdminInstructoresPage() {
                   setFormData((prev) => ({ ...prev, bio: e.target.value }))
                 }
                 rows={3}
-                className="w-full px-4 py-3 rounded-xl border border-beige-dark bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-xl border border-line-strong bg-white focus:outline-none focus:border-sage-deep focus:ring-2 focus:ring-sage/30 transition-colors resize-none"
                 placeholder="Biografía completa del instructor..."
               />
             </div>
@@ -606,9 +606,9 @@ export default function AdminInstructoresPage() {
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, isActive: e.target.checked }))
                 }
-                className="w-4 h-4 rounded border-beige-dark text-primary focus:ring-primary"
+                className="w-4 h-4 rounded border-line-strong text-sage-deep focus:ring-primary"
               />
-              <label htmlFor="active" className="text-sm text-gray-600">
+              <label htmlFor="active" className="text-sm text-earthTone">
                 Instructor activo
               </label>
             </div>
@@ -632,7 +632,7 @@ export default function AdminInstructoresPage() {
             <ModalTitle>Confirmar eliminación</ModalTitle>
           </ModalHeader>
           <div className="py-4">
-            <p className="text-gray-600">
+            <p className="text-earthTone">
               ¿Estás seguro de que deseas eliminar este instructor? Esta acción no se puede deshacer.
             </p>
             <div className="flex gap-3 mt-6">
@@ -646,7 +646,7 @@ export default function AdminInstructoresPage() {
               </Button>
               <Button
                 onClick={() => deleteConfirmId && handleDelete(deleteConfirmId)}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white"
+                className="flex-1 bg-[#A04A3A] hover:bg-[#873D2F] text-white"
                 isLoading={isDeleting}
               >
                 Eliminar

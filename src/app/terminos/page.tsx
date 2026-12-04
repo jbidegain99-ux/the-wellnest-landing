@@ -1,4 +1,5 @@
 import { AlertTriangle } from 'lucide-react'
+import { PageHeader } from '@/components/sol/PageHeader'
 
 export const metadata = {
   title: 'Términos y Condiciones | Wellnest',
@@ -8,31 +9,21 @@ export const metadata = {
 export default function TerminosPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-beige to-cream">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="font-serif text-5xl md:text-6xl font-semibold text-foreground mb-6">
-            Términos y Condiciones
-          </h1>
-          <p className="text-xl text-gray-600">
-            Última actualización: Enero 2024
-          </p>
-        </div>
-      </section>
+      <PageHeader title="Términos y Condiciones" subtitle="Última actualización: Enero 2024" />
 
       {/* Content */}
-      <section className="py-16 bg-cream">
-        <div className="max-w-3xl mx-auto px-4">
+      <section className="bg-cream pb-[clamp(72px,8.4vw,120px)] pt-[clamp(48px,5.6vw,80px)] text-foreground">
+        <div className="sol-wrap max-w-3xl">
           {/* Important Disclaimer */}
-          <div className="bg-[var(--color-warning)]/10 border border-[var(--color-warning)] rounded-2xl p-6 mb-12">
+          <div className="mb-12 rounded-[28px] border border-sand/50 bg-[#F7EFE2] p-[clamp(20px,3vw,32px)]">
             <div className="flex gap-4">
-              <AlertTriangle className="h-6 w-6 text-[var(--color-warning)] flex-shrink-0 mt-1" />
+              <AlertTriangle className="mt-1 h-6 w-6 flex-shrink-0 text-[#8A6A3C]" strokeWidth={1.75} aria-hidden="true" />
               <div>
-                <h2 className="font-serif text-xl font-semibold text-foreground mb-2">
+                <h2 className="mb-2 text-xl font-semibold text-foreground">
                   Aviso Importante - Exención de Responsabilidad
                 </h2>
-                <p className="text-gray-700">
-                  Wellnest y su personal <strong>NO se hacen responsables</strong> de
+                <p className="text-earthTone">
+                  Wellnest y su personal <strong className="font-semibold text-foreground">NO se hacen responsables</strong> de
                   cualquier daño, lesión o accidente que pueda ocurrir durante la
                   práctica de las actividades ofrecidas en nuestro estudio. Al
                   participar en nuestras clases y actividades, usted asume toda la
@@ -42,7 +33,7 @@ export default function TerminosPage() {
             </div>
           </div>
 
-          <div className="prose prose-lg prose-headings:font-serif prose-headings:text-foreground prose-p:text-gray-600 max-w-none">
+          <div className="text-[16.5px] leading-[1.7] [&>h2:first-child]:mt-0 [&_h2]:mt-12 [&_h2]:border-t [&_h2]:border-line [&_h2]:pt-8 [&>h2:first-child]:border-0 [&>h2:first-child]:pt-0 [&_h2]:text-[clamp(24px,2.2vw,30px)] [&_h2]:font-normal [&_h2]:leading-[1.2] [&_h2]:tracking-[-0.015em] [&_h2]:text-foreground [&_h3]:mt-7 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-foreground [&_li]:text-earthTone [&_p]:mt-3 [&_p]:text-earthTone [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_li]:marker:text-sage-deep">
             <h2>1. Aceptación de los Términos</h2>
             <p>
               Al acceder y utilizar los servicios de Wellnest, usted acepta

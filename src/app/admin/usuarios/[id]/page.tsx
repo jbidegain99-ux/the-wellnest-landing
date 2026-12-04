@@ -117,7 +117,7 @@ export default function UserDetailPage() {
   const eventIcon = (type: string) => {
     switch (type) {
       case 'purchase':
-        return <ShoppingCart className="h-4 w-4 text-primary" />
+        return <ShoppingCart className="h-4 w-4 text-sage-deep" />
       case 'assignment':
         return <Package className="h-4 w-4 text-accent" />
       case 'attendance':
@@ -125,7 +125,7 @@ export default function UserDetailPage() {
       case 'cancellation':
         return <XCircle className="h-4 w-4 text-[var(--color-error)]" />
       default:
-        return <Clock className="h-4 w-4 text-gray-400" />
+        return <Clock className="h-4 w-4 text-earthTone/60" />
     }
   }
 
@@ -147,7 +147,7 @@ export default function UserDetailPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-sage-deep" />
       </div>
     )
   }
@@ -160,8 +160,8 @@ export default function UserDetailPage() {
           Volver a usuarios
         </Button>
         <div className="text-center py-12">
-          <AlertCircle className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-          <p className="text-gray-500">{error || 'Usuario no encontrado'}</p>
+          <AlertCircle className="h-12 w-12 text-earthTone/60 mx-auto mb-4" />
+          <p className="text-earthTone/80">{error || 'Usuario no encontrado'}</p>
         </div>
       </div>
     )
@@ -187,31 +187,31 @@ export default function UserDetailPage() {
             />
             <div className="flex-1 space-y-2">
               <div className="flex items-center gap-3">
-                <h1 className="font-serif text-2xl font-semibold text-foreground">
+                <h1 className="text-[30px] lg:text-[34px] font-light leading-[1.15] tracking-[-0.02em] text-foreground">
                   {user.name || 'Sin nombre'}
                 </h1>
                 {user.role === 'ADMIN' && (
                   <Badge variant="secondary">Admin</Badge>
                 )}
               </div>
-              <p className="text-gray-600">{user.email}</p>
-              {user.phone && <p className="text-gray-500">{user.phone}</p>}
-              <p className="text-sm text-gray-500">
+              <p className="text-earthTone">{user.email}</p>
+              {user.phone && <p className="text-earthTone/80">{user.phone}</p>}
+              <p className="text-sm text-earthTone/80">
                 Miembro desde {formatDate(new Date(user.createdAt))}
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
               <div className="text-center px-4">
-                <p className="text-2xl font-serif font-semibold text-primary">
+                <p className="text-[28px] font-light leading-none tracking-[-0.02em] tabular-nums text-sage-deep">
                   {user.activePackages}
                 </p>
-                <p className="text-xs text-gray-500">Paquetes activos</p>
+                <p className="text-xs text-earthTone/80">Paquetes activos</p>
               </div>
               <div className="text-center px-4">
-                <p className="text-2xl font-serif font-semibold text-foreground">
+                <p className="text-[28px] font-light leading-none tracking-[-0.02em] tabular-nums text-foreground">
                   {user.totalClasses}
                 </p>
-                <p className="text-xs text-gray-500">Reservas</p>
+                <p className="text-xs text-earthTone/80">Reservas</p>
               </div>
             </div>
           </div>
@@ -232,11 +232,11 @@ export default function UserDetailPage() {
               {purchases.map((p) => (
                 <div
                   key={p.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg bg-beige/50 gap-2"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-beige/50 gap-2"
                 >
                   <div>
                     <p className="font-medium text-foreground">{p.packageName}</p>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-earthTone/80">
                       {p.classesRemaining} clases restantes de {p.classCount} — Vence: {formatDate(new Date(p.expiresAt))}
                     </p>
                   </div>
@@ -270,10 +270,10 @@ export default function UserDetailPage() {
         <CardContent>
           {isLoadingHistory ? (
             <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-6 w-6 animate-spin text-primary" />
+              <Loader2 className="h-6 w-6 animate-spin text-sage-deep" />
             </div>
           ) : events.length === 0 ? (
-            <p className="text-gray-500 text-sm py-8 text-center">
+            <p className="text-earthTone/80 text-sm py-8 text-center">
               No hay historial disponible
             </p>
           ) : (
@@ -285,7 +285,7 @@ export default function UserDetailPage() {
                 {events.map((event) => (
                   <div key={event.id} className="relative flex gap-4 pl-1">
                     {/* Icon dot */}
-                    <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-beige shadow-sm">
+                    <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white border border-line shadow-sm">
                       {eventIcon(event.type)}
                     </div>
 
@@ -297,10 +297,10 @@ export default function UserDetailPage() {
                         </p>
                         {eventBadge(event.type)}
                       </div>
-                      <p className="text-sm text-gray-500 mt-0.5">
+                      <p className="text-sm text-earthTone/80 mt-0.5">
                         {event.description}
                       </p>
-                      <p className="text-xs text-gray-400 mt-1">
+                      <p className="text-xs text-earthTone/60 mt-1">
                         {formatDate(new Date(event.timestamp))}
                       </p>
                     </div>

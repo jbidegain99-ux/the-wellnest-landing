@@ -575,7 +575,8 @@ export default function ReservarPage() {
 
   const formatClassDate = (dateTime: string) => {
     const date = new Date(dateTime)
-    return format(date, 'EEEE, d MMMM')
+    const text = format(date, "EEEE, d 'de' MMMM", { locale: es })
+    return text.charAt(0).toUpperCase() + text.slice(1)
   }
 
   const toSelectedPurchase = (b: BookablePurchase): SelectedPurchase => ({

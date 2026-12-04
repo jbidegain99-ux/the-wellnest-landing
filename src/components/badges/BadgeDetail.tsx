@@ -12,6 +12,7 @@ import {
   remainingText,
 } from '@/lib/progress/badges/display'
 import { CATEGORY_LABELS, type BadgeState } from '@/lib/progress/badges/types'
+import { cn } from '@/lib/utils'
 
 interface BadgeDetailProps {
   /** Insignia abierta; `null` = cerrado. */
@@ -43,7 +44,7 @@ function DetailDialog({ badge, onClose }: { badge: BadgeState; onClose: () => vo
     <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-6">
       <div
         aria-hidden="true"
-        className="badge-backdrop-in absolute inset-0 bg-black/45"
+        className="badge-backdrop-in absolute inset-0 bg-[rgba(8,9,7,.64)]"
         onClick={onClose}
       />
       <div
@@ -52,59 +53,72 @@ function DetailDialog({ badge, onClose }: { badge: BadgeState; onClose: () => vo
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="badge-sheet-in relative w-full max-h-[92vh] overflow-y-auto rounded-t-[28px] bg-white shadow-2xl sm:max-w-md sm:rounded-[28px]"
+        className="badge-sheet-in relative w-full max-h-[92vh] overflow-y-auto rounded-t-[30px] bg-cream text-center text-foreground shadow-[0_40px_80px_-28px_rgba(0,0,0,.75)] sm:max-w-[440px] sm:rounded-[32px]"
       >
-        <div className="absolute left-1/2 top-2.5 h-1.5 w-10 -translate-x-1/2 rounded-full bg-beige-dark sm:hidden" aria-hidden="true" />
+        <div className="absolute left-1/2 top-2.5 z-[3] h-[5px] w-[42px] -translate-x-1/2 rounded-full bg-[rgba(150,140,124,.55)] sm:hidden" aria-hidden="true" />
         <button
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full text-gray-600 hover:bg-beige focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600"
+          className={cn(
+            'absolute right-3 top-3 z-[3] flex h-11 w-11 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2',
+            earned
+              ? 'text-linen hover:bg-linen/15 focus-visible:ring-sand'
+              : 'text-foreground hover:bg-[rgba(120,110,96,.16)] focus-visible:ring-sage-deep'
+          )}
         >
           <X className="h-5 w-5" aria-hidden="true" />
           <span className="sr-only">Cerrar</span>
         </button>
 
-        {/* Vitrina: la medalla sobre un halo cálido (ganada) o un fondo neutro (bloqueada) */}
+        {/* Vitrina: la medalla sobre un halo dorado (ganada) o un fondo de arena (por ganar) */}
         <div
-          className="flex justify-center rounded-t-[28px] px-6 pb-6 pt-12"
-          style={{
-            background: earned
-              ? 'radial-gradient(circle at 50% 58%, #FBEFD9 0%, #F5F0E8 46%, #FFFFFF 78%)'
-              : 'linear-gradient(180deg, #F5F0E8 0%, #FFFFFF 100%)',
-          }}
+          className={cn(
+            'relative flex justify-center overflow-hidden px-6 pb-5 pt-[34px]',
+            earned ? 'bg-ink-800' : 'bg-[#EFE8DC]'
+          )}
         >
+          {earned && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-[56%] h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(203,170,120,.46) 0%, rgba(196,167,125,.16) 36%, rgba(196,167,125,0) 66%)',
+              }}
+            />
+          )}
           <BadgeArt
             badge={badge}
-            size={184}
+            size={214}
             progress={earned ? undefined : ratio}
             idSuffix={artId}
-            className="badge-flip-in"
+            className="badge-flip-in max-sm:!h-[190px] max-sm:!w-[190px]"
           />
         </div>
 
-        <div className="px-6 pb-8 pt-1 text-center sm:px-8">
-          <p className="text-sm font-medium text-primary-700">{CATEGORY_LABELS[badge.category]}</p>
-          <h2 id={titleId} className="mt-1 text-2xl font-semibold text-foreground">
+        <div className="px-6 pb-[34px] pt-6 sm:px-[30px] sm:pt-[26px]">
+          <h2 id={titleId} className="text-[28px] font-normal leading-[1.15] tracking-[-0.015em] [text-wrap:balance]">
             {badge.title}
           </h2>
-          <p id={descId} className="mx-auto mt-2 max-w-xs text-gray-600">
+          <p className="mt-1.5 text-[14.5px] font-semibold text-sage-deep">{CATEGORY_LABELS[badge.category]}</p>
+          <p id={descId} className="mx-auto mt-3.5 max-w-[19em] text-[16.5px] leading-normal text-earthTone [text-wrap:pretty]">
             {badge.description}
           </p>
 
           {earned && badge.earnedAt ? (
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary-50 px-4 py-2 text-sm font-medium text-primary-700">
+            <p className="mt-[22px] inline-flex items-center gap-2 rounded-full bg-sage-wash px-[18px] py-[9px] text-[15px] font-semibold text-[#3F4D35]">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               Ganado el {formatBadgeDate(badge.earnedAt)}
             </p>
           ) : (
-            <div className="mx-auto mt-6 max-w-xs text-left">
-              <div className="flex items-baseline justify-between text-sm">
-                <span className="font-medium text-foreground">{badgeProgressText(badge)}</span>
-                <span className="text-gray-600">{remainingText(badge)}</span>
+            <div className="mx-auto mt-6 max-w-[300px] text-left">
+              <div className="mb-2.5 flex items-baseline justify-between gap-3 text-[15px]">
+                <strong className="font-semibold">{badgeProgressText(badge)}</strong>
+                <span className="text-earthTone">{remainingText(badge)}</span>
               </div>
               <div
-                className="mt-2 h-2.5 overflow-hidden rounded-full bg-beige"
+                className="h-2 overflow-hidden rounded-full bg-line"
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={badge.target}
@@ -112,7 +126,7 @@ function DetailDialog({ badge, onClose }: { badge: BadgeState; onClose: () => vo
                 aria-label="Avance"
               >
                 <div
-                  className="h-full rounded-full bg-primary-600"
+                  className="h-full rounded-full bg-sage-deep"
                   style={{ width: `${Math.max(ratio * 100, ratio > 0 ? 4 : 0)}%` }}
                 />
               </div>

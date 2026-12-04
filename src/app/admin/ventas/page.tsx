@@ -206,10 +206,10 @@ export default function AdminVentasPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">
+          <h1 className="text-[34px] sm:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">
             Ventas
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-earthTone mt-1">
             Historial completo de ventas y compras
           </p>
         </div>
@@ -255,7 +255,7 @@ export default function AdminVentasPage() {
             <CardContent className="p-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="text-sm font-medium text-gray-600 mb-1 block">
+                  <label className="text-sm font-medium text-earthTone mb-1 block">
                     Metodo de pago
                   </label>
                   <Select value={paymentMethod} onValueChange={(v) => setPaymentMethod(v === 'all' ? '' : v)}>
@@ -270,25 +270,25 @@ export default function AdminVentasPage() {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-600 mb-1 block">
+                  <label className="text-sm font-medium text-earthTone mb-1 block">
                     Desde
                   </label>
                   <input
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-beige-dark px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="h-11 w-full rounded-xl border border-line-strong bg-white px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-sage/40"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-600 mb-1 block">
+                  <label className="text-sm font-medium text-earthTone mb-1 block">
                     Hasta
                   </label>
                   <input
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-beige-dark px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="h-11 w-full rounded-xl border border-line-strong bg-white px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-sage/40"
                   />
                 </div>
               </div>
@@ -299,7 +299,7 @@ export default function AdminVentasPage() {
 
       {/* Summary */}
       {!isLoading && (
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-earthTone">
           {pagination.total} venta{pagination.total !== 1 ? 's' : ''} encontrada{pagination.total !== 1 ? 's' : ''}
         </p>
       )}
@@ -307,25 +307,25 @@ export default function AdminVentasPage() {
       {/* Sales Table */}
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <Loader2 className="h-8 w-8 animate-spin text-sage-deep" />
         </div>
       ) : (
         <Card>
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-beige">
+                <thead className="border-b border-line">
                   <tr>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                       Usuario
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                       Paquete
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                       Monto
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                       <button
                         onClick={() => setSortOrder(sortOrder === 'desc' ? 'asc' : 'desc')}
                         className="flex items-center gap-1 hover:text-foreground transition-colors"
@@ -334,32 +334,32 @@ export default function AdminVentasPage() {
                         <ArrowUpDown className="h-3.5 w-3.5" />
                       </button>
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                       Estado
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">
+                    <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                       Pago
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-beige">
+                <tbody className="divide-y divide-line">
                   {sales.map((sale) => (
-                    <tr key={sale.id} className="hover:bg-beige/50 transition-colors">
+                    <tr key={sale.id} className="hover:bg-beige transition-colors">
                       <td className="py-3 px-4">
                         <div>
                           <p className="font-medium text-foreground text-sm">
                             {sale.userName || 'Sin nombre'}
                           </p>
-                          <p className="text-xs text-gray-500">{sale.userEmail}</p>
+                          <p className="text-xs text-earthTone/80">{sale.userEmail}</p>
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-sm text-gray-600">
+                      <td className="py-3 px-4 text-sm text-earthTone">
                         {sale.packageName}
                       </td>
                       <td className="py-3 px-4 text-sm font-medium text-foreground">
                         {formatPrice(sale.amount)}
                       </td>
-                      <td className="py-3 px-4 text-sm text-gray-600">
+                      <td className="py-3 px-4 text-sm text-earthTone">
                         {formatDate(new Date(sale.createdAt))}
                       </td>
                       <td className="py-3 px-4">
@@ -380,7 +380,7 @@ export default function AdminVentasPage() {
       )}
 
       {sales.length === 0 && !isLoading && (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-earthTone/80">
           No se encontraron ventas
         </div>
       )}
@@ -388,7 +388,7 @@ export default function AdminVentasPage() {
       {/* Pagination */}
       {pagination.totalPages > 1 && (
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-4">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-earthTone">
             Pagina <strong>{pagination.page + 1}</strong> de{' '}
             <strong>{pagination.totalPages}</strong> ({pagination.total} ventas)
           </p>

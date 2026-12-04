@@ -1,6 +1,8 @@
 import { prisma } from '@/lib/prisma'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
+import { Info } from 'lucide-react'
+import { PageHeader } from '@/components/sol/PageHeader'
 import { PackagesGrid } from './PackagesGrid'
 
 export const metadata = {
@@ -12,16 +14,6 @@ export const metadata = {
 // Force dynamic rendering - always fetch fresh data
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
-
-const packageColors = [
-  'from-[#E8E0D4] to-[#F5F0E8]',
-  'from-[#C4A77D] to-[#E8E0D4]',
-  'from-[#9CAF88] to-[#C4A77D]',
-  'from-[#8B7355] to-[#9CAF88]',
-  'from-[#6B7F5E] to-[#8B7355]',
-  'from-[#9CAF88] to-[#6B7F5E]',
-  'from-[#6A6F4C] to-[#806044]',
-]
 
 async function getPackages() {
   const packages = await prisma.package.findMany({
@@ -74,68 +66,47 @@ export default async function PaquetesPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-beige to-cream">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-medium text-foreground mb-6">
-            Paquetes de Clases Wellnest
-          </h1>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
-            Elige el paquete que mejor se adapte a ti. Recuerda: puedes usar tus
-            clases en <span className="text-primary font-medium">cualquier disciplina</span>.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        title="Paquetes de clases Wellnest"
+        subtitle="Elige el paquete que mejor se adapte a ti. Recuerda: puedes usar tus clases en cualquier disciplina."
+        image="/images/sol/sonido-campanas.jpg"
+        imagePosition="50% 44%"
+      />
 
       {/* Packages Grid - Client Component for interactivity */}
-      <PackagesGrid packages={packages} colors={packageColors} purchasedSinglePackageIds={purchasedSinglePackageIds} />
+      <PackagesGrid packages={packages} purchasedSinglePackageIds={purchasedSinglePackageIds} />
 
-      {/* Info note */}
-      <section className="pb-12 sm:pb-16 bg-cream">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-6 bg-white rounded-2xl border border-beige">
-            <h3 className="text-xl font-medium text-foreground mb-4">
-              ¿Cómo funcionan los paquetes?
-            </h3>
-            <ul className="space-y-3 text-gray-600">
-              <li className="flex items-start gap-3">
-                <svg className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-                <span>
-                  <strong className="font-medium">Flexibilidad total:</strong> Usa tus clases en cualquier
-                  disciplina (Yoga, Mat Pilates, Pole Fitness, Terapia de Sonido).
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <svg className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-                <span>
-                  <strong className="font-medium">Vigencia clara:</strong> Cada paquete tiene una vigencia
-                  específica desde la fecha de compra.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <svg className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-                <span>
-                  <strong className="font-medium">Fácil de usar:</strong> Reserva desde tu perfil y presenta
-                  tu código QR al llegar al estudio.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <svg className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-                <span>
-                  <strong className="font-medium">Nota:</strong> Las consultas de nutrición requieren pago
-                  adicional y no están incluidas en los paquetes de clases.
-                </span>
-              </li>
-            </ul>
+      {/* Cómo funcionan */}
+      <section className="bg-linen py-[clamp(64px,7.6vw,110px)]">
+        <div className="sol-wrap">
+          <h2 className="sol-h2">¿Cómo funcionan los paquetes?</h2>
+          <div className="mt-[clamp(32px,3.6vw,52px)] grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-x-11 gap-y-7">
+            <div>
+              <h3 className="border-t border-line-dark pt-[22px] text-xl font-semibold">Flexibilidad total</h3>
+              <p className="mt-2 text-[16.5px] text-earthTone">
+                Usa tus clases en cualquier disciplina (Yoga, Mat Pilates, Pole Fitness, Terapia de Sonido).
+              </p>
+            </div>
+            <div>
+              <h3 className="border-t border-line-dark pt-[22px] text-xl font-semibold">Vigencia clara</h3>
+              <p className="mt-2 text-[16.5px] text-earthTone">
+                Cada paquete tiene una vigencia específica desde la fecha de compra.
+              </p>
+            </div>
+            <div>
+              <h3 className="border-t border-line-dark pt-[22px] text-xl font-semibold">Fácil de usar</h3>
+              <p className="mt-2 text-[16.5px] text-earthTone">
+                Reserva desde tu perfil y presenta tu código QR al llegar al estudio.
+              </p>
+            </div>
           </div>
+          <p className="mt-9 flex items-start gap-2.5 text-[15.5px] text-foreground">
+            <Info className="mt-1 h-[18px] w-[18px] flex-none" strokeWidth={1.75} aria-hidden="true" />
+            <span>
+              <strong className="font-semibold">Nota:</strong> Las consultas de nutrición requieren pago
+              adicional y no están incluidas en los paquetes de clases.
+            </span>
+          </p>
         </div>
       </section>
     </>

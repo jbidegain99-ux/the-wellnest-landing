@@ -5,7 +5,7 @@
   "start_url": "/perfil",
   "display": "standalone",
   "background_color": "#FFF8EF",
-  "theme_color": "#9CAF88",
+  "theme_color": "#0D0F0D",
   "scope": "/",
   "shortcuts": [
     {
