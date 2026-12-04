@@ -85,9 +85,9 @@ const disciplines: Discipline[] = [
   },
   {
     id: 'aro-telas',
-    image: '/images/sol/telas-aro.jpg',
-    imageAlt: 'Aro aéreo colgando bajo las telas del techo',
-    imagePosition: '52% 100%',
+    image: '/images/sol/aro-persona.jpg',
+    imageAlt: 'Alumna en el aro aéreo bajo las telas del techo del estudio',
+    imagePosition: '48% 64%',
     name: 'Aro y Telas',
     tagline: 'Fluye con confianza',
     description:
