@@ -125,6 +125,9 @@ const disciplines: Discipline[] = [
     id: 'nutricion',
     name: 'Nutrición',
     tagline: 'Cuidamos tu salud',
+    image: '/images/sol/nutricion-mesa.jpg',
+    imageAlt: 'Verduras frescas, hierbas y calabazas sobre una mesa de madera',
+    imagePosition: '50% 60%',
     description:
       'En Wellnest integramos nutrición con nutricionistas especializadas para acompañarte con un enfoque completo: movimiento, hábitos y bienestar en un mismo lugar. Honramos tu estilo de vida, tus necesidades y tu ritmo, para que construyas hábitos reales, sostenibles y con consciencia.',
     benefits: [

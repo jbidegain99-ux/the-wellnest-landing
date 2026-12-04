@@ -10,9 +10,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Salvia con texto oscuro: el blanco sobre #9CAF88 no da contraste suficiente
+        // Arena (el color de "The Soul Hub") con texto oscuro: contraste 7.4:1
         default:
-          'bg-sage text-sage-ink hover:bg-sage-light',
+          'bg-sand text-sage-ink hover:bg-sand-deep',
         secondary:
           'bg-sand text-ink-700 hover:bg-sand-deep',
         outline:

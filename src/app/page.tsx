@@ -88,11 +88,11 @@ export default function HomePage() {
           <div className="flex min-w-0 flex-[1_1_320px] justify-center">
             <div className="relative aspect-square w-[min(460px,100%)] overflow-hidden rounded-[32px] bg-[#8A8480]">
               <Image
-                src="/images/sol/lampara-luna.jpg"
-                alt="La lámpara de luna del estudio"
+                src="/images/sol/telas-estudio.jpg"
+                alt="Clase de telas aéreas en el estudio, con las lunas iluminadas al fondo"
                 fill
                 sizes="(max-width: 767px) 89vw, 460px"
-                className="object-cover"
+                className="object-cover object-[50%_45%]"
               />
             </div>
           </div>

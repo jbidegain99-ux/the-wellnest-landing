@@ -53,10 +53,12 @@ const disciplines: HomeDiscipline[] = [
     slug: 'nutricion',
     title: 'Nutrición',
     shortDescription: 'Cuidamos tu salud',
+    image: '/images/sol/nutricion-mesa.jpg',
+    imagePosition: '58% 40%',
   },
 ]
 
-/** Hoja del lienzo (Nutrición todavía no tiene foto) */
+/** Hoja del lienzo, para una disciplina sin foto. Foto de Nutrición: Pexels 7890188 (licencia Pexels, libre de uso). */
 export function LeafIcon({ className, strokeWidth = 1.5 }: { className?: string; strokeWidth?: number }) {
   return (
     <svg
