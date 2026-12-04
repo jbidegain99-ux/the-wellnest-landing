@@ -86,12 +86,12 @@ export default function HomePage() {
       <section className="bg-linen py-[clamp(72px,8.6vw,124px)]">
         <div className="sol-wrap flex flex-wrap items-center gap-[clamp(36px,6vw,92px)]">
           <div className="flex min-w-0 flex-[1_1_320px] justify-center">
-            <div className="relative aspect-square w-[min(460px,100%)] overflow-hidden rounded-[32px] bg-[#8A8480]">
+            <div className="relative aspect-[2/3] w-[min(420px,100%)] overflow-hidden rounded-[32px] bg-[#8A8480]">
               <Image
-                src="/images/sol/lampara-luna.jpg"
-                alt="La lámpara de luna del estudio"
+                src="/images/sol/luna-mano-retrato.jpg"
+                alt="Alumna con la mano sobre la luna iluminada del estudio"
                 fill
-                sizes="(max-width: 767px) 89vw, 460px"
+                sizes="(max-width: 767px) 89vw, 420px"
                 className="object-cover"
               />
             </div>

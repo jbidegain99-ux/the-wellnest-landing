@@ -441,8 +441,8 @@ input[type='datetime-local']::-webkit-date-and-time-value {
   }
   .sol-btn-sm { height: 46px; padding: 0 24px; font-size: 15px; }
   .sol-btn-md { height: 52px; padding: 0 26px; font-size: 15.5px; }
-  .sol-btn-sage { background: #9CAF88; color: #1B1E14; }
-  .sol-btn-sage:hover { background: #B4C5A3; color: #1B1E14; }
+  .sol-btn-sage { background: #C4A77D; color: #1B1E14; }
+  .sol-btn-sage:hover { background: #D9BC8E; color: #1B1E14; }
   .sol-btn-ghost { border: 1.5px solid rgba(245, 240, 232, .6); color: #F5F0E8; }
   .sol-btn-ghost:hover { background: #F5F0E8; color: #14160F; border-color: #F5F0E8; }
   .sol-btn-line { border: 1.5px solid #453C34; color: #453C34; }

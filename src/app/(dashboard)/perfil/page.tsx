@@ -280,7 +280,7 @@ export default function PerfilPage() {
                 className="w-32 h-32"
               />
               {isEditing && (
-                <button className="absolute bottom-0 right-0 p-2 bg-sage text-sage-ink rounded-full shadow-md hover:bg-sage-light transition-colors">
+                <button className="absolute bottom-0 right-0 p-2 bg-sand text-sage-ink rounded-full shadow-md hover:bg-sand-deep transition-colors">
                   <Camera className="h-5 w-5" />
                 </button>
               )}

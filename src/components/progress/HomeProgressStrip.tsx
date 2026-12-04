@@ -28,7 +28,7 @@ export function HomeProgressStrip() {
             <p className="min-w-0 flex-1 pl-1.5 md:flex-none">Reserva tu primera clase y empieza a sumar logros</p>
             <Link
               href="/reservar"
-              className="shrink-0 rounded-full bg-sage px-4 py-1.5 text-sm font-semibold text-sage-ink transition-colors hover:bg-sage-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+              className="shrink-0 rounded-full bg-sand px-4 py-1.5 text-sm font-semibold text-sage-ink transition-colors hover:bg-sand-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
             >
               Reservar
             </Link>
