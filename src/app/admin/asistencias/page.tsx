@@ -120,11 +120,11 @@ export default function AsistenciasPage() {
       </div>
 
       {/* Date navigation */}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-4">
         <Button variant="ghost" size="sm" onClick={goToPreviousDay}>
           <ChevronLeft className="h-4 w-4" />
         </Button>
-        <div className="text-center min-w-[250px]">
+        <div className="min-w-0 flex-1 text-center sm:flex-none sm:min-w-[250px]">
           <p className="font-medium text-foreground capitalize">{formatDateSV(selectedDate)}</p>
         </div>
         <Button variant="ghost" size="sm" onClick={goToNextDay}>

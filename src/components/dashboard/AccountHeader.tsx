@@ -14,7 +14,7 @@ interface AccountHeaderProps {
  */
 export function AccountHeader({ title, subtitle, children, className }: AccountHeaderProps) {
   return (
-    <header className={cn('relative z-[2] bg-ink text-linen', className)}>
+    <header className={cn('relative z-[2] overflow-hidden bg-ink text-linen', className)}>
       <div className="sol-wrap pb-[clamp(34px,4.4vw,60px)] pt-[clamp(30px,4.4vw,64px)]">
         <h1 className="text-[clamp(40px,4.7vw,70px)] font-light leading-[1.06] tracking-[-0.022em] [text-wrap:balance]">
           {title}

@@ -157,7 +157,7 @@ export default function RegistroPage() {
                     términos y condiciones
                   </Link>{' '}
                   y la{' '}
-                  <Link href="/privacidad" className={authLinkClass}>
+                  <Link href="/terminos" className={authLinkClass}>
                     política de privacidad
                   </Link>
                 </span>
