@@ -6,6 +6,7 @@ import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { Providers } from '@/components/providers/Providers'
 import { QaBanner } from '@/components/QaBanner'
+import { WebAnalytics } from '@/components/analytics/WebAnalytics'
 import { isQa } from '@/lib/appEnv'
 
 // Tipografía única: Quicksand - para todo el sitio
@@ -61,6 +62,7 @@ export default function RootLayout({
           </main>
           <Footer />
         </Providers>
+        <WebAnalytics />
         <Script id="sw-register" strategy="lazyOnload">
           {`if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}) }`}
         </Script>
