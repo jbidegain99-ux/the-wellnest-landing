@@ -97,11 +97,11 @@ export function DisciplinesList() {
         <div className="flex flex-wrap items-stretch gap-[clamp(28px,5vw,76px)]">
           <div className="relative min-h-[420px] min-w-0 flex-[1_1_380px] overflow-hidden rounded-[32px] bg-line">
             <Image
-              src="/images/sol/telas-aro.jpg"
-              alt="Telas claras en el techo del estudio y el aro aéreo colgando"
+              src="/images/sol/aro-persona.jpg"
+              alt="Alumna en el aro aéreo bajo las telas del techo del estudio"
               fill
               sizes="(max-width: 900px) 89vw, 40vw"
-              className="object-cover object-[52%_100%]"
+              className="object-cover object-[48%_45%]"
             />
           </div>
 
