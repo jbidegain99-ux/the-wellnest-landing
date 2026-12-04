@@ -106,7 +106,7 @@ export default function LogrosPage() {
 
   return (
     <>
-      <header className="relative z-[2] bg-ink text-linen">
+      <header className="relative z-[2] overflow-x-clip bg-ink text-linen">
         <div className="sol-wrap grid items-center gap-[30px] pb-[38px] pt-[30px] md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-x-[clamp(32px,5vw,88px)] md:gap-y-9 md:pb-[clamp(40px,4.6vw,68px)] md:pt-[clamp(40px,5vw,76px)]">
           <div>
             <h1 className="text-[clamp(40px,4.7vw,70px)] font-light leading-[1.06] tracking-[-0.022em]">Mis logros</h1>
