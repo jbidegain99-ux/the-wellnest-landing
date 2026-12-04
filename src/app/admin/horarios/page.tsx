@@ -592,7 +592,7 @@ export default function AdminHorariosPage() {
   if (isDataLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-sage-deep" />
       </div>
     )
   }
@@ -602,10 +602,10 @@ export default function AdminHorariosPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">
+          <h1 className="text-[34px] lg:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">
             Horarios
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-earthTone mt-2">
             Administra el calendario de clases
           </p>
         </div>
@@ -623,7 +623,7 @@ export default function AdminHorariosPage() {
             </>
           )}
           {isSelectionMode && (
-            <span className="text-sm text-gray-500 italic">
+            <span className="text-sm text-earthTone/80 italic">
               Selecciona las clases que quieres duplicar o eliminar
             </span>
           )}
@@ -632,14 +632,14 @@ export default function AdminHorariosPage() {
 
       {/* Success/Error Messages */}
       {successMessage && (
-        <div className="p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-2 text-green-700">
+        <div className="p-4 bg-sage-wash border border-sage-light rounded-2xl flex items-center gap-2 text-sage-deep">
           <Check className="h-5 w-5" />
           {successMessage}
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-2 text-red-700">
+        <div className="p-4 bg-[#FBF0ED] border border-[#EBC9C1] rounded-2xl flex items-center gap-2 text-[#93402F]">
           <AlertCircle className="h-5 w-5" />
           {errorMessage}
         </div>
@@ -649,7 +649,7 @@ export default function AdminHorariosPage() {
       <div className="flex items-center justify-center gap-4">
         <button
           onClick={goToPreviousWeek}
-          className="p-2 rounded-full hover:bg-beige transition-colors"
+          className="p-2 rounded-full text-earthTone hover:bg-linen hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -658,7 +658,7 @@ export default function AdminHorariosPage() {
         </span>
         <button
           onClick={goToNextWeek}
-          className="p-2 rounded-full hover:bg-beige transition-colors"
+          className="p-2 rounded-full text-earthTone hover:bg-linen hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -668,11 +668,11 @@ export default function AdminHorariosPage() {
       <div className="hidden md:block">
         <Card className="overflow-hidden">
           {/* Days header */}
-          <div className="grid grid-cols-7 border-b border-beige">
+          <div className="grid grid-cols-7 border-b border-line">
             {weekDates.map((date, index) => (
-              <div key={index} className="p-4 text-center border-r last:border-r-0 border-beige">
-                <p className="text-sm text-gray-500">{weekDays[date.getDay()]}</p>
-                <p className="font-serif text-xl font-semibold text-foreground">
+              <div key={index} className="p-4 text-center border-r last:border-r-0 border-line">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone">{weekDays[date.getDay()]}</p>
+                <p className="text-[22px] font-normal tracking-[-0.01em] text-foreground">
                   {date.getDate()}
                 </p>
               </div>
@@ -686,7 +686,7 @@ export default function AdminHorariosPage() {
               return (
                 <div
                   key={dayIndex}
-                  className="border-r last:border-r-0 border-beige p-2 space-y-2 overflow-y-auto max-h-[650px]"
+                  className="border-r last:border-r-0 border-line p-2 space-y-2 overflow-y-auto max-h-[650px]"
                 >
                   {dayClasses.map((cls) => {
                     const isPast = new Date(cls.dateTime) < new Date()
@@ -743,7 +743,7 @@ export default function AdminHorariosPage() {
                   {!isSelectionMode && (
                     <button
                       onClick={() => handleCreate(date)}
-                      className="w-full p-2 border-2 border-dashed border-beige-dark rounded-lg text-gray-400 hover:border-primary hover:text-primary transition-colors text-xs"
+                      className="w-full p-2 border-2 border-dashed border-line-strong rounded-xl text-earthTone/70 hover:border-primary hover:text-sage-deep transition-colors text-xs"
                     >
                       + Agregar
                     </button>
@@ -783,7 +783,7 @@ export default function AdminHorariosPage() {
           <form onSubmit={handleSave} className="flex flex-col min-h-0 flex-1">
             <div className="space-y-4 px-4 sm:px-6 py-2 overflow-y-auto flex-1 min-h-0">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label className="block text-sm font-medium text-foreground mb-1.5">
                   Disciplina
                 </label>
                 <Select
@@ -813,9 +813,9 @@ export default function AdminHorariosPage() {
                       setHasComplementary(e.target.checked)
                       if (!e.target.checked) setSelectedComplementaryId('')
                     }}
-                    className="rounded border-beige-dark text-primary focus:ring-primary"
+                    className="rounded border-line-strong text-sage-deep focus:ring-primary"
                   />
-                  <span className="text-sm font-medium text-gray-700">¿Tiene disciplina complementaria?</span>
+                  <span className="text-sm font-medium text-foreground">¿Tiene disciplina complementaria?</span>
                 </label>
                 {hasComplementary && (
                   <div className="mt-2">
@@ -841,7 +841,7 @@ export default function AdminHorariosPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label className="block text-sm font-medium text-foreground mb-1.5">
                   Instructor
                 </label>
                 <Select
@@ -864,7 +864,7 @@ export default function AdminHorariosPage() {
 
               {!editingClass && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  <label className="block text-sm font-medium text-foreground mb-1.5">
                     Fechas
                   </label>
                   <ClassDatePicker
@@ -903,30 +903,30 @@ export default function AdminHorariosPage() {
               />
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label className="block text-sm font-medium text-foreground mb-1.5">
                   Tipo de Clase (opcional)
                 </label>
                 <input
                   type="text"
                   name="classType"
                   placeholder="ej: clase de prueba, Pilates - Core, Yoga - Vinyasa"
-                  className="w-full px-3 py-2 border border-beige rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-primary"
+                  className="w-full px-3 py-2 border border-line-strong rounded-xl bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage-deep"
                   defaultValue={editingClass?.classType || ''}
                 />
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-earthTone/80 mt-1">
                   Subtítulo categórico que aparece en las cards de horarios
                 </p>
               </div>
 
               {editingClass && editingClass.reservationsCount && editingClass.reservationsCount > 0 && (
-                <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-700 text-sm">
+                <div className="p-3 bg-sand/10 border border-sand/40 rounded-2xl text-[#7A5A2E] text-sm">
                   <AlertCircle className="h-4 w-4 inline mr-2" />
                   Esta clase tiene {editingClass.reservationsCount} reservación(es) activa(s).
                 </div>
               )}
             </div>
 
-            <ModalFooter className="shrink-0 border-t border-beige px-4 sm:px-6 py-4 gap-2">
+            <ModalFooter className="shrink-0 border-t border-line px-4 sm:px-6 py-4 gap-2">
               {editingClass && (
                 <Button
                   type="button"
@@ -966,7 +966,7 @@ export default function AdminHorariosPage() {
             <ModalTitle>Confirmar eliminación</ModalTitle>
           </ModalHeader>
           <div className="py-4">
-            <p className="text-gray-600">
+            <p className="text-earthTone">
               ¿Estás segura de que deseas eliminar esta clase? Esta acción no se puede deshacer.
             </p>
             <div className="flex gap-3 mt-6">
@@ -980,7 +980,7 @@ export default function AdminHorariosPage() {
               </Button>
               <Button
                 onClick={() => deleteConfirmId && handleDelete(deleteConfirmId)}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white"
+                className="flex-1 bg-[#A04A3A] hover:bg-[#873D2F] text-white"
                 isLoading={isDeleting}
               >
                 Eliminar

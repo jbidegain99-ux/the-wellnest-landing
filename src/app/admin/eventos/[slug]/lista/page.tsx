@@ -20,7 +20,7 @@ export default async function ListaPage({ params }: { params: Promise<{ slug: st
     <div className="space-y-4">
       <style>{`@media print { aside, nav, header, .no-print { display: none !important; } main { padding: 0 !important; margin: 0 !important; } body { background: #fff !important; } }`}</style>
       <div className="no-print flex items-center justify-between">
-        <h1 className="font-serif text-3xl font-semibold">Lista de invitados · {event?.name ?? slug}</h1>
+        <h1 className="text-[34px] sm:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">Lista de invitados · {event?.name ?? slug}</h1>
         <PrintButton />
       </div>
       <p className="text-sm text-gray-600">{tickets.length} entradas pagadas · generada {new Date().toLocaleString('es-SV', { timeZone: 'America/El_Salvador' })}</p>

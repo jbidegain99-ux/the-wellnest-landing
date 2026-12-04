@@ -17,7 +17,7 @@ export default async function EditarEventoPage({ params }: { params: Promise<{ s
   }
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="font-serif text-3xl font-semibold text-foreground">Editar · {e.name}</h1>
+      <h1 className="text-[34px] sm:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">Editar · {e.name}</h1>
       <EventForm initial={initial} eventId={e.id} />
     </div>
   )

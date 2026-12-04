@@ -142,7 +142,7 @@ export default function DuplicateWeekModal({
       <ModalContent className="max-w-3xl flex flex-col overflow-hidden p-0 gap-0">
         <ModalHeader className="shrink-0 px-4 sm:px-6 pt-6 pb-3">
           <ModalTitle>Duplicar clases</ModalTitle>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-earthTone/80">
             Semana de origen: {formatDateShort(sourceMonday)} — {formatDateShort(addDaysToDateStr(sourceMonday, 6))}
           </p>
         </ModalHeader>
@@ -154,27 +154,27 @@ export default function DuplicateWeekModal({
               onClick={() => changeMode('week')}
               className={cn(
                 'p-3 rounded-xl border-2 text-left transition-all',
-                mode === 'week' ? 'border-primary bg-primary/5' : 'border-beige hover:border-beige-dark'
+                mode === 'week' ? 'border-primary bg-sage-wash/60' : 'border-line hover:border-line-dark'
               )}
             >
               <p className="font-medium text-sm">A otra semana</p>
-              <p className="text-xs text-gray-500 mt-0.5">Lun → Lun, Mar → Mar…</p>
+              <p className="text-xs text-earthTone/80 mt-0.5">Lun → Lun, Mar → Mar…</p>
             </button>
             <button
               type="button"
               onClick={() => changeMode('date')}
               className={cn(
                 'p-3 rounded-xl border-2 text-left transition-all',
-                mode === 'date' ? 'border-primary bg-primary/5' : 'border-beige hover:border-beige-dark'
+                mode === 'date' ? 'border-primary bg-sage-wash/60' : 'border-line hover:border-line-dark'
               )}
             >
               <p className="font-medium text-sm">A un solo día</p>
-              <p className="text-xs text-gray-500 mt-0.5">Todas al mismo día</p>
+              <p className="text-xs text-earthTone/80 mt-0.5">Todas al mismo día</p>
             </button>
           </div>
 
           <div className="space-y-2">
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-foreground">
               {mode === 'week' ? 'Semana destino' : 'Fecha destino'}
             </label>
             {mode === 'week' ? (
@@ -206,27 +206,27 @@ export default function DuplicateWeekModal({
                 value={targetDate}
                 min={today}
                 onChange={(e) => changeDate(e.target.value)}
-                className="border border-beige rounded-lg px-3 py-2 text-base sm:text-sm w-full"
+                className="border border-line-strong rounded-xl bg-white px-3 py-2 text-base sm:text-sm w-full"
               />
             )}
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-earthTone/80">
               Solo se duplica hacia una semana. Para otra semana, vuelve a duplicar.
             </p>
           </div>
 
           <div className="space-y-2">
-            <p className="text-sm font-medium text-gray-700">
+            <p className="text-sm font-medium text-foreground">
               Vista previa ({count} {count === 1 ? 'clase' : 'clases'})
             </p>
-            <div className="border border-beige rounded-xl overflow-hidden">
-              <div className="hidden sm:grid grid-cols-[110px_90px_1fr_1fr_70px] gap-2 px-3 py-2 bg-beige/50 text-xs font-medium text-gray-500">
+            <div className="border border-line rounded-xl overflow-hidden">
+              <div className="hidden sm:grid grid-cols-[110px_90px_1fr_1fr_70px] gap-2 px-3 py-2 bg-beige/50 text-xs font-medium text-earthTone/80">
                 <span>Fecha</span>
                 <span>Hora</span>
                 <span>Disciplina</span>
                 <span>Instructor</span>
                 <span>Cupo</span>
               </div>
-              <div className="divide-y divide-beige">
+              <div className="divide-y divide-line">
                 {entries.map((entry, index) => {
                   const conflict = conflicts.get(index)
                   const isPast = entry.targetDate < today
@@ -235,7 +235,7 @@ export default function DuplicateWeekModal({
                       key={entry.sourceClassId}
                       className={cn(
                         'grid grid-cols-2 sm:grid-cols-[110px_90px_1fr_1fr_70px] gap-2 px-3 py-2 items-center text-sm',
-                        (conflict || isPast) && 'border-l-4 border-l-red-400 bg-red-50'
+                        (conflict || isPast) && 'border-l-4 border-l-red-400 bg-[#FBF0ED]'
                       )}
                     >
                       <span className="text-xs font-medium">{formatDateShort(entry.targetDate)}</span>
@@ -243,7 +243,7 @@ export default function DuplicateWeekModal({
                         type="time"
                         value={entry.targetTime}
                         onChange={(e) => updateEntry(index, 'targetTime', e.target.value)}
-                        className="border border-beige rounded px-1 py-0.5 text-base sm:text-xs w-full"
+                        className="border border-line rounded px-1 py-0.5 text-base sm:text-xs w-full"
                         aria-label="Hora"
                       />
                       <span className="text-xs truncate col-span-2 sm:col-span-1">
@@ -253,7 +253,7 @@ export default function DuplicateWeekModal({
                       <select
                         value={entry.instructorId}
                         onChange={(e) => updateEntry(index, 'instructorId', e.target.value)}
-                        className="border border-beige rounded px-1 py-0.5 text-base sm:text-xs w-full"
+                        className="border border-line rounded px-1 py-0.5 text-base sm:text-xs w-full"
                         aria-label="Instructor"
                       >
                         {instructors.map((inst) => (
@@ -267,11 +267,11 @@ export default function DuplicateWeekModal({
                         min={1}
                         value={entry.maxCapacity}
                         onChange={(e) => updateEntry(index, 'maxCapacity', parseInt(e.target.value) || 1)}
-                        className="border border-beige rounded px-1 py-0.5 text-base sm:text-xs w-full"
+                        className="border border-line rounded px-1 py-0.5 text-base sm:text-xs w-full"
                         aria-label="Cupo"
                       />
                       {(conflict || isPast) && (
-                        <p className="col-span-2 sm:col-span-5 text-xs text-red-500 flex items-center gap-1">
+                        <p className="col-span-2 sm:col-span-5 text-xs text-[#93402F] flex items-center gap-1">
                           <AlertCircle className="h-3 w-3 shrink-0" />
                           {isPast ? 'La fecha ya pasó; se omitirá' : conflict}
                         </p>
@@ -284,9 +284,9 @@ export default function DuplicateWeekModal({
           </div>
         </div>
 
-        <ModalFooter className="shrink-0 border-t border-beige px-4 sm:px-6 py-4 gap-2">
+        <ModalFooter className="shrink-0 border-t border-line px-4 sm:px-6 py-4 gap-2">
           {conflicts.size > 0 && (
-            <span className="text-xs text-red-500 sm:mr-auto flex items-center gap-1">
+            <span className="text-xs text-[#93402F] sm:mr-auto flex items-center gap-1">
               <AlertCircle className="h-3.5 w-3.5" />
               {conflicts.size} conflicto(s) en el lote
             </span>

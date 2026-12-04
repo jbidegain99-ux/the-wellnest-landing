@@ -115,8 +115,8 @@ export default function AsistenciasPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="font-serif text-3xl font-semibold text-foreground">Asistencias</h1>
-        <p className="text-gray-600 mt-1">Control de asistencias y check-in con QR</p>
+        <h1 className="text-[34px] lg:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">Asistencias</h1>
+        <p className="text-earthTone mt-2">Control de asistencias y check-in con QR</p>
       </div>
 
       {/* Date navigation */}
@@ -130,7 +130,7 @@ export default function AsistenciasPage() {
         <Button variant="ghost" size="sm" onClick={goToNextDay}>
           <ChevronRight className="h-4 w-4" />
         </Button>
-        <Button variant="ghost" size="sm" onClick={goToToday} className="ml-2 text-primary">
+        <Button variant="ghost" size="sm" onClick={goToToday} className="ml-2 text-sage-deep">
           Hoy
         </Button>
       </div>
@@ -138,48 +138,48 @@ export default function AsistenciasPage() {
       {/* Summary cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
-          <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Calendar className="h-5 w-5 text-primary" />
+          <CardContent className="p-5 flex items-center gap-4">
+            <div className="w-11 h-11 flex-none rounded-full bg-sage-wash flex items-center justify-center">
+              <Calendar className="h-5 w-5 text-sage-deep" />
             </div>
             <div>
-              <p className="text-2xl font-serif font-semibold text-foreground">{classes.length}</p>
-              <p className="text-sm text-gray-500">Clases</p>
+              <p className="text-[28px] font-light leading-none tracking-[-0.02em] tabular-nums text-foreground">{classes.length}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone mt-1.5">Clases</p>
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
-              <Users className="h-5 w-5 text-blue-600" />
+          <CardContent className="p-5 flex items-center gap-4">
+            <div className="w-11 h-11 flex-none rounded-full bg-[#EEF2F5] flex items-center justify-center">
+              <Users className="h-5 w-5 text-[#3F5468]" />
             </div>
             <div>
-              <p className="text-2xl font-serif font-semibold text-foreground">{totalReservations}</p>
-              <p className="text-sm text-gray-500">Reservas</p>
+              <p className="text-[28px] font-light leading-none tracking-[-0.02em] tabular-nums text-foreground">{totalReservations}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone mt-1.5">Reservas</p>
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center">
-              <UserCheck className="h-5 w-5 text-green-600" />
+          <CardContent className="p-5 flex items-center gap-4">
+            <div className="w-11 h-11 flex-none rounded-full bg-sage-wash flex items-center justify-center">
+              <UserCheck className="h-5 w-5 text-sage-deep" />
             </div>
             <div>
-              <p className="text-2xl font-serif font-semibold text-foreground">
-                {totalCheckedIn} <span className="text-sm font-normal text-gray-500">({attendanceRate}%)</span>
+              <p className="text-[28px] font-light leading-none tracking-[-0.02em] tabular-nums text-foreground">
+                {totalCheckedIn} <span className="text-sm font-normal text-earthTone/80">({attendanceRate}%)</span>
               </p>
-              <p className="text-sm text-gray-500">Presentes</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone mt-1.5">Presentes</p>
             </div>
           </CardContent>
         </Card>
         <Card>
-          <CardContent className="p-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center">
-              <Hourglass className="h-5 w-5 text-amber-600" />
+          <CardContent className="p-5 flex items-center gap-4">
+            <div className="w-11 h-11 flex-none rounded-full bg-sand/10 flex items-center justify-center">
+              <Hourglass className="h-5 w-5 text-[#7A5A2E]" />
             </div>
             <div>
-              <p className="text-2xl font-serif font-semibold text-foreground">{totalWaitlist}</p>
-              <p className="text-sm text-gray-500">En lista de espera</p>
+              <p className="text-[28px] font-light leading-none tracking-[-0.02em] tabular-nums text-foreground">{totalWaitlist}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-earthTone mt-1.5">En lista de espera</p>
             </div>
           </CardContent>
         </Card>
@@ -188,16 +188,16 @@ export default function AsistenciasPage() {
       {/* Classes list */}
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <Loader2 className="h-8 w-8 animate-spin text-sage-deep" />
         </div>
       ) : hasLoadError ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <Calendar className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+            <Calendar className="h-12 w-12 mx-auto text-earthTone/60 mb-4" />
             <h3 className="font-medium text-foreground mb-2">
               No pudimos cargar las clases
             </h3>
-            <p className="text-gray-600 mb-6">
+            <p className="text-earthTone mb-6">
               Ocurrió un error al cargar las clases del día. Intenta de nuevo.
             </p>
             <Button variant="outline" onClick={fetchClasses}>
@@ -208,9 +208,9 @@ export default function AsistenciasPage() {
       ) : classes.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <Calendar className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+            <Calendar className="h-12 w-12 mx-auto text-earthTone/60 mb-4" />
             <h3 className="font-medium text-foreground mb-2">Sin clases este día</h3>
-            <p className="text-gray-600">No hay clases programadas para esta fecha.</p>
+            <p className="text-earthTone">No hay clases programadas para esta fecha.</p>
           </CardContent>
         </Card>
       ) : (
@@ -222,19 +222,23 @@ export default function AsistenciasPage() {
               : 0
 
             return (
-              <Link key={cls.id} href={`/admin/asistencias/${cls.id}`}>
-                <Card className="hover:shadow-md transition-shadow cursor-pointer overflow-hidden">
+              <Link
+                key={cls.id}
+                href={`/admin/asistencias/${cls.id}`}
+                className="block rounded-[22px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              >
+                <Card className="hover:border-line-dark hover:bg-linen/40 transition-colors cursor-pointer overflow-hidden">
                   <div className="flex">
                     <div className={`w-2 ${disciplineColors[cls.discipline.slug] || 'bg-primary'}`} />
                     <CardContent className="flex-1 p-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <h3 className="font-serif text-lg font-semibold text-foreground">
+                            <h3 className="text-lg font-semibold text-foreground">
                               {cls.discipline.name}
                             </h3>
                             {cls.classType && (
-                              <span className="text-xs text-gray-500">({formatClassType(cls.classType)})</span>
+                              <span className="text-xs text-earthTone/80">({formatClassType(cls.classType)})</span>
                             )}
                             <Badge
                               variant={status === 'active' ? 'success' : status === 'ended' ? 'secondary' : 'default'}
@@ -247,7 +251,7 @@ export default function AsistenciasPage() {
                               </Badge>
                             )}
                           </div>
-                          <div className="flex items-center gap-4 text-sm text-gray-600">
+                          <div className="flex items-center gap-4 text-sm text-earthTone">
                             <span className="flex items-center gap-1">
                               <Clock className="h-3.5 w-3.5" />
                               {formatTimeSV(cls.dateTime)} ({cls.duration} min)
@@ -261,13 +265,13 @@ export default function AsistenciasPage() {
                             <p className="text-sm font-medium text-foreground">
                               {cls.checkedInCount}/{cls.totalReservations}
                             </p>
-                            <p className="text-xs text-gray-500">presentes</p>
+                            <p className="text-xs text-earthTone/80">presentes</p>
                           </div>
-                          <div className="w-20 h-2 bg-gray-100 rounded-full overflow-hidden">
+                          <div className="w-20 h-2 bg-linen rounded-full overflow-hidden">
                             <div
                               className={cn(
                                 'h-full rounded-full transition-all',
-                                progress === 100 ? 'bg-green-500' : 'bg-primary'
+                                progress === 100 ? 'bg-sage-deep' : 'bg-primary'
                               )}
                               style={{ width: `${progress}%` }}
                             />

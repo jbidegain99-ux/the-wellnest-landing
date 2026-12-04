@@ -2,22 +2,8 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-import {
-  Activity,
-  CalendarCheck,
-  CalendarDays,
-  Clock,
-  Compass,
-  Leaf,
-  Loader2,
-  Sparkles,
-  Sprout,
-  Trophy,
-  Wind,
-} from 'lucide-react'
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/Button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Activity, ArrowRight, Clock, Leaf, Loader2, Sprout, Wind } from 'lucide-react'
+import { AccountBody } from '@/components/dashboard/AccountHeader'
 import { ProgressRing } from '@/components/progress/ProgressRing'
 import { MixRadar } from '@/components/progress/MixRadar'
 import { MonthBars } from '@/components/progress/MonthBars'
@@ -95,70 +81,82 @@ export default function ProgresoPage() {
     fetchBadges()
   }, [fetchProgress, fetchBadges])
 
-  if (state.status === 'loading') {
-    return (
-      <div className="flex items-center justify-center py-20" role="status">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" aria-hidden="true" />
-        <span className="sr-only">Cargando tu progreso…</span>
-      </div>
-    )
-  }
+  const ready = state.status === 'ready' && state.data.totalClasses > 0 ? state.data : null
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-3xl font-semibold text-foreground">Mi Progreso</h1>
-        <p className="text-gray-600 mt-1">Lo que vas construyendo, clase a clase</p>
-      </div>
+    <>
+      <header className="relative z-[2] bg-ink text-linen">
+        <div className="sol-wrap pb-9 pt-[30px] md:pb-[clamp(40px,4.6vw,64px)] md:pt-[clamp(36px,4.6vw,68px)]">
+          <h1 className="text-[clamp(40px,4.7vw,70px)] font-light leading-[1.06] tracking-[-0.022em]">Mi progreso</h1>
+          <p className="mt-4 text-[clamp(17px,1.35vw,19.5px)] leading-[1.55] text-mist">
+            Lo que vas construyendo, clase a clase.
+          </p>
+          {ready && (
+            <div className="mt-[clamp(30px,3.6vw,50px)] grid border-t border-linen/[.14] md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+              <WeekCard week={ready.week} />
+              <StreakCard streak={ready.streak} />
+            </div>
+          )}
+        </div>
+      </header>
 
-      {state.status === 'error' ? (
-        <Card>
-          <CardContent className="py-12 text-center">
-            <p className="text-gray-500 mb-4">
-              No pudimos cargar tu progreso. Revisa tu conexión e intenta de nuevo.
-            </p>
-            <button
-              onClick={fetchProgress}
-              className="text-sm font-medium text-primary-600 underline underline-offset-2 hover:opacity-80"
-            >
-              Reintentar
-            </button>
-          </CardContent>
-        </Card>
-      ) : state.data.totalClasses === 0 ? (
-        <EmptyState />
-      ) : (
-        <ProgressContent
-          data={state.data}
-          badges={badgesState}
-          onRetryBadges={fetchBadges}
-          showCalories={showCalories}
-          onShowCaloriesChange={setShowCalories}
-        />
-      )}
-    </div>
+      <section aria-label="Detalle de tu progreso" className="bg-cream">
+        <AccountBody className="pt-[clamp(40px,5vw,72px)]">
+          {state.status === 'loading' ? (
+            <div className="flex items-center justify-center py-16" role="status">
+              <Loader2 className="h-8 w-8 animate-spin text-sage-deep" aria-hidden="true" />
+              <span className="sr-only">Cargando tu progreso…</span>
+            </div>
+          ) : state.status === 'error' ? (
+            <div className="rounded-[22px] border border-line bg-white px-6 py-12 text-center">
+              <p className="mb-4 text-earthTone">
+                No pudimos cargar tu progreso. Revisa tu conexión e intenta de nuevo.
+              </p>
+              <button
+                onClick={fetchProgress}
+                className="sol-btn sol-btn-sm sol-btn-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep focus-visible:ring-offset-2"
+              >
+                Reintentar
+              </button>
+            </div>
+          ) : state.data.totalClasses === 0 ? (
+            <EmptyState />
+          ) : (
+            <ProgressContent
+              data={state.data}
+              badges={badgesState}
+              onRetryBadges={fetchBadges}
+              showCalories={showCalories}
+              onShowCaloriesChange={setShowCalories}
+            />
+          )}
+        </AccountBody>
+      </section>
+    </>
   )
 }
 
 function EmptyState() {
   return (
-    <Card>
-      <CardContent className="py-12 px-6 text-center">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary-50">
-          <Sprout className="h-7 w-7 text-primary-600" />
-        </div>
-        <p className="font-serif text-xl font-semibold text-foreground">
-          Todavía no tienes clases registradas
-        </p>
-        <p className="text-gray-600 mt-2 max-w-sm mx-auto">
-          Cuando asistas a tu primera clase, aquí verás tu semana, tu racha y en qué invertiste tu
-          práctica.
-        </p>
-        <Button asChild className="mt-6">
-          <Link href="/reservar">Reservar una clase</Link>
-        </Button>
-      </CardContent>
-    </Card>
+    <div className="rounded-[30px] bg-linen px-6 py-12 text-center">
+      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-sage-wash">
+        <Sprout className="h-7 w-7 text-sage-deep" aria-hidden="true" />
+      </div>
+      <p className="text-[clamp(24px,2.2vw,30px)] font-normal leading-[1.15] tracking-[-0.015em]">
+        Todavía no tienes clases registradas
+      </p>
+      <p className="mx-auto mt-2 max-w-sm text-earthTone">
+        Cuando asistas a tu primera clase, aquí verás tu semana, tu racha y en qué invertiste tu
+        práctica.
+      </p>
+      <Link
+        href="/reservar"
+        className="sol-btn sol-btn-md sol-btn-sage mt-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep focus-visible:ring-offset-2"
+      >
+        Reservar una clase
+        <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+      </Link>
+    </div>
   )
 }
 
@@ -173,57 +171,74 @@ interface ProgressContentProps {
 function ProgressContent({ data, badges, onRetryBadges, showCalories, onShowCaloriesChange }: ProgressContentProps) {
   return (
     <>
-      {/* 1. Tu última clase */}
+      {/* 1. Tu última clase (semana y racha van en el encabezado) */}
       {data.lastClass && <LastClassCard lastClass={data.lastClass} showCalories={showCalories} />}
 
-      {/* 2–3. Semana y racha */}
-      <div className="grid gap-6 md:grid-cols-2">
-        <WeekCard week={data.week} />
-        <StreakCard streak={data.streak} />
-      </div>
-
-      {/* 4–5. Mezcla y flexibilidad/calma */}
-      <div className="grid gap-6 md:grid-cols-2">
+      {/* 2. Mezcla y flexibilidad/calma */}
+      <div className={cn('grid gap-x-[clamp(32px,5vw,88px)] gap-y-11 md:grid-cols-2', data.lastClass && 'mt-[clamp(40px,5vw,72px)]')}>
         <MixCard mix={data.mix30d} />
         <FlexCalmCard month={data.month} />
       </div>
 
-      {/* 6. Logros */}
+      {/* 3. Logros */}
       <LogrosCard state={badges} onRetry={onRetryBadges} />
 
-      {/* 7. Mes a mes */}
-      <Card>
-        <CardHeader>
-          <SectionTitle icon={CalendarDays}>Mes a mes</SectionTitle>
-          <CardDescription>Clases y minutos de los últimos 6 meses</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <MonthBars months={data.months} />
-        </CardContent>
-      </Card>
+      {/* 4. Mes a mes */}
+      <Section id="p-meses" title="Mes a mes" description="Clases y minutos de los últimos 6 meses." className="mt-[clamp(40px,5vw,72px)]">
+        <MonthBars months={data.months} />
+      </Section>
 
-      {/* 8. Preferencias: calorías y resumen por correo */}
-      <CaloriesToggle checked={showCalories} onChange={onShowCaloriesChange} />
-      <ProgressEmailToggle />
-
-      {/* 9. Pie */}
-      <p className="text-xs text-gray-500 text-center px-4 pb-4">{FOOTER_TEXT}</p>
+      {/* 5. Preferencias: calorías y resumen por correo */}
+      <Section id="p-prefs" title="Preferencias">
+        <div>
+          <CaloriesToggle checked={showCalories} onChange={onShowCaloriesChange} />
+          <ProgressEmailToggle />
+          {/* 6. Pie */}
+          <p className="mt-[22px] text-sm leading-normal text-[#6F6052]">{FOOTER_TEXT}</p>
+        </div>
+      </Section>
     </>
   )
 }
 
-function SectionTitle({
-  icon: Icon,
+/** Sección con el título a la izquierda (270 px) y el contenido a la derecha. */
+function Section({
+  id,
+  title,
+  description,
+  className,
   children,
 }: {
-  icon: React.ComponentType<{ className?: string }>
+  id: string
+  title: string
+  description?: string
+  className?: string
   children: React.ReactNode
 }) {
   return (
-    <CardTitle className="text-xl flex items-center gap-2">
-      <Icon className="h-5 w-5 text-primary-600" />
+    <section
+      aria-labelledby={id}
+      className={cn(
+        'grid gap-x-[clamp(28px,4.4vw,72px)] gap-y-5 border-t border-line py-[clamp(26px,3.2vw,42px)] md:grid-cols-[minmax(0,270px)_minmax(0,1fr)]',
+        className
+      )}
+    >
+      <div>
+        <h2 id={id} className="text-[clamp(24px,2.2vw,30px)] font-normal leading-[1.15] tracking-[-0.015em]">
+          {title}
+        </h2>
+        {description && <p className="mt-1.5 text-[15px] leading-normal text-earthTone">{description}</p>}
+      </div>
+      <div className="min-w-0">{children}</div>
+    </section>
+  )
+}
+
+function H2({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <h2 id={id} className="text-[clamp(24px,2.2vw,30px)] font-normal leading-[1.15] tracking-[-0.015em]">
       {children}
-    </CardTitle>
+    </h2>
   )
 }
 
@@ -232,42 +247,42 @@ function LastClassCard({ lastClass, showCalories }: { lastClass: ClassSummary; s
   const kcal = lastClass.kcal
 
   return (
-    <Card className="bg-gradient-to-br from-white to-primary-50">
-      <CardHeader className="pb-4">
-        <p className="text-xs font-medium uppercase tracking-wider text-primary-600">Tu última clase</p>
-        <CardTitle className="text-2xl">
-          {lastClass.disciplineName}
-          {type && <span className="font-normal text-gray-600"> · {type}</span>}
-        </CardTitle>
-        <CardDescription>
+    <section
+      aria-labelledby="p-ultima"
+      className="grid items-center gap-x-[clamp(28px,4.4vw,72px)] gap-y-4 rounded-[26px] bg-linen px-[clamp(22px,3.4vw,46px)] py-[clamp(24px,3vw,40px)] md:grid-cols-[minmax(0,270px)_minmax(0,1fr)] md:rounded-[30px]"
+    >
+      <div>
+        <H2 id="p-ultima">Tu última clase</H2>
+        <p className="mt-2 text-[15px] leading-normal text-earthTone">
           {formatDate(lastClass.date)} · {formatTime(lastClass.date)}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-foreground">
-          <span className="flex items-center gap-1.5">
-            <Clock className="h-4 w-4 text-primary-600" />
+        </p>
+      </div>
+      <div>
+        <p className="text-[clamp(28px,2.9vw,42px)] font-light leading-[1.1] tracking-[-0.02em]">
+          {lastClass.disciplineName}
+          {type && <span className="text-earthTone"> · {type}</span>}
+        </p>
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Duración, intensidad y foco trabajado">
+          <li className={CHIP}>
+            <Clock className="h-4 w-4 text-sage-deep" aria-hidden="true" />
             {lastClass.minutes} min
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Leaf className="h-4 w-4 text-primary-600" />
+          </li>
+          <li className={CHIP}>
+            <Leaf className="h-4 w-4 text-sage-deep" aria-hidden="true" />
             Intensidad: {lastClass.intensity}
-          </span>
-        </div>
-
-        <ul className="flex flex-wrap gap-2" aria-label="Foco trabajado">
+          </li>
           {lastClass.focus.map((f) => (
-            <li key={f}>
-              <Badge className="bg-white border border-beige-dark text-foreground">{f}</Badge>
+            <li key={f} className={CHIP}>
+              {f}
             </li>
           ))}
         </ul>
 
         {showCalories && (
-          <p className="flex items-center gap-1.5 text-sm text-gray-600">
+          <p className="mt-4 flex items-center gap-1.5 text-[15px] text-earthTone">
             {kcal ? (
               <>
-                <Activity className="h-4 w-4 text-accent" />
+                <Activity className="h-4 w-4 text-sage-deep" aria-hidden="true" />
                 <span>
                   <span className="font-semibold text-foreground">
                     ≈ {kcal.min}–{kcal.max} kcal
@@ -277,42 +292,43 @@ function LastClassCard({ lastClass, showCalories }: { lastClass: ClassSummary; s
               </>
             ) : (
               <>
-                <Wind className="h-4 w-4 text-accent" />
+                <Wind className="h-4 w-4 text-sage-deep" aria-hidden="true" />
                 {SOUND_THERAPY_TEXT}
               </>
             )}
           </p>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   )
 }
+
+const CHIP =
+  'inline-flex min-h-[36px] items-center gap-[7px] rounded-full border border-[#E2D8C8] bg-cream px-3.5 text-[14.5px] font-medium'
 
 function WeekCard({ week }: { week: ProgressSummary['week'] }) {
   const reached = week.activeMinutes >= week.targetMinutes
   return (
-    <Card>
-      <CardHeader>
-        <SectionTitle icon={Sparkles}>Tu semana</SectionTitle>
-        <CardDescription>Minutos activos de lunes a domingo</CardDescription>
-      </CardHeader>
-      <CardContent className="flex items-center gap-5">
-        <ProgressRing value={week.activeMinutes} target={week.targetMinutes} />
-        <div className="space-y-2 text-sm">
-          <p className="text-foreground">
-            <span className="font-semibold">{plural(week.classes, 'clase', 'clases')}</span> esta semana
-          </p>
-          {week.calmMinutes > 0 && (
-            <p className="text-gray-600">+ {week.calmMinutes} min de calma</p>
-          )}
-          <p className="text-gray-600">
-            {reached
-              ? '¡Llegaste a la referencia de la semana!'
-              : `La OMS recomienda ${WEEKLY_TARGET_MINUTES} min de actividad a la semana.`}
-          </p>
-        </div>
-      </CardContent>
-    </Card>
+    <section
+      aria-labelledby="p-semana"
+      className="flex items-center gap-[clamp(20px,2.6vw,38px)] pt-[clamp(28px,3.2vw,42px)] md:pr-[clamp(20px,3vw,48px)]"
+    >
+      <ProgressRing value={week.activeMinutes} target={week.targetMinutes} size={148} tone="dark" />
+      <div>
+        <h2 id="p-semana" className="text-[22px] font-medium leading-[1.2] tracking-[-0.01em]">
+          Tu semana
+        </h2>
+        <p className="mt-1.5 max-w-[23em] text-base leading-normal text-mist">
+          {plural(week.classes, 'clase', 'clases')} esta semana. Minutos activos de lunes a domingo.
+        </p>
+        {week.calmMinutes > 0 && <p className="mt-1.5 text-base text-mist">+ {week.calmMinutes} min de calma</p>}
+        <p className="mt-1.5 max-w-[23em] text-[14.5px] leading-normal text-mist-muted">
+          {reached
+            ? '¡Llegaste a la referencia de la semana!'
+            : `La OMS recomienda ${WEEKLY_TARGET_MINUTES} min de actividad a la semana.`}
+        </p>
+      </div>
+    </section>
   )
 }
 
@@ -328,56 +344,51 @@ function StreakCard({ streak }: { streak: ProgressSummary['streak'] }) {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <SectionTitle icon={CalendarCheck}>Racha semanal</SectionTitle>
-        <CardDescription>Semanas seguidas con al menos una clase</CardDescription>
-      </CardHeader>
-      <CardContent>
-        {/* Sin racha no mostramos un 0 gigante: solo la invitación. */}
-        {streak.weeks > 0 ? (
-          <>
-            <p className="font-serif text-5xl font-semibold text-foreground">{streak.weeks}</p>
-            <p className="text-sm text-gray-600 mt-1">
-              {streak.weeks === 1 ? 'semana seguida' : 'semanas seguidas'}
-            </p>
-            <p className="text-sm text-foreground mt-4">{message}</p>
-          </>
-        ) : (
-          <p className="text-foreground">{message}</p>
-        )}
-      </CardContent>
-    </Card>
+    <section
+      aria-labelledby="p-racha"
+      className="mt-7 flex items-center gap-[clamp(20px,2.6vw,38px)] border-t border-linen/[.14] pt-[clamp(28px,3.2vw,42px)] md:mt-0 md:border-l md:border-t-0 md:pl-[clamp(28px,4vw,60px)]"
+    >
+      {/* Sin racha no mostramos un 0 gigante: solo la invitación. */}
+      {streak.weeks > 0 && (
+        <p className="min-w-[132px] flex-none text-center text-[clamp(76px,7.2vw,96px)] font-light leading-[.9] tracking-[-0.04em] text-[#E3C594] md:min-w-0">
+          {streak.weeks}
+          <span className="sr-only"> {streak.weeks === 1 ? 'semana seguida' : 'semanas seguidas'}</span>
+        </p>
+      )}
+      <div>
+        <h2 id="p-racha" className="text-[22px] font-medium leading-[1.2] tracking-[-0.01em]">
+          Racha semanal
+        </h2>
+        <p className="mt-1.5 max-w-[23em] text-base leading-normal text-mist">Semanas seguidas con al menos una clase.</p>
+        <p className="mt-1.5 max-w-[23em] text-[14.5px] leading-normal text-mist-muted">{message}</p>
+      </div>
+    </section>
   )
 }
 
 function MixCard({ mix }: { mix: ProgressSummary['mix30d'] }) {
   const top = mix ? topAxes(mix, 2).map((a) => AXIS_LABELS[a]) : []
   return (
-    <Card>
-      <CardHeader>
-        <SectionTitle icon={Compass}>
-          Tu mezcla <span className="text-sm font-normal text-gray-600">(últimos 30 días)</span>
-        </SectionTitle>
-        <CardDescription>En qué invertiste tu práctica</CardDescription>
-      </CardHeader>
-      <CardContent>
-        {mix ? (
-          <>
+    <section aria-labelledby="p-mezcla">
+      <H2 id="p-mezcla">Tu mezcla</H2>
+      <p className="mt-2 text-[15px] leading-normal text-earthTone">Últimos 30 días. En qué invertiste tu práctica.</p>
+      {mix ? (
+        <>
+          <div className="mt-[18px]">
             <MixRadar mix={mix} />
-            {top.length > 0 && (
-              <p className="text-sm text-foreground text-center mt-2">
-                Lo que más trabajaste: <span className="font-semibold">{top.join(' y ')}</span>
-              </p>
-            )}
-          </>
-        ) : (
-          <p className="text-sm text-gray-600 py-6 text-center">
-            No tienes clases en los últimos 30 días. Tu próxima clase vuelve a dibujar tu mezcla.
-          </p>
-        )}
-      </CardContent>
-    </Card>
+          </div>
+          {top.length > 0 && (
+            <p className="mt-2 text-center text-[15.5px]">
+              Lo que más trabajaste: <strong className="font-semibold">{top.join(' y ')}</strong>
+            </p>
+          )}
+        </>
+      ) : (
+        <p className="py-6 text-[15px] text-earthTone">
+          No tienes clases en los últimos 30 días. Tu próxima clase vuelve a dibujar tu mezcla.
+        </p>
+      )}
+    </section>
   )
 }
 
@@ -403,56 +414,78 @@ function FlexCalmCard({ month }: { month: ProgressSummary['month'] }) {
   ]
 
   return (
-    <Card>
-      <CardHeader>
-        <SectionTitle icon={Leaf}>Flexibilidad y calma</SectionTitle>
-        <CardDescription>Este mes ({monthFullName(current.label)})</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <section aria-labelledby="p-flex">
+      <H2 id="p-flex">Flexibilidad y calma</H2>
+      <p className="mt-2 text-[15px] leading-normal text-earthTone">Este mes ({monthFullName(current.label)})</p>
+      <dl className="mt-[22px] flex flex-col">
         {rows.map(({ key, label, icon: Icon, value, delta, note }) => (
-          <div key={key} className="flex items-start gap-3 rounded-xl bg-beige p-4">
-            <Icon className="h-5 w-5 text-primary-600 mt-1 shrink-0" />
-            <div>
-              <p className="text-sm text-gray-600">{label}</p>
-              <p className="text-2xl font-semibold text-foreground">
-                {value} <span className="text-base font-normal text-gray-600">min</span>
-              </p>
-              {delta && <p className="text-sm text-primary-700 mt-0.5">{delta}</p>}
-              {note && <p className="text-xs text-gray-600 mt-1">{note}</p>}
-            </div>
+          <div
+            key={key}
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5 gap-y-1 border-t border-line py-[18px]"
+          >
+            <dt className="flex items-center gap-2.5 text-[17px] font-semibold">
+              <Icon className="h-5 w-5 text-sage-deep" aria-hidden="true" />
+              {label}
+            </dt>
+            <dd className="text-[38px] font-light leading-none tracking-[-0.02em]">
+              {value} <span className="text-[15px] font-medium tracking-normal text-earthTone">min</span>
+            </dd>
+            {delta && <dd className="col-span-full text-[14.5px] font-medium text-sage-deep">{delta}</dd>}
+            {note && <dd className="col-span-full mt-0.5 max-w-[32em] text-[14.5px] leading-normal text-earthTone">{note}</dd>}
           </div>
         ))}
-        <p className="text-xs text-gray-500">
-          Es la práctica que acumulaste en tus clases según su tipo, no una medición de tu cuerpo.
-        </p>
-      </CardContent>
-    </Card>
+      </dl>
+      <p className="mt-3.5 text-sm leading-normal text-[#6F6052]">
+        Es la práctica que acumulaste en tus clases según su tipo, no una medición de tu cuerpo.
+      </p>
+    </section>
   )
 }
 
 function LogrosCard({ state, onRetry }: { state: BadgesLoad; onRetry: () => void }) {
   return (
-    <Card>
-      <CardHeader>
-        <SectionTitle icon={Trophy}>Logros</SectionTitle>
-        <CardDescription>
-          {state.status === 'ready'
-            ? plural(state.data.earnedCount, 'logro ganado', 'logros ganados')
-            : 'Insignias que ganas clase a clase'}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-6">
+    <section
+      aria-labelledby="p-logros"
+      className="relative mt-[clamp(40px,5vw,72px)] overflow-hidden rounded-[28px] bg-ink-800 p-[clamp(26px,3.4vw,48px)] text-linen md:rounded-[32px]"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-[150px] -left-[60px] h-[520px] w-[520px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(203,170,120,.26) 0%, rgba(196,167,125,.08) 40%, rgba(196,167,125,0) 66%)',
+        }}
+      />
+      <div className="relative flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        <div>
+          <H2 id="p-logros">Logros</H2>
+          <p className="mt-1.5 text-[15.5px] text-mist-dark">
+            {state.status === 'ready'
+              ? plural(state.data.earnedCount, 'logro ganado', 'logros ganados')
+              : 'Insignias que ganas clase a clase'}
+          </p>
+        </div>
+        <Link
+          href="/perfil/logros"
+          className="sol-btn sol-btn-md sol-btn-ghost max-sm:w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2 focus-visible:ring-offset-ink-800"
+        >
+          Ver todos mis logros
+          <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+        </Link>
+      </div>
+
+      <div className="relative mt-7 border-t border-linen/[.14] pt-7">
         {state.status === 'loading' ? (
           <div className="flex justify-center py-6" role="status">
-            <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
+            <Loader2 className="h-6 w-6 animate-spin text-sand" aria-hidden="true" />
             <span className="sr-only">Cargando tus logros…</span>
           </div>
         ) : state.status === 'error' ? (
-          <p className="text-sm text-gray-600">
+          <p className="text-[15px] text-mist">
             No pudimos cargar tus logros.{' '}
             <button
               onClick={onRetry}
-              className="font-medium text-primary-600 underline underline-offset-2 hover:opacity-80"
+              className="font-semibold text-linen underline decoration-linen/45 underline-offset-[5px] hover:decoration-linen focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand"
             >
               Reintentar
             </button>
@@ -460,12 +493,8 @@ function LogrosCard({ state, onRetry }: { state: BadgesLoad; onRetry: () => void
         ) : (
           <LogrosCardBody data={state.data} />
         )}
-
-        <Button asChild variant="outline" className="w-full sm:w-auto">
-          <Link href="/perfil/logros">Ver todos mis logros</Link>
-        </Button>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   )
 }
 
@@ -478,38 +507,41 @@ function LogrosCardBody({ data }: { data: BadgesResponse }) {
   const ratio = progressRatio(challenge)
 
   return (
-    <>
-      <div className="flex items-center gap-4 rounded-2xl bg-beige p-4">
-        <BadgeArt
-          badge={challenge}
-          size={72}
-          progress={challengeEarned ? undefined : ratio}
-          idSuffix={challengeId}
-        />
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold text-foreground">{challenge.title}</p>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-beige-dark" aria-hidden="true">
-            <div className="h-full rounded-full bg-primary-600" style={{ width: `${ratio * 100}%` }} />
+    <div className="grid gap-x-[clamp(24px,3.4vw,56px)] gap-y-[30px] md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div>
+        <h3 className="mb-4 text-[15px] font-semibold text-mist-dark">Reto del mes</h3>
+        <div className="flex items-center gap-3.5">
+          <BadgeArt
+            badge={challenge}
+            size={126}
+            tone="dark"
+            progress={challengeEarned ? undefined : ratio}
+            idSuffix={challengeId}
+          />
+          <div className="min-w-0 flex-1">
+            <strong className="block text-xl font-medium leading-[1.2]">{challenge.title}</strong>
+            <div className="mt-3.5 h-2 overflow-hidden rounded-full bg-linen/[.16]" aria-hidden="true">
+              <div
+                className="h-full rounded-full"
+                style={{ width: `${ratio * 100}%`, background: 'linear-gradient(90deg, #C4A77D 0%, #F0DDBB 100%)' }}
+              />
+            </div>
+            <p className="mt-2.5 text-[14.5px] leading-[1.45] text-mist">{challengeStatusText(challenge)}</p>
           </div>
-          <p className="mt-2 text-sm text-gray-600">{challengeStatusText(challenge)}</p>
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        {recent.length > 0 && (
-          <MiniBadgeList title="Últimos ganados" badges={recent} />
-        )}
-        {upcoming.length > 0 && <MiniBadgeList title="Los más cercanos" badges={upcoming} />}
-      </div>
-    </>
+      {recent.length > 0 && <MiniBadgeList title="Últimos ganados" badges={recent} />}
+      {upcoming.length > 0 && <MiniBadgeList title="Los más cercanos" badges={upcoming} />}
+    </div>
   )
 }
 
 function MiniBadgeList({ title, badges }: { title: string; badges: BadgeState[] }) {
   return (
     <div>
-      <p className="text-sm font-medium text-foreground">{title}</p>
-      <ul className="mt-2 space-y-2">
+      <h3 className="mb-4 text-[15px] font-semibold text-mist-dark">{title}</h3>
+      <ul className="flex flex-col gap-3.5">
         {badges.map((b) => (
           <MiniBadgeRow key={b.id} badge={b} />
         ))}
@@ -522,13 +554,19 @@ function MiniBadgeRow({ badge }: { badge: BadgeState }) {
   const idSuffix = React.useId()
   const earned = badge.earnedAt !== null
   return (
-    <li className="flex items-center gap-3">
-      <BadgeArt badge={badge} size={48} progress={earned ? undefined : progressRatio(badge)} idSuffix={idSuffix} />
+    <li className="flex items-center gap-2.5">
+      <BadgeArt
+        badge={badge}
+        size={64}
+        tone="dark"
+        progress={earned ? undefined : progressRatio(badge)}
+        idSuffix={idSuffix}
+      />
       <div className="min-w-0">
-        <p className="truncate text-sm font-medium text-foreground">{badge.title}</p>
-        <p className="text-xs text-gray-600">
+        <strong className="block text-[15.5px] font-semibold leading-[1.3]">{badge.title}</strong>
+        <span className="mt-px block text-[13.5px] text-[#D3B88E]">
           {earned && badge.earnedAt ? `Ganado el ${formatBadgeDate(badge.earnedAt)}` : badgeProgressText(badge)}
-        </p>
+        </span>
       </div>
     </li>
   )
@@ -623,43 +661,41 @@ function PreferenceToggle({ id, label, description, checked, onChange, disabled 
   const labelId = `${id}-label`
   const descId = `${id}-desc`
   return (
-    <Card>
-      <CardContent className="p-6 flex items-center justify-between gap-4">
-        <div>
-          <p id={labelId} className="font-medium text-foreground">
-            {label}
-          </p>
-          <p id={descId} className="text-sm text-gray-600 mt-0.5" aria-live="polite">
-            {description}
-          </p>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={checked}
-          aria-labelledby={labelId}
-          aria-describedby={descId}
-          aria-busy={busy || undefined}
-          disabled={disabled}
-          onClick={() => onChange(!checked)}
+    <div className="flex items-center justify-between gap-5 border-t border-line py-5 first:border-t-0 first:pt-1">
+      <div>
+        <p id={labelId} className="text-[17px] font-semibold leading-[1.35]">
+          {label}
+        </p>
+        <p id={descId} className="mt-1 max-w-[34em] text-[14.5px] leading-normal text-earthTone" aria-live="polite">
+          {description}
+        </p>
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        aria-labelledby={labelId}
+        aria-describedby={descId}
+        aria-busy={busy || undefined}
+        disabled={disabled}
+        onClick={() => onChange(!checked)}
+        className={cn(
+          'relative inline-flex h-8 w-[54px] shrink-0 items-center rounded-full transition-colors duration-200 motion-reduce:transition-none',
+          // Área táctil de 48×48 px sin cambiar el aspecto del interruptor.
+          "after:absolute after:left-1/2 after:top-1/2 after:h-12 after:w-14 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']",
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep focus-visible:ring-offset-2 focus-visible:ring-offset-cream',
+          'disabled:cursor-not-allowed disabled:opacity-60',
+          checked ? 'bg-sage-deep' : 'bg-[#958977]'
+        )}
+      >
+        <span
+          aria-hidden="true"
           className={cn(
-            'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors motion-reduce:transition-none',
-            // Área táctil de 48×48 px sin cambiar el aspecto del interruptor.
-            "after:absolute after:left-1/2 after:top-1/2 after:h-12 after:w-12 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']",
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
-            'disabled:cursor-not-allowed disabled:opacity-60',
-            checked ? 'bg-primary-600' : 'bg-gray-300'
+            'inline-block h-6 w-6 rounded-full bg-cream shadow-[0_1px_3px_rgba(40,30,20,.3)] transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none',
+            checked ? 'translate-x-[26px]' : 'translate-x-1'
           )}
-        >
-          <span
-            aria-hidden="true"
-            className={cn(
-              'inline-block h-5 w-5 rounded-full bg-white shadow transition-transform motion-reduce:transition-none',
-              checked ? 'translate-x-6' : 'translate-x-1'
-            )}
-          />
-        </button>
-      </CardContent>
-    </Card>
+        />
+      </button>
+    </div>
   )
 }

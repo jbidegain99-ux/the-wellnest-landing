@@ -148,9 +148,9 @@ export default function AdminEventoPedidosPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <Link href="/admin/eventos" className="mb-2 inline-flex items-center gap-1 text-sm text-gray-600 hover:text-foreground"><ArrowLeft className="h-4 w-4" />Eventos</Link>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">{eventInfo?.name ?? '…'}</h1>
-          <p className="mt-1 text-gray-600">{vista === 'comida' ? 'Pedidos de comida' : 'Pedidos por transferencia'}{eventInfo ? ` · ${dt(eventInfo.startsAt)} · ${eventInfo.venue}` : ''}</p>
+          <Link href="/admin/eventos" className="mb-2 inline-flex items-center gap-1 text-sm text-earthTone hover:text-foreground"><ArrowLeft className="h-4 w-4" />Eventos</Link>
+          <h1 className="text-[34px] sm:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">{eventInfo?.name ?? '…'}</h1>
+          <p className="mt-1 text-earthTone">{vista === 'comida' ? 'Pedidos de comida' : 'Pedidos por transferencia'}{eventInfo ? ` · ${dt(eventInfo.startsAt)} · ${eventInfo.venue}` : ''}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm"><Link href={`/admin/eventos/checkin?evento=${slug}`}><ScanLine className="mr-2 h-4 w-4" />Check-in</Link></Button>
@@ -160,10 +160,10 @@ export default function AdminEventoPedidosPage() {
       </div>
 
       {hasFood && (
-        <div className="flex gap-1 self-start rounded-full bg-beige p-1" role="tablist" aria-label="Sección del evento">
+        <div className="flex gap-1 self-start rounded-full border border-line bg-white p-1" role="tablist" aria-label="Sección del evento">
           {([['entradas', 'Entradas'], ['comida', 'Comida']] as const).map(([id, label]) => (
             <button key={id} role="tab" aria-selected={vista === id} onClick={() => cambiarVista(id)}
-              className={`rounded-full px-5 py-2 text-sm font-medium ${vista === id ? 'bg-white shadow-sm' : 'text-gray-600'}`}>
+              className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep ${vista === id ? 'bg-sage text-sage-ink' : 'text-earthTone hover:bg-beige'}`}>
               {label}
             </button>
           ))}
@@ -181,51 +181,51 @@ export default function AdminEventoPedidosPage() {
             ['Adentro', String(counts.checkedIn)],
             ['Cupo', counts.capacity === null ? 'Sin tope' : `${counts.paidTickets + counts.pendingTickets} / ${counts.capacity}`],
           ].map(([label, value]) => (
-            <Card key={label}><CardContent className="p-4"><p className="text-sm text-gray-600">{label}</p><p className="text-2xl font-semibold">{value}</p></CardContent></Card>
+            <Card key={label}><CardContent className="p-5"><p className="text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">{label}</p><p className="mt-2 text-[30px] font-light leading-none tracking-[-0.02em] text-foreground tabular-nums">{value}</p></CardContent></Card>
           ))}
         </div>
       )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="flex gap-1 rounded-full bg-beige p-1" role="tablist">
+        <div className="flex gap-1 self-start rounded-full border border-line bg-white p-1 sm:self-auto" role="tablist">
           {TABS.map((t) => (
             <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-              className={`rounded-full px-4 py-2 text-sm font-medium ${tab === t.id ? 'bg-white shadow-sm' : 'text-gray-600'}`}>
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep ${tab === t.id ? 'bg-sage text-sage-ink' : 'text-earthTone hover:bg-beige'}`}>
               {t.label}
             </button>
           ))}
         </div>
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-earthTone/60" aria-hidden="true" />
           <Input aria-label="Buscar pedidos" placeholder="Código, nombre, correo o teléfono" value={query} onChange={(e) => setQuery(e.target.value)} className="pl-9" />
         </div>
       </div>
 
-      {loadError && <p role="alert" className="rounded-lg bg-[var(--color-error)]/10 p-3 text-sm text-[var(--color-error)]">{loadError}</p>}
+      {loadError && <p role="alert" className="rounded-2xl bg-[#F6E3E1] p-3 text-sm text-[#8E3F3A]">{loadError}</p>}
 
       <Card>
         <CardContent className="overflow-x-auto p-0">
           {loading && orders.length === 0 ? (
-            <div className="flex justify-center p-10"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+            <div className="flex justify-center p-10"><Loader2 className="h-6 w-6 animate-spin text-sage-deep" /></div>
           ) : orders.length === 0 ? (
-            <p className="p-10 text-center text-gray-500">No hay pedidos en esta pestaña.</p>
+            <p className="p-10 text-center text-earthTone/80">No hay pedidos en esta pestaña.</p>
           ) : (
             <table className="w-full text-sm">
-              <thead className="border-b bg-beige/50 text-left text-gray-600">
+              <thead className="border-b border-line text-left text-xs font-semibold uppercase tracking-[0.12em] text-earthTone">
                 <tr><th className="p-3">Código</th><th className="p-3">Comprador</th><th className="p-3">Cant.</th><th className="p-3">Monto</th><th className="p-3">Fecha</th><th className="p-3">Estado</th><th className="p-3 text-right">Acciones</th></tr>
               </thead>
               <tbody>
                 {orders.map((o) => (
-                  <tr key={o.id} className="border-b last:border-0">
+                  <tr key={o.id} className="border-b border-line last:border-0 transition-colors hover:bg-beige">
                     <td className="p-3 font-mono font-semibold">{o.code}</td>
-                    <td className="p-3"><div className="font-medium">{o.buyerName}</div><div className="text-xs text-gray-500">{o.buyerPhone} · {o.buyerEmail}</div></td>
+                    <td className="p-3"><div className="font-medium">{o.buyerName}</div><div className="text-xs text-earthTone/80">{o.buyerPhone} · {o.buyerEmail}</div></td>
                     <td className="p-3">{o.quantity}</td>
-                    <td className="p-3">{usd(o.amountCents)}</td>
-                    <td className="p-3 text-gray-600">{dt(o.paidAt ?? o.createdAt)}</td>
+                    <td className="p-3 tabular-nums">{usd(o.amountCents)}</td>
+                    <td className="p-3 text-earthTone">{dt(o.paidAt ?? o.createdAt)}</td>
                     <td className="p-3">
                       {o.status === 'PAID' ? <Badge variant="success">Pagado{o.whatsappSentAt ? ' · WhatsApp ✓' : ''}</Badge>
                         : o.status === 'CANCELLED' ? <Badge variant="error" title={o.adminNote ?? undefined}>Anulado</Badge>
-                        : <Badge>Pendiente</Badge>}
+                        : <Badge variant="warning">Pendiente</Badge>}
                     </td>
                     <td className="p-3">
                       <div className="flex justify-end gap-2">
@@ -254,8 +254,8 @@ export default function AdminEventoPedidosPage() {
                   ¿Viste <strong>{usd(dialog.order.amountCents)}</strong> con concepto <strong>{dialog.order.code}</strong> en el banco?
                 </ModalDescription>
               </ModalHeader>
-              <p className="text-sm text-gray-600">{dialog.order.buyerName} · {dialog.order.quantity} entrada{dialog.order.quantity > 1 ? 's' : ''}</p>
-              {actionError && <p role="alert" className="text-sm text-[var(--color-error)]">{actionError}</p>}
+              <p className="text-sm text-earthTone">{dialog.order.buyerName} · {dialog.order.quantity} entrada{dialog.order.quantity > 1 ? 's' : ''}</p>
+              {actionError && <p role="alert" className="text-sm text-[#8E3F3A]">{actionError}</p>}
               <ModalFooter>
                 <Button variant="ghost" onClick={close} disabled={busy}>Todavía no</Button>
                 <Button onClick={() => confirm(dialog.order)} isLoading={busy}>Sí, confirmar</Button>
@@ -268,7 +268,7 @@ export default function AdminEventoPedidosPage() {
                 <ModalTitle>Pago confirmado · {dialog.order.code}</ModalTitle>
                 <ModalDescription>Ahora mandale su invitación por WhatsApp.{dialog.emailSent ? ' También le llegó por correo.' : ' El correo no se pudo enviar.'}</ModalDescription>
               </ModalHeader>
-              {dialog.overCapacity && <p className="rounded-lg bg-[var(--color-warning)]/10 p-3 text-sm">Atención: con este pedido el evento pasa el cupo.</p>}
+              {dialog.overCapacity && <p className="rounded-2xl bg-[#F6EBD9] p-3 text-sm text-[#7A5A2E]">Atención: con este pedido el evento pasa el cupo.</p>}
               <ModalFooter>
                 <Button variant="ghost" onClick={close}>Cerrar</Button>
                 <Button onClick={() => { sendWhatsapp(dialog.order.id, dialog.whatsappUrl); close() }}><MessageCircle className="mr-2 h-4 w-4" />Enviar por WhatsApp</Button>
@@ -286,7 +286,7 @@ export default function AdminEventoPedidosPage() {
                 </ModalDescription>
               </ModalHeader>
               <Textarea label={dialog.order.status === 'PAID' ? 'Motivo (obligatorio)' : 'Nota (opcional)'} value={note} onChange={(e) => setNote(e.target.value)} rows={3} />
-              {actionError && <p role="alert" className="text-sm text-[var(--color-error)]">{actionError}</p>}
+              {actionError && <p role="alert" className="text-sm text-[#8E3F3A]">{actionError}</p>}
               <ModalFooter>
                 <Button variant="ghost" onClick={close} disabled={busy}>Volver</Button>
                 <Button variant="destructive" onClick={() => cancel(dialog.order)} isLoading={busy}>{dialog.order.status === 'PAID' ? 'Anular' : 'Cancelar pedido'}</Button>
@@ -296,11 +296,11 @@ export default function AdminEventoPedidosPage() {
           {dialog?.kind === 'tickets' && (
             <>
               <ModalHeader><ModalTitle>Entradas · {dialog.order.code}</ModalTitle></ModalHeader>
-              <ul className="divide-y text-sm">
+              <ul className="divide-y divide-line text-sm">
                 {dialog.order.tickets.map((t) => (
                   <li key={t.seq} className="flex justify-between gap-3 py-2">
                     <span className="font-mono">{t.label}</span>
-                    <span className="text-right text-gray-600">
+                    <span className="text-right text-earthTone">
                       {t.checkedInAt ? `Adentro · ${hm(t.checkedInAt)}` : t.claimed ? `Reclamada por ${t.holderName ?? '—'}` : 'Sin reclamar'}
                     </span>
                   </li>

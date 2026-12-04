@@ -124,10 +124,10 @@ export default function AdminAssetsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">
+          <h1 className="text-[34px] sm:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">
             Brand Assets
           </h1>
-          <p className="text-gray-600 mt-1">
+          <p className="text-earthTone mt-1">
             Administra las imágenes y videos del sitio web
           </p>
         </div>
@@ -145,10 +145,10 @@ export default function AdminAssetsPage() {
       {/* Message */}
       {message && (
         <div
-          className={`p-4 rounded-lg ${
+          className={`p-4 rounded-2xl ${
             message.type === 'success'
-              ? 'bg-green-50 border border-green-200 text-green-800'
-              : 'bg-red-50 border border-red-200 text-red-800'
+              ? 'bg-sage-wash border border-sage/40 text-sage-deep'
+              : 'bg-[#F6E3E1] border border-[#E9C9C5] text-[#8E3F3A]'
           }`}
         >
           {message.text}
@@ -158,7 +158,7 @@ export default function AdminAssetsPage() {
       {/* Instructions */}
       <Card>
         <CardContent className="pt-6">
-          <div className="text-sm text-gray-600 space-y-2">
+          <div className="text-sm text-earthTone space-y-2">
             <p><strong>Instrucciones:</strong></p>
             <ul className="list-disc pl-5 space-y-1">
               <li>Puedes usar URLs de servicios externos como Cloudinary, Vercel Blob, S3 o cualquier CDN.</li>
@@ -173,12 +173,12 @@ export default function AdminAssetsPage() {
       {/* Assets Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {isLoading && assets.length === 0 ? (
-          <div className="col-span-full text-center py-12 text-gray-500">
+          <div className="col-span-full text-center py-12 text-earthTone/80">
             Cargando assets...
           </div>
         ) : assets.length === 0 ? (
           <div className="col-span-full text-center py-12">
-            <p className="text-gray-500 mb-4">No hay assets configurados</p>
+            <p className="text-earthTone/80 mb-4">No hay assets configurados</p>
             <Button onClick={handleSeedDefaults}>
               Inicializar Assets por Defecto
             </Button>
@@ -189,16 +189,16 @@ export default function AdminAssetsPage() {
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-lg">
                   {asset.type === 'video' ? (
-                    <Video className="h-5 w-5 text-primary" />
+                    <Video className="h-5 w-5 text-sage-deep" />
                   ) : (
-                    <ImageIcon className="h-5 w-5 text-primary" />
+                    <ImageIcon className="h-5 w-5 text-sage-deep" />
                   )}
                   {asset.label || ASSET_LABELS[asset.key] || asset.key}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 {/* Preview */}
-                <div className="relative h-40 bg-gray-100 rounded-lg overflow-hidden">
+                <div className="relative h-40 bg-beige rounded-2xl overflow-hidden">
                   {asset.type === 'video' ? (
                     <video
                       src={asset.url}
@@ -252,14 +252,14 @@ export default function AdminAssetsPage() {
                 ) : (
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
-                      <code className="text-xs bg-gray-100 px-2 py-1 rounded flex-1 truncate">
+                      <code className="text-xs bg-beige px-2.5 py-1 rounded-lg flex-1 truncate">
                         {asset.url}
                       </code>
                       <a
                         href={asset.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-500 hover:text-primary"
+                        className="text-earthTone/80 hover:text-sage-deep"
                       >
                         <ExternalLink className="h-4 w-4" />
                       </a>
@@ -277,7 +277,7 @@ export default function AdminAssetsPage() {
                 )}
 
                 {/* Meta */}
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-earthTone/60">
                   Key: <code>{asset.key}</code>
                   {asset.updatedAt && (
                     <> · Actualizado: {new Date(asset.updatedAt).toLocaleDateString('es-ES')}</>

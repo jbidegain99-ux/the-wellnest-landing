@@ -5,6 +5,19 @@ import Link from 'next/link'
 import { Mail, ArrowLeft, CheckCircle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { cn } from '@/lib/utils'
+import {
+  AuthShell,
+  AuthBrand,
+  AuthIntro,
+  AuthStatusIcon,
+  authCardClass,
+  authErrorClass,
+  authFieldClass,
+  authLabelClass,
+  authLinkClass,
+  authSubmitClass,
+} from '../_components/AuthShell'
 
 export default function RecuperarContrasenaPage() {
   const [email, setEmail] = React.useState('')
@@ -41,112 +54,101 @@ export default function RecuperarContrasenaPage() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-cream py-12 px-4">
+      <AuthShell>
         <div className="w-full max-w-md">
-          <div className="text-center mb-8">
-            <Link href="/" className="inline-block">
-              <span className="font-serif text-3xl font-semibold text-foreground">
-                Wellnest
-              </span>
-            </Link>
+          <div className="mb-8 text-center">
+            <AuthBrand />
           </div>
 
-          <div className="bg-white rounded-2xl p-8 shadow-sm text-center">
-            <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <CheckCircle className="h-8 w-8 text-primary" />
-            </div>
-            <h1 className="font-serif text-2xl font-semibold text-foreground mb-4">
+          <div className={cn(authCardClass, 'text-center')} role="status">
+            <AuthStatusIcon tone="ok">
+              <CheckCircle className="h-8 w-8" strokeWidth={1.5} />
+            </AuthStatusIcon>
+            <h1 className="mb-4 text-[clamp(28px,3vw,36px)] font-light leading-[1.1] tracking-[-0.02em]">
               Revisa tu correo
             </h1>
-            <p className="text-gray-600 mb-6">
-              Si <strong>{email}</strong> está registrado, recibirás un enlace
+            <p className="mb-6 text-earthTone">
+              Si <strong className="font-semibold text-foreground">{email}</strong> está registrado, recibirás un enlace
               para restablecer tu contraseña.
             </p>
 
-            <div className="bg-beige/50 rounded-xl p-6 mb-6 text-left">
-              <p className="text-sm text-gray-700 mb-3">
+            <div className="mb-6 rounded-2xl bg-linen p-6 text-left">
+              <p className="mb-3 text-sm text-foreground">
                 El enlace expirará en <strong>1 hora</strong>. Si no encuentras el correo:
               </p>
-              <ul className="text-sm text-gray-600 space-y-2">
+              <ul className="space-y-2 text-sm text-earthTone">
                 <li className="flex items-start gap-2">
-                  <span className="text-primary mt-0.5">&#8226;</span>
+                  <span className="mt-0.5 text-sage-deep" aria-hidden="true">&#8226;</span>
                   Revisa tu carpeta de spam o correo no deseado
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-primary mt-0.5">&#8226;</span>
+                  <span className="mt-0.5 text-sage-deep" aria-hidden="true">&#8226;</span>
                   Verifica que el email ingresado sea correcto
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-primary mt-0.5">&#8226;</span>
+                  <span className="mt-0.5 text-sage-deep" aria-hidden="true">&#8226;</span>
                   Si el problema persiste, contáctanos a contact@wellneststudio.net
                 </li>
               </ul>
             </div>
 
-            <Link href="/login">
-              <Button variant="outline" className="w-full">
-                <ArrowLeft className="h-4 w-4 mr-2" />
+            <Button asChild variant="outline" className={authSubmitClass}>
+              <Link href="/login">
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 Volver al inicio de sesión
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
-      </div>
+      </AuthShell>
     )
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cream py-12 px-4">
+    <AuthShell>
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-block">
-            <span className="font-serif text-3xl font-semibold text-foreground">
-              Wellnest
-            </span>
-          </Link>
-          <h1 className="font-serif text-2xl font-semibold text-foreground mt-6">
-            Recuperar contraseña
-          </h1>
-          <p className="text-gray-600 mt-2">
-            Ingresa tu email y te enviaremos un enlace para restablecer tu contraseña
-          </p>
-        </div>
+        <AuthIntro
+          title="Recuperar contraseña"
+          subtitle="Ingresa tu email y te enviaremos un enlace para restablecer tu contraseña"
+        />
 
-        <div className="bg-white rounded-2xl p-8 shadow-sm">
+        <div className={authCardClass}>
           {error && (
-            <div className="mb-6 p-4 bg-[var(--color-error)]/10 text-[var(--color-error)] rounded-lg text-sm">
+            <div role="alert" className={authErrorClass}>
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-6">
-            <Input
-              label="Email"
-              name="email"
-              type="email"
-              placeholder="tu@email.com"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              icon={<Mail className="h-5 w-5" />}
-            />
+            <div>
+              <label htmlFor="recuperar-email" className={authLabelClass}>Email</label>
+              <Input
+                id="recuperar-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="tu@email.com"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                icon={<Mail className="h-5 w-5" aria-hidden="true" />}
+                className={authFieldClass()}
+              />
+            </div>
 
-            <Button type="submit" className="w-full" isLoading={isLoading}>
+            <Button type="submit" className={authSubmitClass} isLoading={isLoading}>
               Enviar enlace de recuperación
             </Button>
           </form>
 
           <div className="mt-6 text-center">
-            <Link
-              href="/login"
-              className="text-sm text-primary hover:underline inline-flex items-center gap-1"
-            >
-              <ArrowLeft className="h-4 w-4" />
+            <Link href="/login" className={cn(authLinkClass, 'inline-flex items-center gap-1.5 text-[15px]')}>
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Volver al inicio de sesión
             </Link>
           </div>
         </div>
       </div>
-    </div>
+    </AuthShell>
   )
 }

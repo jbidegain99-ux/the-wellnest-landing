@@ -30,15 +30,18 @@ export function PageHeader({
     <header className={cn('relative z-[3] bg-ink text-linen pt-20', className)}>
       {image && (
         <div className="absolute inset-0 overflow-hidden" aria-hidden={imageAlt ? undefined : true}>
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            priority
-            sizes="(max-width: 760px) 100vw, 64vw"
-            className="sol-rise object-cover opacity-[.42] md:opacity-100 md:!left-auto md:!w-[64%] [mask-image:none] md:[mask-image:linear-gradient(90deg,transparent_0%,#000_58%)]"
-            style={{ objectPosition: imagePosition }}
-          />
+          {/* La opacidad va en el contenedor: la animación sol-rise termina en opacity 1 */}
+          <div className="absolute inset-0 opacity-[.42] md:left-auto md:w-[64%] md:opacity-100 md:[mask-image:linear-gradient(90deg,transparent_0%,#000_58%)]">
+            <Image
+              src={image}
+              alt={imageAlt}
+              fill
+              priority
+              sizes="(max-width: 767px) 100vw, 64vw"
+              className="sol-rise object-cover"
+              style={{ objectPosition: imagePosition }}
+            />
+          </div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(13,15,13,.66)_0%,rgba(13,15,13,.12)_36%,rgba(13,15,13,.3)_100%)]" />
         </div>
       )}

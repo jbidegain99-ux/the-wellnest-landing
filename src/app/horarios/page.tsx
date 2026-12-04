@@ -4,7 +4,7 @@ import * as React from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
-import { ChevronLeft, ChevronRight, Clock, User, Users, Loader2, ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Loader2, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import {
   Select,
@@ -23,11 +23,8 @@ import {
 import { cn, getWeekDays, getMonthName, formatClassType } from '@/lib/utils'
 import { format, addDays, startOfWeek, endOfWeek } from 'date-fns'
 import { es } from 'date-fns/locale'
-import {
-  disciplineColors,
-  getDisciplineHexColor,
-  getDisciplineTintColor,
-} from '@/config/disciplineColors'
+import { getDisciplineHexColor } from '@/config/disciplineColors'
+import { PageHeader } from '@/components/sol/PageHeader'
 
 interface Discipline {
   id: string
@@ -62,6 +59,17 @@ interface ActivePurchase {
   classesRemaining: number
 }
 
+// Punto de color de la disciplina
+function DisciplineDot({ slug, muted }: { slug: string; muted?: boolean }) {
+  return (
+    <i
+      aria-hidden="true"
+      className={cn('mt-[5px] h-[9px] w-[9px] flex-none rounded-full', muted && 'opacity-55')}
+      style={{ backgroundColor: getDisciplineHexColor(slug) }}
+    />
+  )
+}
+
 // Mobile Class Card Component
 function MobileClassCard({
   cls,
@@ -80,89 +88,63 @@ function MobileClassCard({
 
   return (
     <button
+      type="button"
       onClick={onClick}
       disabled={isDisabled}
-      style={{ backgroundColor: getDisciplineTintColor(cls.discipline.slug) }}
       className={cn(
-        'w-full p-4 rounded-2xl shadow-sm',
-        'text-left transition-all min-h-[88px]',
+        'grid min-h-[88px] w-full grid-cols-[66px_minmax(0,1fr)] gap-x-3.5 gap-y-0.5 rounded-2xl border px-4 py-3.5 text-left text-[15px] leading-snug transition-[border-color,box-shadow] duration-200',
         isPast
-          ? 'opacity-60 cursor-not-allowed'
-          : 'hover:shadow-md active:scale-[0.98] cursor-pointer'
+          ? 'cursor-not-allowed border-line bg-transparent text-[#6F6358]'
+          : 'cursor-pointer border-line bg-[#FFFDF9] text-earthTone hover:border-sage hover:shadow-[0_10px_24px_-16px_rgba(69,60,52,.5)] active:scale-[0.98] motion-reduce:active:scale-100'
       )}
     >
-      <div className="flex items-start justify-between gap-3 min-w-0">
-        {/* Left: Main info */}
-        <div className="flex-1 min-w-0 space-y-2">
-          {/* Discipline — punto de color + nombre (sutil) */}
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="inline-flex items-center gap-1.5">
-              <span
-                className="h-2 w-2 flex-shrink-0 rounded-full"
-                style={{ backgroundColor: getDisciplineHexColor(cls.discipline.slug) }}
-              />
-              <span className="text-xs font-semibold uppercase tracking-wide text-foreground/80">
-                {cls.discipline.name}
-              </span>
-            </span>
-            {cls.complementaryDiscipline && (
-              <span className="inline-flex items-center gap-1.5">
-                <span className="text-xs text-gray-300">+</span>
-                <span
-                  className="h-2 w-2 flex-shrink-0 rounded-full"
-                  style={{ backgroundColor: getDisciplineHexColor(cls.complementaryDiscipline.slug) }}
-                />
-                <span className="text-xs font-semibold uppercase tracking-wide text-foreground/80">
-                  {cls.complementaryDiscipline.name}
-                </span>
-              </span>
-            )}
-          </div>
+      {/* Time - prominent, columna izquierda */}
+      <span className="col-start-1 row-span-5 row-start-1 flex flex-col self-center">
+        <span className={cn('text-[21px] font-medium leading-tight tabular-nums', isPast ? 'text-[#6F6358]' : 'text-foreground')}>
+          {format(new Date(cls.dateTime), 'HH:mm')}
+        </span>
+        <span className="text-xs">{cls.duration} min</span>
+      </span>
 
-          {/* Class type subtitle */}
-          {cls.classType && (
-            <p className="text-xs text-gray-500 italic">
-              {formatClassType(cls.classType)}
-            </p>
-          )}
+      {/* Discipline */}
+      <span className={cn('col-start-2 flex flex-wrap items-start gap-x-2 gap-y-1 font-bold', isPast ? 'text-[#6F6358]' : 'text-foreground')}>
+        <span className="inline-flex items-start gap-[7px]">
+          <DisciplineDot slug={cls.discipline.slug} muted={isPast} />
+          {cls.discipline.name}
+        </span>
+        {cls.complementaryDiscipline && (
+          <span className="inline-flex items-start gap-[7px]">
+            <span className="font-normal" aria-hidden="true">+</span>
+            <DisciplineDot slug={cls.complementaryDiscipline.slug} muted={isPast} />
+            {cls.complementaryDiscipline.name}
+          </span>
+        )}
+      </span>
 
-          {/* Time - prominent */}
-          <div className="flex items-center gap-2 text-foreground">
-            <Clock className="h-4 w-4 flex-shrink-0 text-gray-500" />
-            <span className="text-lg font-semibold">
-              {format(new Date(cls.dateTime), 'HH:mm')}
-            </span>
-            <span className="text-sm text-gray-500">
-              ({cls.duration} min)
-            </span>
-          </div>
+      {/* Class type subtitle */}
+      {cls.classType && (
+        <em className={cn('col-start-2 not-italic', isPast ? 'text-[#6F6358]' : 'text-[#6B5A3C]')}>
+          {formatClassType(cls.classType)}
+        </em>
+      )}
 
-          {/* Instructor */}
-          <div className="flex items-center gap-2 text-gray-600">
-            <User className="h-4 w-4 flex-shrink-0" />
-            <span className="text-sm truncate">{cls.instructor.name}</span>
-          </div>
-        </div>
+      {/* Instructor */}
+      <span className="col-start-2 truncate">{cls.instructor.name}</span>
 
-        {/* Right: Spots status */}
-        <div className={cn(
-          'flex-shrink-0 flex flex-col items-center justify-center',
-          'px-3 py-2 rounded-lg min-w-[70px] max-w-[84px]',
-          isPast ? 'bg-stone-100 text-stone-400' :
-          isFull ? 'bg-amber-50 text-amber-700' : 'bg-green-50 text-green-700'
-        )}>
-          {isPast ? (
-            <span className="text-xs font-medium text-center italic">Clase finalizada</span>
-          ) : (
-            <>
-              <Users className="h-4 w-4 mb-1" />
-              <span className="text-xs font-medium text-center">
-                {isFull ? 'Lleno' : `${spotsLeft} ${spotsLeft === 1 ? 'cupo disponible' : 'cupos disponibles'}`}
-              </span>
-            </>
-          )}
-        </div>
-      </div>
+      {/* Spots status */}
+      <span
+        className={cn(
+          'col-start-2 mt-1 text-[13.5px]',
+          isPast ? 'font-medium' : 'font-bold',
+          !isPast && (isFull ? 'text-[#8A4B3C]' : 'text-[#4C5E41]')
+        )}
+      >
+        {isPast
+          ? 'Clase finalizada'
+          : isFull
+            ? 'Lleno'
+            : `${spotsLeft} ${spotsLeft === 1 ? 'cupo disponible' : 'cupos disponibles'}`}
+      </span>
     </button>
   )
 }
@@ -195,55 +177,54 @@ function MobileDayAccordion({
   const inertWhenClosed = (!isOpen ? '' : undefined) as unknown as boolean | undefined
 
   return (
-    <div className={cn(
-      'rounded-xl overflow-hidden',
-      isToday ? 'ring-2 ring-primary ring-offset-2' : 'border border-gray-200'
-    )}>
+    <div
+      className={cn(
+        'overflow-hidden rounded-[22px] border',
+        isToday ? 'border-sage-deep/40 bg-linen' : 'border-line bg-[#FFFDF9]'
+      )}
+    >
       {/* Day Header */}
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls={panelId}
         className={cn(
-          'w-full flex items-center justify-between p-4',
-          'min-h-[56px] transition-colors',
-          isToday ? 'bg-primary/10' : 'bg-gray-50 hover:bg-gray-100'
+          'flex min-h-[60px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors',
+          isToday ? 'hover:bg-[#EFE8DC]' : 'hover:bg-linen'
         )}
       >
-        <div className="flex items-center gap-3">
-          <div className={cn(
-            'flex flex-col items-center justify-center',
-            'w-12 h-12 rounded-lg',
-            isToday ? 'bg-primary text-white' : 'bg-white border border-gray-200 text-foreground'
-          )}>
-            <span className="text-xs uppercase font-medium leading-none">
-              {dayName.slice(0, 3)}
-            </span>
-            <span className="text-lg font-bold leading-none mt-0.5">
-              {dayNumber}
-            </span>
-          </div>
-          <div className="text-left">
-            <span className="text-sm text-gray-500 capitalize">{monthName}</span>
-            {isToday && (
-              <span className="ml-2 text-xs font-medium text-primary">Hoy</span>
+        <span className="flex min-w-0 items-center gap-2.5 text-[17px] font-semibold text-foreground">
+          <span>{dayName}</span>
+          <span
+            className={cn(
+              'inline-flex items-center justify-center tabular-nums',
+              isToday && 'h-[34px] min-w-[34px] rounded-full bg-sage-deep px-1 text-base text-cream'
             )}
-          </div>
-        </div>
+          >
+            {dayNumber}
+          </span>
+          <span className="text-sm font-medium capitalize text-earthTone">{monthName}</span>
+          {isToday && <span className="text-sm font-semibold text-sage-deep">Hoy</span>}
+        </span>
 
-        <div className="flex items-center gap-2">
-          <span className={cn(
-            'text-sm font-medium px-2 py-1 rounded-full',
-            classes.length > 0 ? 'bg-primary/10 text-primary' : 'bg-gray-100 text-gray-500'
-          )}>
+        <span className="flex flex-none items-center gap-2">
+          <span
+            className={cn(
+              'rounded-full px-2.5 py-1 text-[13px] font-semibold',
+              classes.length > 0 ? 'bg-[#F0E8DA] text-foreground' : 'text-earthTone'
+            )}
+          >
             {classes.length} {classes.length === 1 ? 'clase' : 'clases'}
           </span>
-          {isOpen ? (
-            <ChevronUp className="h-5 w-5 text-gray-400" />
-          ) : (
-            <ChevronDown className="h-5 w-5 text-gray-400" />
-          )}
-        </div>
+          <ChevronDown
+            aria-hidden="true"
+            className={cn(
+              'h-5 w-5 text-earthTone transition-transform duration-300 motion-reduce:transition-none',
+              isOpen && 'rotate-180'
+            )}
+          />
+        </span>
       </button>
 
       {/* Classes List — animación de altura suave (grid 0fr → 1fr) */}
@@ -252,14 +233,14 @@ function MobileDayAccordion({
         aria-hidden={!isOpen}
         inert={inertWhenClosed}
         className={cn(
-          'grid transition-[grid-template-rows] duration-300 ease-out',
+          'grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none',
           isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
         )}
       >
         <div className="overflow-hidden">
-          <div className="p-3 space-y-3 bg-[#F5F3EF]">
+          <div className="space-y-2.5 border-t border-[#E0D5C2] px-3 pb-3.5 pt-3">
             {classes.length === 0 ? (
-              <p className="text-center text-gray-500 py-4 text-sm">
+              <p className="py-4 text-center text-sm text-earthTone">
                 No hay clases programadas
               </p>
             ) : (
@@ -462,73 +443,74 @@ export default function HorariosPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="pt-32 pb-8 bg-gradient-to-b from-beige to-cream">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-foreground mb-4 sm:mb-6">
-            Horarios
-          </h1>
-          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
-            Encuentra la clase perfecta para tu día. Filtra por disciplina y
-            reserva tu espacio.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        title="Horarios"
+        subtitle="Encuentra la clase perfecta para tu día. Filtra por disciplina y reserva tu espacio."
+        image="/images/sol/yoga-mudra-luna.jpg"
+        imagePosition="60% 21%"
+      />
 
       {/* Schedule */}
-      <section className="py-6 sm:py-8 bg-cream">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Controls - Stack on mobile, row on desktop */}
-          <div className="flex flex-col gap-4 mb-6 sm:mb-8">
-            {/* Week navigation - centered on mobile */}
-            <div className="flex items-center justify-center gap-2 sm:gap-4">
+      <section className="bg-cream pb-[clamp(56px,6.4vw,92px)] pt-[clamp(40px,4.6vw,66px)]">
+        <div className="sol-wrap">
+          {/* Controls */}
+          <div className="mb-[26px] flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+            {/* Week navigation */}
+            <div className="flex items-center gap-3.5">
               <button
+                type="button"
                 onClick={goToPreviousWeek}
-                className="p-3 sm:p-2 rounded-full hover:bg-beige transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-dark text-foreground transition-colors hover:bg-[#F0E8DA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2"
                 aria-label="Semana anterior"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
-              <span className="font-medium text-foreground min-w-[180px] sm:min-w-[200px] text-center text-sm sm:text-base">
+              <span className="min-w-[160px] text-center text-xl font-medium text-foreground">
                 {getMonthName(currentWeekStart.getMonth())}{' '}
                 {currentWeekStart.getFullYear()}
               </span>
               <button
+                type="button"
                 onClick={goToNextWeek}
-                className="p-3 sm:p-2 rounded-full hover:bg-beige transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-dark text-foreground transition-colors hover:bg-[#F0E8DA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand focus-visible:ring-offset-2"
                 aria-label="Semana siguiente"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Filter - full width on mobile */}
-            <Select
-              value={selectedDiscipline}
-              onValueChange={setSelectedDiscipline}
-            >
-              <SelectTrigger className="w-full sm:w-[260px] sm:mx-auto min-h-[44px]">
-                <SelectValue placeholder="Filtrar por disciplina" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todas las disciplinas</SelectItem>
-                {disciplines.map((discipline) => (
-                  <SelectItem key={discipline.id} value={discipline.slug}>
-                    {discipline.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            {/* Filter */}
+            <div className="w-full sm:w-[280px]">
+              <Select
+                value={selectedDiscipline}
+                onValueChange={setSelectedDiscipline}
+              >
+                <SelectTrigger
+                  aria-label="Filtrar por disciplina"
+                  className="h-12 rounded-full border-line-dark bg-[#FFFDF9] pl-5 pr-[18px] text-[15.5px] font-semibold text-foreground focus:border-sand focus:ring-sand/30"
+                >
+                  <SelectValue placeholder="Filtrar por disciplina" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todas las disciplinas</SelectItem>
+                  {disciplines.map((discipline) => (
+                    <SelectItem key={discipline.id} value={discipline.slug}>
+                      {discipline.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
           {/* Loading State */}
           {isLoading ? (
-            <div className="flex items-center justify-center py-12">
-              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            <div className="flex items-center justify-center py-12" role="status" aria-label="Cargando horarios">
+              <Loader2 className="h-8 w-8 animate-spin text-sage-deep" aria-hidden="true" />
             </div>
           ) : hasLoadError ? (
-            <div className="py-12 text-center bg-white rounded-2xl shadow-sm">
-              <p className="text-gray-600 mb-4">
+            <div className="rounded-[28px] border border-line bg-[#FFFDF9] px-6 py-12 text-center" role="alert">
+              <p className="mb-4 text-earthTone">
                 No pudimos cargar los horarios. Revisa tu conexión e intenta de nuevo.
               </p>
               <Button variant="outline" onClick={fetchClasses} className="min-h-[44px]">
@@ -537,8 +519,8 @@ export default function HorariosPage() {
             </div>
           ) : (
             <>
-              {/* Mobile Agenda View - Only visible on < md */}
-              <div className="md:hidden space-y-4">
+              {/* Mobile Agenda View - Only visible on < lg */}
+              <div className="space-y-3 lg:hidden">
                 {weekDates.map((date) => (
                   <MobileDayAccordion
                     key={format(date, 'yyyy-MM-dd')}
@@ -552,139 +534,140 @@ export default function HorariosPage() {
                 ))}
               </div>
 
-              {/* Desktop Calendar Grid - Only visible on >= md */}
-              <div className="hidden md:block bg-white rounded-2xl shadow-sm overflow-hidden">
-                {/* Days header */}
-                <div className="grid grid-cols-7 border-b border-beige">
-                  {weekDates.map((date, index) => (
+              {/* Desktop Calendar Grid - Only visible on >= lg */}
+              <div className="hidden min-h-[400px] grid-cols-7 gap-2.5 lg:grid">
+                {weekDates.map((date, dayIndex) => {
+                  const dayClasses = getClassesForDay(date)
+                  const today = isToday(date)
+                  return (
                     <div
-                      key={index}
+                      key={dayIndex}
                       className={cn(
-                        'p-4 text-center border-r last:border-r-0 border-beige',
-                        isToday(date) && 'bg-primary/5'
+                        'flex min-w-0 flex-col gap-2 rounded-[22px] px-1.5 pb-2.5 pt-1.5',
+                        today && 'bg-linen'
                       )}
                     >
-                      <p className="text-sm text-gray-500">{weekDays[date.getDay()]}</p>
-                      <p
-                        className={cn(
-                          'font-serif text-2xl font-semibold',
-                          isToday(date) ? 'text-primary' : 'text-foreground'
-                        )}
-                      >
-                        {date.getDate()}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                      {/* Day header */}
+                      <div className="mb-1 flex flex-col items-center gap-1 border-b border-[#E0D5C2] pb-3.5 pt-2.5 text-sm font-medium text-earthTone">
+                        <span>{weekDays[date.getDay()]}</span>
+                        <span
+                          className={cn(
+                            'flex h-10 min-w-10 items-center justify-center rounded-full font-medium leading-none tabular-nums',
+                            today ? 'bg-sage-deep text-xl text-cream' : 'text-2xl text-foreground'
+                          )}
+                        >
+                          {date.getDate()}
+                        </span>
+                      </div>
 
-                {/* Classes grid */}
-                <div className="grid grid-cols-7 min-h-[400px]">
-                  {weekDates.map((date, dayIndex) => {
-                    const dayClasses = getClassesForDay(date)
-                    return (
-                      <div
-                        key={dayIndex}
-                        className={cn(
-                          'border-r last:border-r-0 border-beige p-2 space-y-2',
-                          isToday(date) && 'bg-primary/5'
-                        )}
-                      >
-                        {dayClasses.length === 0 ? (
-                          <p className="text-xs text-gray-400 text-center py-4">
-                            Sin clases
-                          </p>
-                        ) : (
-                          dayClasses.map((cls) => {
-                            const reservationCount = cls._count?.reservations ?? cls.currentCount
-                            const isFull = reservationCount >= cls.maxCapacity
-                            const spotsLeft = cls.maxCapacity - reservationCount
-                            const isPast = new Date(cls.dateTime) < now
-                            const isDisabled = isPast
+                      {dayClasses.length === 0 ? (
+                        <p className="py-4 text-center text-xs text-earthTone">
+                          Sin clases
+                        </p>
+                      ) : (
+                        dayClasses.map((cls) => {
+                          const reservationCount = cls._count?.reservations ?? cls.currentCount
+                          const isFull = reservationCount >= cls.maxCapacity
+                          const spotsLeft = cls.maxCapacity - reservationCount
+                          const isPast = new Date(cls.dateTime) < now
+                          const isDisabled = isPast
 
-                            return (
-                              <button
-                                key={cls.id}
-                                onClick={() => handleClassClick(cls)}
-                                disabled={isDisabled}
-                                title={isFull ? 'Clase llena — toca para unirte a la lista de espera' : undefined}
+                          return (
+                            <button
+                              type="button"
+                              key={cls.id}
+                              onClick={() => handleClassClick(cls)}
+                              disabled={isDisabled}
+                              title={isFull ? 'Clase llena — toca para unirte a la lista de espera' : undefined}
+                              className={cn(
+                                'flex w-full flex-col gap-[3px] rounded-2xl border p-3 text-left text-[13.5px] leading-[1.35] transition-[border-color,box-shadow] duration-200',
+                                isPast
+                                  ? 'cursor-not-allowed border-line bg-transparent text-[#6F6358]'
+                                  : 'cursor-pointer border-line bg-[#FFFDF9] text-earthTone hover:border-sage hover:shadow-[0_10px_24px_-16px_rgba(69,60,52,.5)]'
+                              )}
+                            >
+                              <span className={cn('flex flex-col gap-0.5 font-bold', isPast ? 'text-[#6F6358]' : 'text-foreground')}>
+                                <span className="flex items-start gap-[7px]">
+                                  <DisciplineDot slug={cls.discipline.slug} muted={isPast} />
+                                  <span className="min-w-0 break-words">{cls.discipline.name}</span>
+                                </span>
+                                {cls.complementaryDiscipline && (
+                                  <span className="flex items-start gap-[7px]">
+                                    <DisciplineDot slug={cls.complementaryDiscipline.slug} muted={isPast} />
+                                    <span className="min-w-0 break-words">+ {cls.complementaryDiscipline.name}</span>
+                                  </span>
+                                )}
+                              </span>
+                              {cls.classType && (
+                                <em className={cn('truncate not-italic', isPast ? 'text-[#6F6358]' : 'text-[#6B5A3C]')}>
+                                  {formatClassType(cls.classType)}
+                                </em>
+                              )}
+                              <span className={cn('mt-0.5 text-xl font-medium leading-tight tabular-nums', isPast ? 'text-[#6F6358]' : 'text-foreground')}>
+                                {formatClassTime(cls.dateTime)}
+                              </span>
+                              <span className="truncate">{cls.instructor.name.split(' ')[0]}</span>
+                              <span
                                 className={cn(
-                                  'w-full p-2 rounded-lg text-white text-xs text-left transition-all',
-                                  disciplineColors[cls.discipline.slug] || 'bg-primary',
-                                  isPast
-                                    ? 'opacity-40 cursor-not-allowed'
-                                    : isFull
-                                      ? 'opacity-80 hover:opacity-100 hover:scale-[1.02] hover:shadow-md cursor-pointer'
-                                      : 'hover:scale-[1.02] hover:shadow-md cursor-pointer'
+                                  'mt-1 text-[12.5px]',
+                                  isPast ? 'font-medium' : 'font-bold',
+                                  !isPast && (isFull ? 'text-[#8A4B3C]' : 'text-[#4C5E41]')
                                 )}
                               >
-                                <p className="font-medium truncate">
-                                  {cls.discipline.name}
-                                  {cls.complementaryDiscipline && ` + ${cls.complementaryDiscipline.name}`}
-                                </p>
-                                {cls.classType && (
-                                  <>
-                                    <div className="border-t border-white/30 my-1" />
-                                    <p className="opacity-80 italic truncate">{formatClassType(cls.classType)}</p>
-                                  </>
-                                )}
-                                <p className="flex items-center gap-1 opacity-90">
-                                  <Clock className="h-3 w-3 flex-shrink-0" />
-                                  {formatClassTime(cls.dateTime)}
-                                </p>
-                                <p className="flex items-center gap-1 opacity-90 min-w-0">
-                                  <User className="h-3 w-3 flex-shrink-0" />
-                                  <span className="truncate">{cls.instructor.name.split(' ')[0]}</span>
-                                </p>
-                                <p className="flex items-center gap-1 mt-1">
-                                  {isPast ? (
-                                    <span className="italic">Finalizada</span>
-                                  ) : (
-                                    <>
-                                      <Users className="h-3 w-3 flex-shrink-0" />
-                                      {isFull ? 'Lleno' : `${spotsLeft} ${spotsLeft === 1 ? 'cupo disponible' : 'cupos disponibles'}`}
-                                    </>
-                                  )}
-                                </p>
-                              </button>
-                            )
-                          })
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
+                                {isPast
+                                  ? 'Finalizada'
+                                  : isFull
+                                    ? 'Lleno'
+                                    : `${spotsLeft} ${spotsLeft === 1 ? 'cupo disponible' : 'cupos disponibles'}`}
+                              </span>
+                            </button>
+                          )
+                        })
+                      )}
+                    </div>
+                  )
+                })}
               </div>
             </>
           )}
 
           {/* Legend */}
-          <div className="flex flex-wrap gap-3 sm:gap-4 mt-6 justify-center">
-            {disciplines.map((discipline) => (
-              <div key={discipline.id} className="flex items-center gap-2">
-                <div className={cn('w-3 h-3 sm:w-4 sm:h-4 rounded', disciplineColors[discipline.slug] || 'bg-primary')} />
-                <span className="text-xs sm:text-sm text-gray-600">
+          {disciplines.length > 0 && (
+            <ul
+              aria-label="Colores por disciplina"
+              className="mt-7 flex flex-wrap gap-x-[22px] gap-y-2.5 text-[14.5px] text-earthTone"
+            >
+              {disciplines.map((discipline) => (
+                <li key={discipline.id} className="flex items-center gap-2">
+                  <i
+                    aria-hidden="true"
+                    className="h-[11px] w-[11px] rounded-full"
+                    style={{ backgroundColor: getDisciplineHexColor(discipline.slug) }}
+                  />
                   {discipline.name}
-                </span>
-              </div>
-            ))}
-          </div>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {/* CTA for non-logged users */}
           {!session && (
-            <div className="mt-8 sm:mt-12 p-6 sm:p-8 bg-white rounded-2xl text-center border border-beige">
-              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-foreground mb-3">
-                ¿Quieres reservar una clase?
-              </h3>
-              <p className="text-gray-600 mb-6 text-sm sm:text-base">
-                Crea una cuenta gratuita para reservar tu espacio y administrar
-                tus clases.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-                <Link href="/registro">
-                  <Button className="w-full sm:w-auto min-h-[44px]">Crear Cuenta</Button>
+            <div className="mt-[clamp(40px,4.6vw,66px)] flex flex-wrap items-center justify-between gap-x-12 gap-y-6 rounded-[32px] bg-linen p-[clamp(28px,4vw,52px)]">
+              <div className="min-w-0 flex-[1_1_380px]">
+                <h2 className="text-[clamp(26px,2.5vw,36px)] font-normal leading-[1.15] tracking-[-.015em] text-foreground">
+                  ¿Quieres reservar una clase?
+                </h2>
+                <p className="mt-2.5 text-earthTone">
+                  Crea una cuenta gratuita para reservar tu espacio y administrar
+                  tus clases.
+                </p>
+              </div>
+              <div className="flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:flex-wrap">
+                <Link href="/registro" className="sol-btn sol-btn-md sol-btn-sage">
+                  Crear cuenta
                 </Link>
-                <Link href="/login">
-                  <Button variant="outline" className="w-full sm:w-auto min-h-[44px]">Ya tengo cuenta</Button>
+                <Link href="/login" className="sol-btn sol-btn-md sol-btn-line">
+                  Ya tengo cuenta
                 </Link>
               </div>
             </div>

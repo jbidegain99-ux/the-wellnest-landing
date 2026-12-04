@@ -21,11 +21,11 @@ function Toggle({ checked, onChange, label, disabled }: { checked: boolean; onCh
         aria-label={label}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={`relative h-6 w-11 flex-shrink-0 rounded-full transition-colors disabled:opacity-50 ${checked ? 'bg-primary' : 'bg-gray-300'}`}
+        className={`relative h-6 w-11 flex-shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep focus-visible:ring-offset-2 disabled:opacity-50 ${checked ? 'bg-sage-deep' : 'bg-line-dark'}`}
       >
-        <span className={`absolute left-0 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${checked ? 'translate-x-5' : 'translate-x-0.5'}`} />
+        <span className={`absolute left-0 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform motion-reduce:transition-none ${checked ? 'translate-x-5' : 'translate-x-0.5'}`} />
       </button>
-      <span className="text-gray-700">{label}</span>
+      <span className="text-foreground">{label}</span>
     </label>
   )
 }
@@ -66,8 +66,8 @@ export default function AdminEventosPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">Eventos</h1>
-          <p className="mt-1 text-gray-600">Los eventos visibles aparecen en wellneststudio.net/eventos.</p>
+          <h1 className="text-[34px] sm:text-[40px] font-light leading-[1.1] tracking-[-0.02em] text-foreground">Eventos</h1>
+          <p className="mt-1 text-earthTone">Los eventos visibles aparecen en wellneststudio.net/eventos.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm"><Link href="/admin/eventos/checkin"><ScanLine className="mr-2 h-4 w-4" />Check-in</Link></Button>
@@ -75,12 +75,12 @@ export default function AdminEventosPage() {
         </div>
       </div>
 
-      {error && <p role="alert" className="rounded-lg bg-[var(--color-error)]/10 p-3 text-sm text-[var(--color-error)]">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl bg-[#F6E3E1] p-3 text-sm text-[#8E3F3A]">{error}</p>}
 
       {!events ? (
-        <div className="flex justify-center p-10"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+        <div className="flex justify-center p-10"><Loader2 className="h-6 w-6 animate-spin text-sage-deep" /></div>
       ) : events.length === 0 ? (
-        <Card><CardContent className="p-10 text-center text-gray-500">Todavía no hay eventos.</CardContent></Card>
+        <Card><CardContent className="p-10 text-center text-earthTone/80">Todavía no hay eventos.</CardContent></Card>
       ) : (
         <div className="grid gap-4">
           {events.map((e) => {
@@ -90,12 +90,12 @@ export default function AdminEventosPage() {
                 <CardContent className="flex flex-col gap-4 p-5 lg:flex-row lg:items-center lg:justify-between">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-xl font-medium text-foreground">{e.name}</h2>
+                      <h2 className="text-[22px] font-normal tracking-[-0.01em] text-foreground">{e.name}</h2>
                       {ended ? <Badge variant="outline">Terminó</Badge> : e.isActive ? <Badge variant="success">Visible</Badge> : <Badge variant="warning">Oculto</Badge>}
                       {!e.ticketsEnabled && <Badge variant="secondary">Sin venta de entradas</Badge>}
                     </div>
-                    <p className="mt-1 text-sm text-gray-600">{dt(e.startsAt)} · {e.venue} · ${(e.priceCents / 100).toFixed(2)}</p>
-                    <p className="mt-1 text-sm text-gray-600">
+                    <p className="mt-1 text-sm text-earthTone">{dt(e.startsAt)} · {e.venue} · ${(e.priceCents / 100).toFixed(2)}</p>
+                    <p className="mt-1 text-sm text-earthTone">
                       {e.paidTickets} pagadas · {e.pendingTickets} pendientes · {e.checkedIn} adentro{e.capacity !== null ? ` · cupo ${e.capacity}` : ''}
                     </p>
                   </div>
@@ -105,7 +105,7 @@ export default function AdminEventosPage() {
                       {e.ticketsEnabled && <Toggle label="Venta abierta" checked={e.salesOpen} disabled={busyId === e.id} onChange={(v) => setFlag(e.id, { salesOpen: v })} />}
                     </div>
                     {!e.isActive && e.ticketsEnabled && e.salesOpen && (
-                      <p className="text-xs text-[var(--color-warning)]">Oculto: la venta queda cerrada aunque “Venta abierta” esté activo.</p>
+                      <p className="text-xs text-[#7A5A2E]">Oculto: la venta queda cerrada aunque “Venta abierta” esté activo.</p>
                     )}
                     <div className="flex flex-wrap gap-2">
                       {e.ticketsEnabled && <Button asChild size="sm" variant="secondary"><Link href={`/admin/eventos/${e.slug}`}><ListOrdered className="mr-1 h-4 w-4" />Pedidos</Link></Button>}

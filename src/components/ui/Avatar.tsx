@@ -43,7 +43,7 @@ export function Avatar({
   return (
     <div
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center rounded-full bg-beige overflow-hidden',
+        'relative inline-flex shrink-0 items-center justify-center rounded-full bg-sand/25 overflow-hidden',
         sizeClasses[size],
         className
       )}
