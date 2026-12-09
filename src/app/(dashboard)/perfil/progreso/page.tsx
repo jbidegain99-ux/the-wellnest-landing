@@ -23,10 +23,17 @@ import {
   type ClassSummary,
   type ProgressSummary,
 } from '@/lib/progress/summary'
-import { monthDeltaText, monthFullName, plural, topAxes } from '@/lib/progress/display'
+import {
+  CALM_CLASS_KCAL_TEXT,
+  caloriesPrefDescription,
+  kcalRangeText,
+  monthDeltaText,
+  monthFullName,
+  plural,
+  topAxes,
+} from '@/lib/progress/display'
 import { cn, formatClassType, formatDate, formatTime } from '@/lib/utils'
 
-const SOUND_THERAPY_TEXT = 'Clase de calma: sin gasto activo'
 const FOOTER_TEXT =
   'Estimaciones según el tipo y la duración de cada clase. No reemplazan una evaluación profesional.'
 
@@ -172,7 +179,13 @@ function ProgressContent({ data, badges, onRetryBadges, showCalories, onShowCalo
   return (
     <>
       {/* 1. Tu última clase (semana y racha van en el encabezado) */}
-      {data.lastClass && <LastClassCard lastClass={data.lastClass} showCalories={showCalories} />}
+      {data.lastClass && (
+        <LastClassCard
+          lastClass={data.lastClass}
+          showCalories={showCalories}
+          onShowCaloriesChange={onShowCaloriesChange}
+        />
+      )}
 
       {/* 2. Mezcla y flexibilidad/calma */}
       <div className={cn('grid gap-x-[clamp(32px,5vw,88px)] gap-y-11 md:grid-cols-2', data.lastClass && 'mt-[clamp(40px,5vw,72px)]')}>
@@ -191,7 +204,7 @@ function ProgressContent({ data, badges, onRetryBadges, showCalories, onShowCalo
       {/* 5. Preferencias: calorías y resumen por correo */}
       <Section id="p-prefs" title="Preferencias">
         <div>
-          <CaloriesToggle checked={showCalories} onChange={onShowCaloriesChange} />
+          <CaloriesToggle checked={showCalories} onChange={onShowCaloriesChange} lastClass={data.lastClass} />
           <ProgressEmailToggle />
           {/* 6. Pie */}
           <p className="mt-[22px] text-sm leading-normal text-[#6F6052]">{FOOTER_TEXT}</p>
@@ -242,7 +255,13 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
   )
 }
 
-function LastClassCard({ lastClass, showCalories }: { lastClass: ClassSummary; showCalories: boolean }) {
+interface LastClassCardProps {
+  lastClass: ClassSummary
+  showCalories: boolean
+  onShowCaloriesChange: (value: boolean) => void
+}
+
+function LastClassCard({ lastClass, showCalories, onShowCaloriesChange }: LastClassCardProps) {
   const type = lastClass.classType && lastClass.classType !== 'regular' ? formatClassType(lastClass.classType) : ''
   const kcal = lastClass.kcal
 
@@ -278,26 +297,35 @@ function LastClassCard({ lastClass, showCalories }: { lastClass: ClassSummary; s
           ))}
         </ul>
 
-        {showCalories && (
-          <p className="mt-4 flex items-center gap-1.5 text-[15px] text-earthTone">
-            {kcal ? (
-              <>
-                <Activity className="h-4 w-4 text-sage-deep" aria-hidden="true" />
-                <span>
-                  <span className="font-semibold text-foreground">
-                    ≈ {kcal.min}–{kcal.max} kcal
-                  </span>{' '}
-                  activas estimadas
-                </span>
-              </>
-            ) : (
-              <>
-                <Wind className="h-4 w-4 text-sage-deep" aria-hidden="true" />
-                {SOUND_THERAPY_TEXT}
-              </>
-            )}
-          </p>
-        )}
+        {/* Calorías: ocultas hasta que ella las pide, y se piden aquí mismo, donde aparecen. */}
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {showCalories && (
+            <p id="p-ultima-kcal" className="flex items-center gap-1.5 text-[15px] text-earthTone">
+              {kcal ? (
+                <>
+                  <Activity className="h-4 w-4 text-sage-deep" aria-hidden="true" />
+                  <span>
+                    <span className="font-semibold text-foreground">{kcalRangeText(kcal)}</span> activas estimadas
+                  </span>
+                </>
+              ) : (
+                <>
+                  <Wind className="h-4 w-4 text-sage-deep" aria-hidden="true" />
+                  {CALM_CLASS_KCAL_TEXT}
+                </>
+              )}
+            </p>
+          )}
+          <button
+            type="button"
+            aria-expanded={showCalories}
+            aria-controls="p-ultima-kcal"
+            onClick={() => onShowCaloriesChange(!showCalories)}
+            className="inline-flex min-h-[44px] items-center rounded text-[14.5px] font-semibold text-sage-deep underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-deep focus-visible:ring-offset-2 focus-visible:ring-offset-linen"
+          >
+            {showCalories ? 'Ocultar calorías' : 'Ver calorías estimadas'}
+          </button>
+        </div>
       </div>
     </section>
   )
@@ -572,12 +600,18 @@ function MiniBadgeRow({ badge }: { badge: BadgeState }) {
   )
 }
 
-function CaloriesToggle({ checked, onChange }: { checked: boolean; onChange: (value: boolean) => void }) {
+interface CaloriesToggleProps {
+  checked: boolean
+  onChange: (value: boolean) => void
+  lastClass: ClassSummary | null
+}
+
+function CaloriesToggle({ checked, onChange, lastClass }: CaloriesToggleProps) {
   return (
     <PreferenceToggle
       id="mostrar-calorias"
       label="Mostrar calorías estimadas"
-      description="Aparecen en tu última clase. La preferencia se guarda solo en este dispositivo."
+      description={caloriesPrefDescription(checked, lastClass)}
       checked={checked}
       onChange={onChange}
     />
