@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest'
-import { topAxes, monthFullName, monthShortName, monthDeltaText, plural } from './display'
+import {
+  topAxes,
+  monthFullName,
+  monthShortName,
+  monthDeltaText,
+  plural,
+  kcalRangeText,
+  caloriesPrefDescription,
+} from './display'
 import type { Axis } from './profiles'
 
 describe('topAxes', () => {
@@ -66,5 +74,39 @@ describe('plural', () => {
     expect(plural(1, 'clase', 'clases')).toBe('1 clase')
     expect(plural(0, 'clase', 'clases')).toBe('0 clases')
     expect(plural(3, 'semana', 'semanas')).toBe('3 semanas')
+  })
+})
+
+describe('kcalRangeText', () => {
+  it('muestra el rango con el signo de aproximado', () => {
+    expect(kcalRangeText({ min: 100, max: 140 })).toBe('≈ 100–140 kcal')
+  })
+})
+
+describe('caloriesPrefDescription', () => {
+  const NOTE = 'La preferencia se guarda solo en este dispositivo.'
+
+  it('apagado: explica dónde aparecen, sin ningún número', () => {
+    const text = caloriesPrefDescription(false, { kcal: { min: 100, max: 140 } })
+    expect(text).toBe(`Aparecen en tu última clase. ${NOTE}`)
+    expect(text).not.toMatch(/\d/)
+  })
+
+  // El interruptor queda varias pantallas debajo de la tarjeta "Tu última
+  // clase": al encenderlo, el estimado tiene que leerse ahí mismo.
+  it('encendido: dice ahí mismo el estimado de la última clase', () => {
+    expect(caloriesPrefDescription(true, { kcal: { min: 100, max: 140 } })).toBe(
+      `Tu última clase: ≈ 100–140 kcal activas estimadas. ${NOTE}`
+    )
+  })
+
+  it('encendido con una clase de calma: dice que no hay gasto activo', () => {
+    expect(caloriesPrefDescription(true, { kcal: null })).toBe(
+      `Tu última clase fue de calma: sin gasto activo. ${NOTE}`
+    )
+  })
+
+  it('encendido sin última clase: mantiene el texto general', () => {
+    expect(caloriesPrefDescription(true, null)).toBe(`Aparecen en tu última clase. ${NOTE}`)
   })
 })
