@@ -51,3 +51,33 @@ export function monthDeltaText(current: number, previous: number, previousLabel:
 export function plural(n: number, singular: string, pluralForm: string): string {
   return `${n} ${n === 1 ? singular : pluralForm}`
 }
+
+export interface KcalRange {
+  min: number
+  max: number
+}
+
+/** "≈ 100–140 kcal". */
+export function kcalRangeText(kcal: KcalRange): string {
+  return `≈ ${kcal.min}–${kcal.max} kcal`
+}
+
+/** Texto para una clase de calma (terapia de sonido): no se estima gasto. */
+export const CALM_CLASS_KCAL_TEXT = 'Clase de calma: sin gasto activo'
+
+const CALORIES_PREF_NOTE = 'La preferencia se guarda solo en este dispositivo.'
+
+/**
+ * Descripción del interruptor "Mostrar calorías estimadas". Encendido, dice ahí
+ * mismo el estimado de la última clase: la tarjeta donde aparece queda varias
+ * pantallas arriba y, sin esto, encenderlo parece no hacer nada.
+ * `kcal: null` = clase de calma.
+ */
+export function caloriesPrefDescription(
+  show: boolean,
+  lastClass: { kcal: KcalRange | null } | null
+): string {
+  if (!show || !lastClass) return `Aparecen en tu última clase. ${CALORIES_PREF_NOTE}`
+  if (!lastClass.kcal) return `Tu última clase fue de calma: sin gasto activo. ${CALORIES_PREF_NOTE}`
+  return `Tu última clase: ${kcalRangeText(lastClass.kcal)} activas estimadas. ${CALORIES_PREF_NOTE}`
+}
